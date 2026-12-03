@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テキスト比較・差分チェック｜2つの文章の違いを無料で確認</title>
+<meta name="description" content="2つのテキストを貼り付けるだけで、行ごとの違い（追加・削除・変更）を色つきで表示する無料Webツール。転記ミスの確認や原稿の見比べに。入力はブラウザ内で処理されます。">
+<link rel="canonical" href="https://tool.negi-lab.com/diff.html">
+<meta property="og:title" content="テキスト比較・差分チェック｜2つの文章の違いを無料で確認">
+<meta property="og:description" content="2つのテキストを貼り付けるだけで、行ごとの違い（追加・削除・変更）を色つきで表示する無料Webツール。転記ミスの確認や原稿の見比べに。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.negi-lab.com/diff.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "テキスト比較・差分チェック", "url": "https://tool.negi-lab.com/diff.html", "description": "2つのテキストを貼り付けるだけで、行ごとの違い（追加・削除・変更）を色つきで表示する無料Webツール。転記ミスの確認や原稿の見比べに。入力はブラウザ内で処理されます。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Webブラウザ", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2つのテキストの違いはどう表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "行ごとに比べ、追加された行は緑、削除された行は赤、変更された行は追加と削除の組で表示します。共通の行はそのまま表示します。"}}, {"@type": "Question", "name": "入力したテキストはサーバーに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。比較はすべてブラウザ内で行われ、入力が外部に送られることはありません。"}}, {"@type": "Question", "name": "空白だけの違いは無視できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「行頭・行末の空白を無視する」にチェックを入れると、空白だけの違いは差分として数えません。大文字と小文字の違いを無視する設定もあります。"}}]}]}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+.diff-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.diff-wrap{grid-template-columns:1fr}}
+.diff-result{border:1px solid #ddd;border-radius:6px;background:#fff;overflow:auto;font-family:monospace;font-size:.92em;line-height:1.6}
+.diff-result table{border-collapse:collapse;width:100%}
+.diff-result td{padding:2px 8px;white-space:pre-wrap;word-break:break-all;vertical-align:top}
+.diff-result td.n{width:3.2em;text-align:right;color:#999;background:#f7f7f7;border-right:1px solid #eee;user-select:none}
+.diff-result tr.add td.t{background:#e6f7e6}
+.diff-result tr.del td.t{background:#fde8e8}
+.diff-result tr.same td.t{background:#fff}
+.diff-result tr.add td.n{background:#d9f0d9}
+.diff-result tr.del td.n{background:#f8d7d7}
+.diff-result .mark{font-weight:bold}
+.diff-result tr.add .mark{color:#1a7a1a}
+.diff-result tr.del .mark{color:#b3261e}
+.diff-result tr.same .mark{color:#999}
+.diff-result .word-add{background:#b8e6b8}
+.diff-result .word-del{background:#f5b8b8;text-decoration:line-through}
+.diff-summary{font-weight:bold;margin:8px 0}
+.diff-summary .a{color:#1a7a1a}
+.diff-summary .d{color:#b3261e}
+.diff-summary .c{color:#8a6d00}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1835873052239386" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGBHNX3CXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NGBHNX3CXJ');
+</script>
+</head>
+<body>
+<header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
+<main>
+<h1>テキスト比較・差分チェック</h1>
+<p class="lead">2つのテキストを貼り付けると、行ごとの違いを色つきで表示します。転記した文章の確認や、修正前後の原稿の見比べに使えます。処理はブラウザ内で行われます。</p>
+<div class="diff-wrap">
+<div>
+<label for="diff-a">元のテキスト</label>
+<textarea id="diff-a" rows="10" placeholder="比較する前のテキストを貼り付けます"></textarea>
+</div>
+<div>
+<label for="diff-b">新しいテキスト</label>
+<textarea id="diff-b" rows="10" placeholder="比較する後のテキストを貼り付けます"></textarea>
+</div>
+</div>
+<div class="row">
+<label><input type="checkbox" id="opt-trim"> 行頭・行末の空白を無視する</label>
+<label><input type="checkbox" id="opt-case"> 大文字と小文字を区別しない</label>
+<label><input type="checkbox" id="opt-blank"> 空行を無視する</label>
+</div>
+<div class="row">
+<button id="btn-diff">比較する</button>
+<button class="sub" id="btn-sample">サンプルを入れる</button>
+<button class="sub" id="btn-copy">結果をコピー</button>
+<button class="sub" id="btn-clear">クリア</button>
+</div>
+<p class="note" id="diff-msg"></p>
+<p class="diff-summary" id="diff-summary"></p>
+<div class="diff-result" id="diff-result"><p style="padding:12px">ここに比較結果が表示されます。</p></div>
+<h2>テキスト比較・差分チェックについて</h2>
+<p class="lead">このツールは、2つのテキストを行ごとに比べて、追加された行・削除された行・変更された行を色で区別して表示します。追加は緑、削除は赤で、変更された行は削除と追加の組で並べて表示し、変わった単語に下線つきの色をつけます。Excelへ転記したデータの照合や、原稿の修正前後の確認に使えます。「行頭・行末の空白を無視する」にチェックを入れると、空白だけの違いは差分として数えません。入力した内容はブラウザの外に出ません。結果はあくまで目安としてお使いください。</p>
+</main>
+<script>
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function normLine(line, opts){
+  var s = line;
+  if(opts.trim) s = s.trim();
+  if(opts.ignoreCase) s = s.toLowerCase();
+  return s;
+}
+function splitLines(text){
+  if(text === '') return [];
+  return text.replace(/\r\n?/g, '\n').split('\n');
+}
+/* 行単位の差分（LCS）。返すのは {type:'same'|'del'|'add', a, b} の配列。 */
+function diffLines(aLines, bLines, opts){
+  var a = aLines, b = bLines;
+  if(opts.ignoreBlank){
+    a = a.filter(function(l){ return l.trim() !== ''; });
+    b = b.filter(function(l){ return l.trim() !== ''; });
+  }
+  var an = a.map(function(l){ return normLine(l, opts); });
+  var bn = b.map(function(l){ return normLine(l, opts); });
+  var n = an.length, m = bn.length;
+  var dp = [];
+  for(var i = 0; i <= n; i++){ dp.push(new Array(m + 1).fill(0)); }
+  for(var x = n - 1; x >= 0; x--){
+    for(var y = m - 1; y >= 0; y--){
+      dp[x][y] = an[x] === bn[y] ? dp[x + 1][y + 1] + 1 : Math.max(dp[x + 1][y], dp[x][y + 1]);
+    }
+  }
+  var ops = [];
+  var i2 = 0, j2 = 0;
+  while(i2 < n && j2 < m){
+    if(an[i2] === bn[j2]){ ops.push({type:'same', a:a[i2], b:b[j2]}); i2++; j2++; }
+    else if(dp[i2 + 1][j2] >= dp[i2][j2 + 1]){ ops.push({type:'del', a:a[i2], b:null}); i2++; }
+    else { ops.push({type:'add', a:null, b:b[j2]}); j2++; }
+  }
+  while(i2 < n){ ops.push({type:'del', a:a[i2], b:null}); i2++; }
+  while(j2 < m){ ops.push({type:'add', a:null, b:b[j2]}); j2++; }
+  return ops;
+}
+/* 変更行の組（del直後のadd）に単語単位の強調をつける。 */
+function wordDiffHtml(oldLine, newLine){
+  var oldT = oldLine.split(/(\s+)/);
+  var newT = newLine.split(/(\s+)/);
+  var n = oldT.length, m = newT.length;
+  var dp = [];
+  for(var i = 0; i <= n; i++){ dp.push(new Array(m + 1).fill(0)); }
+  for(var x = n - 1; x >= 0; x--){
+    for(var y = m - 1; y >= 0; y--){
+      dp[x][y] = oldT[x] === newT[y] ? dp[x + 1][y + 1] + 1 : Math.max(dp[x + 1][y], dp[x][y + 1]);
+    }
+  }
+  var o = '', w = '';
+  var i2 = 0, j2 = 0;
+  while(i2 < n && j2 < m){
+    if(oldT[i2] === newT[j2]){ o += escapeHtml(oldT[i2]); w += escapeHtml(newT[j2]); i2++; j2++; }
+    else if(dp[i2 + 1][j2] >= dp[i2][j2 + 1]){ o += '<span class="word-del">' + escapeHtml(oldT[i2]) + '</span>'; i2++; }
+    else { w += '<span class="word-add">' + escapeHtml(newT[j2]) + '</span>'; j2++; }
+  }
+  while(i2 < n){ o += '<span class="word-del">' + escapeHtml(oldT[i2]) + '</span>'; i2++; }
+  while(j2 < m){ w += '<span class="word-add">' + escapeHtml(newT[j2]) + '</span>'; j2++; }
+  return {oldHtml: o, newHtml: w};
+}
+function diffSummary(ops){
+  var same = 0, add = 0, del = 0;
+  ops.forEach(function(op){
+    if(op.type === 'same') same++;
+    else if(op.type === 'add') add++;
+    else del++;
+  });
+  var changed = Math.min(add, del);
+  return {same: same, add: add, del: del, changed: changed};
+}
+function diffToText(ops){
+  return ops.map(function(op){
+    if(op.type === 'same') return '  ' + op.a;
+    if(op.type === 'del') return '- ' + op.a;
+    return '+ ' + op.b;
+  }).join('\n');
+}
+var SAMPLE_A = 'りんご 100円\nバナナ 150円\nみかん 200円\nぶどう 300円\nメロン 500円';
+var SAMPLE_B = 'りんご 100円\nバナナ 180円\nみかん 200円\nキウイ 250円\nぶどう 300円\nメロン 500円';
+if(typeof document !== 'undefined'){
+  var inputA = document.getElementById('diff-a');
+  var inputB = document.getElementById('diff-b');
+  var result = document.getElementById('diff-result');
+  var summary = document.getElementById('diff-summary');
+  var msg = document.getElementById('diff-msg');
+  var lastOps = [];
+  function opts(){
+    return {
+      trim: document.getElementById('opt-trim').checked,
+      ignoreCase: document.getElementById('opt-case').checked,
+      ignoreBlank: document.getElementById('opt-blank').checked
+    };
+  }
+  function render(){
+    msg.textContent = '';
+    if(inputA.value.length > 200000 || inputB.value.length > 200000){
+      msg.textContent = '入力が大きすぎます。各テキストは20万文字までにしてください。';
+      return;
+    }
+    var ops = diffLines(splitLines(inputA.value), splitLines(inputB.value), opts());
+    lastOps = ops;
+    var s = diffSummary(ops);
+    summary.innerHTML = '共通 <span>' + s.same + '行</span> ／ 追加 <span class="a">' + s.add + '行</span> ／ 削除 <span class="d">' + s.del + '行</span>' + (s.changed > 0 ? ' ／ 変更の組 <span class="c">' + s.changed + '組</span>' : '');
+    if(ops.length === 0){
+      result.innerHTML = '<p style="padding:12px">両方とも空です。テキストを入力して「比較する」を押してください。</p>';
+      return;
+    }
+    var html = '<table>';
+    var aNo = 0, bNo = 0;
+    for(var i = 0; i < ops.length; i++){
+      var op = ops[i];
+      if(op.type === 'same'){
+        aNo++; bNo++;
+        html += '<tr class="same"><td class="n">' + aNo + ' / ' + bNo + '</td><td class="mark">　</td><td class="t">' + escapeHtml(op.a) + '</td></tr>';
+      } else if(op.type === 'del'){
+        aNo++;
+        var oldHtml = escapeHtml(op.a);
+        if(i + 1 < ops.length && ops[i + 1].type === 'add'){
+          oldHtml = wordDiffHtml(op.a, ops[i + 1].b).oldHtml;
+        }
+        html += '<tr class="del"><td class="n">' + aNo + ' / -</td><td class="mark">-</td><td class="t">' + oldHtml + '</td></tr>';
+      } else {
+        bNo++;
+        var newHtml = escapeHtml(op.b);
+        if(i > 0 && ops[i - 1].type === 'del'){
+          newHtml = wordDiffHtml(ops[i - 1].a, op.b).newHtml;
+        }
+        html += '<tr class="add"><td class="n">- / ' + bNo + '</td><td class="mark">+</td><td class="t">' + newHtml + '</td></tr>';
+      }
+    }
+    html += '</table>';
+    result.innerHTML = html;
+  }
+  document.getElementById('btn-diff').addEventListener('click', render);
+  ['opt-trim', 'opt-case', 'opt-blank'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', render);
+  });
+  document.getElementById('btn-sample').addEventListener('click', function(){
+    inputA.value = SAMPLE_A;
+    inputB.value = SAMPLE_B;
+    render();
+  });
+  document.getElementById('btn-clear').addEventListener('click', function(){
+    inputA.value = '';
+    inputB.value = '';
+    lastOps = [];
+    summary.textContent = '';
+    result.innerHTML = '<p style="padding:12px">ここに比較結果が表示されます。</p>';
+    msg.textContent = '';
+  });
+  document.getElementById('btn-copy').addEventListener('click', function(){
+    var text = diffToText(lastOps);
+    if(!text){ msg.textContent = 'コピーする結果がありません。まず比較してください。'; return; }
+    function done(){ msg.textContent = '結果をコピーしました。'; }
+    function fail(){ msg.textContent = 'コピーできませんでした。'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+}
+</script>
+</body>
+</html>

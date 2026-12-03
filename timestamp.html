@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タイムスタンプ変換｜Unix時間と日時を相互変換する無料ツール</title>
+<meta name="description" content="Unix時間（秒・ミリ秒）と日時をその場で相互変換できる無料ツール。日本時間（JST）表示、曜日・ISO 8601つき。入力はブラウザ内で処理されます。">
+<link rel="canonical" href="https://tool.negi-lab.com/timestamp.html">
+<meta property="og:title" content="タイムスタンプ変換｜Unix時間と日時を相互変換する無料ツール">
+<meta property="og:description" content="Unix時間（秒・ミリ秒）と日時をその場で相互変換できる無料ツール。日本時間（JST）表示、曜日・ISO 8601つき。入力はブラウザ内で処理されます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.negi-lab.com/timestamp.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "タイムスタンプ変換", "url": "https://tool.negi-lab.com/timestamp.html", "description": "Unix時間（秒・ミリ秒）と日時をその場で相互変換できる無料ツール。日本時間（JST）表示、曜日・ISO 8601つき。入力はブラウザ内で処理されます。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Webブラウザ", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Unix時間の「秒」と「ミリ秒」はどう見分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "桁数で見分けられます。いまの日時なら秒は10桁（例：1794689000）、ミリ秒は13桁（例：1794689000000）です。このツールでは秒用とミリ秒用のボタンを分けているので、桁数を気にせず使えます。"}}, {"@type": "Question", "name": "日時はどこの時間で表示されますか？", "acceptedAnswer": {"@type": "Answer", "text": "日本時間（JST、UTC+9）で表示します。UTCの表示（ISO 8601）もあわせて出します。"}}, {"@type": "Question", "name": "入力した時刻はサーバーに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。すべての処理はあなたのブラウザの中で行われ、入力した時刻が外部に出ることはありません。"}}]}]}</script>
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1835873052239386" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGBHNX3CXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NGBHNX3CXJ');
+</script>
+</head>
+<body>
+<header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
+<main>
+<h1>タイムスタンプ変換</h1>
+<p class="lead">Unix時間と日時を変換します。Unix時間からは日本時間（JST）の日時を、日時からはUnix時間（秒・ミリ秒）を出します。ログの時刻を読むときや、プログラムの時刻を確かめるときに使えます。処理はブラウザ内で行われます。</p>
+<label for="input-ts">Unix時間（例：1794689000、または 1794689000000）</label>
+<input type="text" id="input-ts" value="1794689000" autocomplete="off" spellcheck="false">
+<div class="row">
+<button id="btn-sec">秒から変換</button>
+<button id="btn-ms">ミリ秒から変換</button>
+<button class="sub" id="btn-now">現在の時刻を入れる</button>
+</div>
+<label for="input-dt">日時（日本時間。例：2026-11-15 14:30:00）</label>
+<input type="text" id="input-dt" value="2026-11-15 14:30:00" autocomplete="off" spellcheck="false">
+<div class="row">
+<button id="btn-dt">日時から変換</button>
+<button class="sub" id="btn-copy">結果をコピー</button>
+</div>
+<p class="note" id="err"></p>
+<div class="out" id="out"></div>
+<section class="faq">
+<h2>よくある質問</h2>
+<details><summary>Unix時間の「秒」と「ミリ秒」はどう見分けますか？</summary><p>桁数で見分けられます。いまの日時なら秒は10桁（例：1794689000）、ミリ秒は13桁（例：1794689000000）です。このツールでは秒用とミリ秒用のボタンを分けているので、桁数を気にせず使えます。</p></details>
+<details><summary>日時はどこの時間で表示されますか？</summary><p>日本時間（JST、UTC+9）で表示します。UTCの表示（ISO 8601）もあわせて出します。</p></details>
+<details><summary>入力した時刻はサーバーに送られますか？</summary><p>送られません。すべての処理はあなたのブラウザの中で行われ、入力した時刻が外部に出ることはありません。</p></details>
+</section>
+<div class="aff">
+<p class="pr">広告：この欄にはアフィリエイトリンクが含まれます。リンク経由で商品が購入されると、運営者に紹介料が支払われる場合があります。</p>
+<script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="4c2fb9c2.c3e2b140.4c2fb9c3.cbd16d01";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="468x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1794406617185";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
+</div>
+<div class="cta">
+<b>データ収集そのものを頼みたい方へ</b>
+<p class="note">Webサイトからのデータ収集を代行しています。取得できるかの確認とサンプル10件は無料です。</p>
+<a href="https://coconala.com/services/4501486" rel="noopener">ココナラで相談する（無料確認つき）</a>
+</div>
+</main>
+<footer class="site"><a href="index.html">ツール一覧へ</a> ｜ <a href="about.html">このサイトについて・運営者情報</a></footer>
+<script>
+/* 純粋関数（Nodeでの検証用にdocument依存なし） */
+var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+var MAX_MS = 253402268399999; /* 9999-12-31T23:59:59.999 JST（= 9999-12-31T14:59:59.999Z） */
+function pad(n, len){
+  var s = String(n);
+  while (s.length < (len || 2)) s = '0' + s;
+  return s;
+}
+function formatJst(ms){
+  var d = new Date(ms + 9 * 3600 * 1000); /* UTCのgetterでJSTを読む */
+  return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) +
+    ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + ':' + pad(d.getUTCSeconds()) +
+    ' (' + WEEKDAYS[d.getUTCDay()] + ') JST';
+}
+function formatIso(ms){
+  return new Date(ms).toISOString();
+}
+function parseTimestamp(text, unit){
+  var s = String(text).trim().replace(/,/g, '');
+  if (!/^-?\d+(\.\d+)?$/.test(s)) throw new Error('Unix時間は数字で入力してください');
+  var n = Number(s);
+  if (!isFinite(n)) throw new Error('Unix時間は数字で入力してください');
+  var ms = unit === 'ms' ? n : n * 1000;
+  if (ms < 0 || ms > MAX_MS) throw new Error('扱えるのは1970-01-01から9999-12-31までの時刻です');
+  return ms;
+}
+function parseDateTimeText(text){
+  var m = String(text).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+  if (!m) throw new Error('日時は「2026-11-15 14:30:00」のように入力してください');
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var h = Number(m[4]), mi = Number(m[5]), s = m[6] ? Number(m[6]) : 0;
+  if (mo < 1 || mo > 12) throw new Error('月は1〜12で入力してください');
+  if (d < 1 || d > 31) throw new Error('日は1〜31で入力してください');
+  if (h > 23 || mi > 59 || s > 59) throw new Error('時刻は00:00:00〜23:59:59で入力してください');
+  var ms = Date.UTC(y, mo - 1, d, h, mi, s) - 9 * 3600 * 1000; /* JSTとして解釈 */
+  var check = new Date(ms + 9 * 3600 * 1000); /* JSTの各要素で照合 */
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d ||
+      check.getUTCHours() !== h || check.getUTCMinutes() !== mi || check.getUTCSeconds() !== s) {
+    throw new Error('存在しない日時です（うるう年や月末を確認してください）');
+  }
+  if (ms < 0 || ms > MAX_MS) throw new Error('扱えるのは1970-01-01から9999-12-31までの時刻です');
+  return ms;
+}
+function describeMs(ms){
+  return 'JST: ' + formatJst(ms) + '\nUTC: ' + formatIso(ms) +
+    '\nUnix秒: ' + Math.floor(ms / 1000) + '\nUnixミリ秒: ' + ms;
+}
+if (typeof document !== 'undefined') {
+  function showMs(ms){
+    document.getElementById('out').textContent = describeMs(ms);
+    document.getElementById('err').textContent = '';
+  }
+  function fail(e){
+    document.getElementById('err').textContent = e.message;
+    document.getElementById('out').textContent = '';
+  }
+  document.getElementById('btn-sec').addEventListener('click', function(){
+    try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'sec')); } catch (e) { fail(e); }
+  });
+  document.getElementById('btn-ms').addEventListener('click', function(){
+    try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'ms')); } catch (e) { fail(e); }
+  });
+  document.getElementById('btn-dt').addEventListener('click', function(){
+    try { showMs(parseDateTimeText(document.getElementById('input-dt').value)); } catch (e) { fail(e); }
+  });
+  document.getElementById('btn-now').addEventListener('click', function(){
+    var now = Date.now();
+    document.getElementById('input-ts').value = String(Math.floor(now / 1000));
+    showMs(now);
+  });
+  document.getElementById('btn-copy').addEventListener('click', function(){
+    var text = document.getElementById('out').textContent;
+    if (!text) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(text);
+  });
+  showMs(parseTimestamp(document.getElementById('input-ts').value, 'sec'));
+}
+</script>
+</body>
+</html>

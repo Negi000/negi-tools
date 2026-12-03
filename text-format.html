@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テキスト整形｜全角・半角変換、空白・改行の整理を無料で</title>
+<meta name="description" content="全角と半角の変換、行頭・行末の空白除去、連続空白の整理、空行の除去、改行やタブの置換をまとめて行う無料ツール。入力はブラウザ内で処理されます。">
+<link rel="canonical" href="https://tool.negi-lab.com/text-format.html">
+<meta property="og:title" content="テキスト整形｜全角・半角変換、空白・改行の整理を無料で">
+<meta property="og:description" content="全角と半角の変換、行頭・行末の空白除去、連続空白の整理、空行の除去、改行やタブの置換をまとめて行う無料ツール。入力はブラウザ内で処理されます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.negi-lab.com/text-format.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "テキスト整形", "url": "https://tool.negi-lab.com/text-format.html", "description": "全角と半角の変換、行頭・行末の空白除去、連続空白の整理、空行の除去、改行やタブの置換をまとめて行う無料ツール。入力はブラウザ内で処理されます。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Webブラウザ", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "全角と半角とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "全角は日本語の文字と同じ幅の文字（Ａ１あなど）、半角はその半分の幅の文字（A1aなど）です。データ入力では半角にそろえる場面が多くあります。"}}, {"@type": "Question", "name": "入力したテキストはサーバーに送られますか？", "acceptedAnswer": {"@type": "Answer", "text": "送られません。すべての処理はあなたのブラウザの中で行われ、入力したテキストが外部に出ることはありません。"}}, {"@type": "Question", "name": "Excelに貼り付けるときはどの変換が便利ですか？", "acceptedAnswer": {"@type": "Answer", "text": "「全角英数字→半角」「行頭・行末の空白を除去」「空行を除去」を使うと、セルに貼ったときに余計な空白やずれが減ります。タブ区切りの表は「タブをカンマに置換」でCSVにできます。"}}]}]}</script>
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1835873052239386" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGBHNX3CXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NGBHNX3CXJ');
+</script>
+</head>
+<body>
+<header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
+<main>
+<h1>テキスト整形</h1>
+<p class="lead">全角・半角の変換や、空白・改行の整理をまとめて行います。データ入力の前処理や、貼り付け前の整えに使えます。処理はブラウザ内で行われます。</p>
+<textarea id="in" placeholder="整形したいテキストを貼り付けてください"></textarea>
+<div class="row" id="opts">
+<label><input type="checkbox" id="opt-zen2han" checked>全角英数字→半角</label>
+<label><input type="checkbox" id="opt-han2zen">半角カタカナ→全角</label>
+<label><input type="checkbox" id="opt-trim" checked>行頭・行末の空白を除去</label>
+<label><input type="checkbox" id="opt-collapse">連続する空白を1つに</label>
+<label><input type="checkbox" id="opt-noempty">空行を除去</label>
+<label><input type="checkbox" id="opt-tab2comma">タブをカンマに置換</label>
+<label>改行を<select id="opt-newline"><option value="">置換しない</option><option value=" ">スペースに置換</option><option value=",">カンマに置換</option><option value="、">読点に置換</option></select></label>
+</div>
+<div class="row">
+<button id="btn-convert">変換する</button>
+<button class="sub" id="btn-sample">サンプルを入れる</button>
+<button class="sub" id="btn-clear">クリア</button>
+</div>
+<div class="out" id="out"></div>
+<div class="row">
+<button class="sub" id="btn-copy">結果をコピー</button>
+<button class="sub" id="btn-download">テキストで保存</button>
+</div>
+<p class="note" id="stat"></p>
+<section class="faq">
+<h2>よくある質問</h2>
+<details><summary>全角と半角とは何ですか？</summary><p>全角は日本語の文字と同じ幅の文字（Ａ１あなど）、半角はその半分の幅の文字（A1aなど）です。データ入力では半角にそろえる場面が多くあります。</p></details>
+<details><summary>入力したテキストはサーバーに送られますか？</summary><p>送られません。すべての処理はあなたのブラウザの中で行われ、入力したテキストが外部に出ることはありません。</p></details>
+<details><summary>Excelに貼り付けるときはどの変換が便利ですか？</summary><p>「全角英数字→半角」「行頭・行末の空白を除去」「空行を除去」を使うと、セルに貼ったときに余計な空白やずれが減ります。タブ区切りの表は「タブをカンマに置換」でCSVにできます。</p></details>
+</section>
+<div class="aff">
+<p class="pr">広告：この欄にはアフィリエイトリンクが含まれます。リンク経由で商品が購入されると、運営者に紹介料が支払われる場合があります。</p>
+<script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="4c2fb9c2.c3e2b140.4c2fb9c3.cbd16d01";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="468x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1794406617185";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
+</div>
+<div class="cta">
+<b>データ収集そのものを頼みたい方へ</b>
+<p class="note">Webサイトからのデータ収集を代行しています。取得できるかの確認とサンプル10件は無料です。</p>
+<a href="https://coconala.com/services/4501486" rel="noopener">ココナラで相談する（無料確認つき）</a>
+</div>
+</main>
+<footer class="site"><a href="index.html">ツール一覧へ</a> ｜ <a href="about.html">このサイトについて・運営者情報</a></footer>
+<script>
+/* 純粋関数（Nodeでの検証用にdocument依存なし） */
+function zen2han(s){
+  return s.replace(/[Ａ-Ｚａ-ｚ０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/　/g, ' ').replace(/．/g, '.').replace(/，/g, ',').replace(/－/g, '-').replace(/／/g, '/')
+    .replace(/（/g, '(').replace(/）/g, ')').replace(/％/g, '%').replace(/＠/g, '@');
+}
+var HAN_KANA = {'ｧ':'ァ','ｨ':'ィ','ｩ':'ゥ','ｪ':'ェ','ｫ':'ォ','ｬ':'ャ','ｭ':'ュ','ｮ':'ョ','ｯ':'ッ','ｱ':'ア','ｲ':'イ','ｳ':'ウ','ｴ':'エ','ｵ':'オ','ｶ':'カ','ｷ':'キ','ｸ':'ク','ｹ':'ケ','ｺ':'コ','ｻ':'サ','ｼ':'シ','ｽ':'ス','ｾ':'セ','ｿ':'ソ','ﾀ':'タ','ﾁ':'チ','ﾂ':'ツ','ﾃ':'テ','ﾄ':'ト','ﾅ':'ナ','ﾆ':'ニ','ﾇ':'ヌ','ﾈ':'ネ','ﾉ':'ノ','ﾊ':'ハ','ﾋ':'ヒ','ﾌ':'フ','ﾍ':'ヘ','ﾎ':'ホ','ﾏ':'マ','ﾐ':'ミ','ﾑ':'ム','ﾒ':'メ','ﾓ':'モ','ﾔ':'ヤ','ﾕ':'ユ','ﾖ':'ヨ','ﾗ':'ラ','ﾘ':'リ','ﾙ':'ル','ﾚ':'レ','ﾛ':'ロ','ﾜ':'ワ','ﾝ':'ン','ｰ':'ー','｡':'。','､':'、','･':'・','｢':'「','｣':'」'};
+var DAKUTEN = {'ｶ':'ガ','ｷ':'ギ','ｸ':'グ','ｹ':'ゲ','ｺ':'ゴ','ｻ':'ザ','ｼ':'ジ','ｽ':'ズ','ｾ':'ゼ','ｿ':'ゾ','ﾀ':'ダ','ﾁ':'ヂ','ﾂ':'ヅ','ﾃ':'デ','ﾄ':'ド','ﾊ':'バ','ﾋ':'ビ','ﾌ':'ブ','ﾍ':'ベ','ﾎ':'ボ','ｳ':'ヴ'};
+var HANDAKUTEN = {'ﾊ':'パ','ﾋ':'ピ','ﾌ':'プ','ﾍ':'ペ','ﾎ':'ポ'};
+function hanKana2zen(s){
+  return s.replace(/[ｦ-ﾝｰ｡､･｢｣][ﾞﾟ]?/g, function(m){
+    var base = m.charAt(0), mark = m.charAt(1);
+    if (mark === 'ﾞ' && DAKUTEN[base]) return DAKUTEN[base];
+    if (mark === 'ﾟ' && HANDAKUTEN[base]) return HANDAKUTEN[base];
+    return HAN_KANA[base] || m;
+  });
+}
+function formatText(input, opts){
+  var s = input;
+  if (opts.zen2han) s = zen2han(s);
+  if (opts.han2zen) s = hanKana2zen(s);
+  var lines = s.split('\n');
+  if (opts.trim) lines = lines.map(function(l){ return l.replace(/^[ \t　]+/, '').replace(/[ \t　]+$/, ''); });
+  if (opts.collapse) lines = lines.map(function(l){ return l.replace(/[ \t　]{2,}/g, ' '); });
+  if (opts.noempty) lines = lines.filter(function(l){ return l.length > 0; });
+  if (opts.tab2comma) lines = lines.map(function(l){ return l.replace(/\t/g, ','); });
+  s = lines.join('\n');
+  if (opts.newline) s = s.replace(/\n/g, opts.newline);
+  return s;
+}
+if (typeof document !== 'undefined') {
+  var SAMPLE = '　ＡＢＣ１２３　株式会社　\n\nｶﾌﾞｼｷｶﾞｲｼｬ　ﾃｽﾄ\n　　重複　　空白　　の　　行　　\n名前\t年齢\t住所';
+  document.getElementById('btn-convert').addEventListener('click', function(){
+    var input = document.getElementById('in').value;
+    var opts = {
+      zen2han: document.getElementById('opt-zen2han').checked,
+      han2zen: document.getElementById('opt-han2zen').checked,
+      trim: document.getElementById('opt-trim').checked,
+      collapse: document.getElementById('opt-collapse').checked,
+      noempty: document.getElementById('opt-noempty').checked,
+      tab2comma: document.getElementById('opt-tab2comma').checked,
+      newline: document.getElementById('opt-newline').value
+    };
+    var out = formatText(input, opts);
+    document.getElementById('out').textContent = out;
+    var changed = 0;
+    var n = Math.max(input.length, out.length);
+    for (var i = 0; i < n; i++) { if (input[i] !== out[i]) changed++; }
+    document.getElementById('stat').textContent = '変換前 ' + input.length + ' 文字 → 変換後 ' + out.length + ' 文字（変わった位置：約' + changed + 'か所）';
+  });
+  document.getElementById('btn-sample').addEventListener('click', function(){
+    document.getElementById('in').value = SAMPLE;
+  });
+  document.getElementById('btn-clear').addEventListener('click', function(){
+    document.getElementById('in').value = '';
+    document.getElementById('out').textContent = '';
+    document.getElementById('stat').textContent = '';
+  });
+  document.getElementById('btn-copy').addEventListener('click', function(){
+    var t = document.getElementById('out').textContent;
+    if (t) navigator.clipboard.writeText(t);
+  });
+  document.getElementById('btn-download').addEventListener('click', function(){
+    var t = document.getElementById('out').textContent;
+    if (!t) return;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([t], {type: 'text/plain;charset=utf-8'}));
+    a.download = 'text-format.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+}
+</script>
+</body>
+</html>
