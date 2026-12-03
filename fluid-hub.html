@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流体・管路計算ハブ｜管摩擦・損失・流量計測・圧縮性流体の計算13件</title>
+<meta name="description" content="コールブルック式、ハーゲン・ポアズイユ、局部損失、マニング式、オリフィス・ベンチュリ・ピトー管、よどみ点・衝撃波まで、流体と管路の計算13件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.hub-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:84px}
+.hub-panel.closed .panel-body{display:none}
+.hub-toggle{float:right;font-size:12px}
+.hub-group{font-weight:700;margin-top:10px;list-style:none}
+.hub-group-h{margin-top:34px}
+#hub-search{width:100%;box-sizing:border-box;padding:10px;font-size:16px}
+.hub-panel mark{background:transparent}
+.hub-shared{border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+.hub-shared label{display:block;margin-top:8px}
+.hub-shared button{margin:10px 8px 0 0}
+.hub-send-v{margin-top:10px}
+
+/* colebrook */
+.cb-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.cb-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* hagen-poiseuille */
+.hp-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.hp-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* hazen-williams */
+.hw-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.hw-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* minor-loss */
+.ml-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.ml-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* sudden-contraction */
+.sc-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.sc-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* sudden-expansion */
+.se-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.se-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* manning */
+.mn-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.mn-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* torricelli */
+.tc-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.tc-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* orifice */
+.or-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.or-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* venturi */
+.vt-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.vt-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* pitot-tube */
+.pt-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.pt-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* stagnation-pressure */
+.sp-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.sp-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* shock-jump */
+.sj-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.sj-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
+<main>
+<h1>流体・管路計算ハブ</h1>
+<p class="lead">管摩擦・損失・開水路・流量計測・圧縮性流体の計算13件を1ページにまとめました。各計算はパネル単位で動き、アンカーURL（例：fluid-hub.html#colebrook）で直接開けます。処理はブラウザ内で行われます。</p>
+<label for="hub-search">パネルを検索（名前・別名で絞り込み）</label>
+<input type="text" id="hub-search" placeholder="例：ピトー、ボルダ、摩擦">
+<nav aria-label="目次"><ul>
+<li class="hub-group">摩擦・管路損失（3）</li>
+<li><a href="#colebrook">コールブルック式計算</a></li>
+<li><a href="#hagen-poiseuille">ハーゲン・ポアズイユの式計算</a></li>
+<li><a href="#hazen-williams">ヘーゼン・ウィリアムス式計算</a></li>
+<li class="hub-group">局部損失（3）</li>
+<li><a href="#minor-loss">局部損失計算</a></li>
+<li><a href="#sudden-contraction">急縮小損失計算</a></li>
+<li><a href="#sudden-expansion">急拡大損失計算</a></li>
+<li class="hub-group">開水路・タンク（2）</li>
+<li><a href="#manning">マニング式計算</a></li>
+<li><a href="#torricelli">トリチェリの定理計算</a></li>
+<li class="hub-group">流量計測（3）</li>
+<li><a href="#orifice">オリフィス流量計算</a></li>
+<li><a href="#venturi">ベンチュリ管流量計算</a></li>
+<li><a href="#pitot-tube">ピトー管流速計算</a></li>
+<li class="hub-group">圧縮性流体（2）</li>
+<li><a href="#stagnation-pressure">よどみ点圧力・温度計算</a></li>
+<li><a href="#shock-jump">衝撃波の跳躍条件計算</a></li>
+</ul></nav>
+
+<section class="hub-shared" id="hub-shared-main" aria-label="共有入力">
+<h2>共有入力（密度・管径・流速）</h2>
+<p>プリセット変更か「共有を適用」を押したときだけ、対応パネルへ反映します。各パネルで個別に書き換えた値は上書きしません（共有から外れた扱いになります）。範囲外の値は受け側の検証範囲に合わせて反映せず、理由を下に表示します。</p>
+<label for="shared-rho-preset">密度プリセット</label>
+<select id="shared-rho-preset">
+<option value="">任意入力</option>
+<option value="1000">水（1,000 kg/m³）</option>
+<option value="1.225">空気（1.225 kg/m³）</option>
+</select>
+<label for="shared-rho">密度 ρ（kg/m³）</label>
+<input type="text" id="shared-rho" value="1000">
+<label for="shared-d">管径 D（mm）※コールブルック／ハーゲン・ポアズイユの管径、急縮小・急拡大の大径側、オリフィス・ベンチュリの入口径へ</label>
+<input type="text" id="shared-d" value="100">
+<label for="shared-v">流速 v（m/s）※局部損失3件へ（急縮小は小径側 v2、急拡大は小径側 v1 が基準）</label>
+<input type="text" id="shared-v" value="2">
+<button type="button" id="shared-apply">共有を適用</button>
+<button type="button" id="shared-apply-force">全パネルへ再適用（外れたパネルも含む）</button>
+<p id="shared-status" role="status"></p>
+</section>
+
+<h2 class="hub-group-h">摩擦・管路損失（3）</h2>
+<section class="hub-panel" id="colebrook" data-search="コールブルック式計算 colebrook ダルシー摩擦係数 ムーディー">
+<button class="hub-toggle" data-target="colebrook" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>コールブルック式計算</h2>
+<p class="lead">レイノルズ数と管径・管内面の粗さから、管摩擦係数（ダルシー摩擦係数）をコールブルック式の反復計算で求めます。既定値はレイノルズ数100,000・管径100 mm・粗さ0.045 mmの例です。処理はブラウザ内で行われます。</p>
+<label for="cb-re">レイノルズ数 Re（0より大きく1,000,000,000以下）</label>
+<input type="text" id="cb-re" value="100000">
+<label for="cb-d">管径 D（mm、0より大きく10,000以下）</label>
+<input type="text" id="cb-d" value="100">
+<label for="cb-eps">粗さ ε（mm、0以上10以下）※市販鋼管は約0.045、滑らかな管は0に近い値</label>
+<input type="text" id="cb-eps" value="0.045">
+<div class="out cb-result" id="cb-out"></div>
+<p class="cb-sub" id="cb-sub"></p>
+<p class="note" id="cb-msg"></p>
+<div class="row">
+<button id="btn-calc-colebrook">計算する</button>
+<button class="sub" id="btn-copy-colebrook">結果をコピー</button>
+</div>
+<p class="note" id="cb-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">乱流では 1÷√f＝－2×log10（ε÷（3.7×D）＋2.51÷（Re×√f）） を f について反復計算で解きます。相対粗さは ε÷D です。層流（Reが約2,300以下）では f＝64÷Re を使います。あわせて、明示的な近似式であるハーランド式 f＝｛－1.8×log10（（ε÷（3.7×D））^1.11＋6.9÷Re）｝^-2 の値も表示します。既定例では相対粗さ0.00045、管摩擦係数は約0.020120（ハーランド近似は約0.019855）になります。求めた f は、ダルシー・ワイスバッハ式 Δp＝f×（L÷D）×0.5×ρ×v² で圧力損失の計算に使えます。</p>
+</div>
+</section>
+<section class="hub-panel" id="hagen-poiseuille" data-search="ハーゲン・ポアズイユの式計算 hagen-poiseuille">
+<button class="hub-toggle" data-target="hagen-poiseuille" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ハーゲン・ポアズイユの式計算</h2>
+<p class="lead">円管内の層流について、粘度・管長・管径・体積流量から圧力損失を計算します。既定値は粘度0.001 Pa・s・管長10 m・管径20 mm・流量0.02 L/s・密度1,000 kg/m³の例です。処理はブラウザ内で行われます。</p>
+<label for="hp-mu">粘度 μ（Pa・s、0より大きく1,000以下）※水は約0.001</label>
+<input type="text" id="hp-mu" value="0.001">
+<label for="hp-len">管長 L（m、0より大きく100,000以下）</label>
+<input type="text" id="hp-len" value="10">
+<label for="hp-d">管径 D（mm、0より大きく10,000以下）</label>
+<input type="text" id="hp-d" value="20">
+<label for="hp-q">体積流量 Q（L/s、0以上1,000,000以下）</label>
+<input type="text" id="hp-q" value="0.02">
+<label for="hp-rho">密度 ρ（kg/m³、0より大きく100,000以下）※レイノルズ数の計算用</label>
+<input type="text" id="hp-rho" value="1000">
+<div class="out hp-result" id="hp-out"></div>
+<p class="hp-sub" id="hp-sub"></p>
+<p class="note" id="hp-msg"></p>
+<div class="row">
+<button id="btn-calc-hagen-poiseuille">計算する</button>
+<button class="sub" id="btn-copy-hagen-poiseuille">結果をコピー</button>
+</div>
+<p class="note" id="hp-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">圧力損失 Δp＝128×μ×L×Q÷（π×D⁴） で計算します。平均流速は流量を管の断面積で割った値、レイノルズ数は Re＝ρ×v×D÷μ です。壁面せん断応力は τ＝Δp×D÷（4×L） です。既定例では Δp は約50.9296 Pa、平均流速は約0.063662 m/s、レイノルズ数は約1,273.24（層流）になります。圧力損失は管径の4乗に反比例するのが特徴で、管径が2倍になると16分の1、流量が2倍になると2倍になります。この式は層流でのみ成り立つため、レイノルズ数が大きい流れには使えません。</p>
+</div>
+</section>
+<section class="hub-panel" id="hazen-williams" data-search="ヘーゼン・ウィリアムス式計算 hazen-williams ヘーゼンウィリアムス">
+<button class="hub-toggle" data-target="hazen-williams" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ヘーゼン・ウィリアムス式計算</h2>
+<p class="lead">水道管などの管路について、流速係数Cと径深、動水勾配と通水断面積から、ヘーゼン・ウィリアムス式で平均流速と流量を求めます。既定値は流速係数130・径深0.25 m・勾配0.001・断面積2 m²の例です。処理はブラウザ内で行われます。</p>
+<label for="hw-c">流速係数 C（0より大きく300以下）※塩ビ・鋼管（新）約130〜150、鋳鉄管（新）約120〜130、古い鋳鉄管約80〜100</label>
+<input type="text" id="hw-c" value="130">
+<label for="hw-r">径深 R（m、0より大きく100以下）※通水断面積÷潤辺、満管の円管では管径÷4</label>
+<input type="text" id="hw-r" value="0.25">
+<label for="hw-s">動水勾配 S（0以上1以下）※例：1/1000＝0.001</label>
+<input type="text" id="hw-s" value="0.001">
+<label for="hw-a">通水断面積 A（m²、0より大きく100,000以下）</label>
+<input type="text" id="hw-a" value="2">
+<div class="out hw-result" id="hw-out"></div>
+<p class="hw-sub" id="hw-sub"></p>
+<p class="note" id="hw-msg"></p>
+<div class="row">
+<button id="btn-calc-hazen-williams">計算する</button>
+<button class="sub" id="btn-copy-hazen-williams">結果をコピー</button>
+</div>
+<p class="note" id="hw-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">ヘーゼン・ウィリアムス式は、SI単位では V＝0.849×C×R^0.63×S^0.54 です。Vは平均流速（m/s）、Cは流速係数、Rは径深（m）、Sは動水勾配です。流量は Q＝A×V（Aは通水断面積）で求めます。既定例では平均流速は約1.1055 m/s、流量は約2.2110 m³/s（約2,210.97 L/s、約132.66 m³/min）になります。流速係数が大きいほど、また勾配が大きいほど流速は速くなります。勾配が0の場合は流速・流量とも0になります。この式は主に常温の水の管路流れに使う経験式で、油など水以外の液体や、開水路の設計には向きません。開水路にはマニング式計算、管内の層流にはハーゲン・ポアズイユの式計算もあわせて使えます。</p>
+</div>
+</section>
+<h2 class="hub-group-h">局部損失（3）</h2>
+<section class="hub-panel" id="minor-loss" data-search="局部損失計算 minor-loss">
+<button class="hub-toggle" data-target="minor-loss" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>局部損失計算</h2>
+<p class="lead">エルボ・弁・入口・出口などの損失係数Kと、流体の密度・流速から、局部損失（圧力損失と損失水頭）を求めます。既定値は損失係数1.0・密度1,000 kg/m³・流速2 m/sの例です。処理はブラウザ内で行われます。</p>
+<label for="ml-k">損失係数 K（0以上1,000以下）※目安：入口約0.5、出口約1.0、90度エルボ約0.9、全開の玉形弁約10</label>
+<input type="text" id="ml-k" value="1">
+<label for="ml-rho">密度 ρ（kg/m³、0より大きく20,000以下）※水は約1,000、空気は約1.2</label>
+<input type="text" id="ml-rho" value="1000">
+<label for="ml-v">流速 v（m/s、0以上100以下）</label>
+<input type="text" id="ml-v" value="2">
+<div class="out ml-result" id="ml-out"></div>
+<p class="ml-sub" id="ml-sub"></p>
+<p class="note" id="ml-msg"></p>
+<div class="row">
+<button id="btn-calc-minor-loss">計算する</button>
+<button class="sub" id="btn-copy-minor-loss">結果をコピー</button>
+</div>
+<p class="note" id="ml-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">局部損失の圧力損失は Δp＝K×0.5×ρ×v²、損失水頭は h＝K×v²÷（2×g）です（g＝9.80665 m/s²）。動圧は 0.5×ρ×v² です。既定例では動圧2,000 Pa、圧力損失は約2,000 Pa（2 kPa）、損失水頭は約0.2039 mになります。複数の部品がある場合は、各部品のKの合計を使って全体の局部損失を求められます。管の摩擦による損失は、コールブルック式で管摩擦係数を求めてからダルシー・ワイスバッハ式で計算します。</p>
+</div>
+</section>
+<section class="hub-panel" id="sudden-contraction" data-search="急縮小損失計算 sudden-contraction 急縮">
+<button class="hub-toggle" data-target="sudden-contraction" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>急縮小損失計算</h2>
+<p class="lead">管径が急に狭くなる部分について、大径側と小径側の管径、小径側の流速と流体の密度から、実用近似式で損失係数と圧力損失・損失水頭を求めます。既定値は大径100 mm・小径50 mm・流速2 m/s・密度1,000 kg/m³の例です。処理はブラウザ内で行われます。</p>
+<label for="sc-d1">大径側の管径 D1（mm、0より大きく10,000以下）</label>
+<input type="text" id="sc-d1" value="100">
+<label for="sc-d2">小径側の管径 D2（mm、0より大きくD1以下）</label>
+<input type="text" id="sc-d2" value="50">
+<label for="sc-v">小径側の流速 v2（m/s、0以上100以下）</label>
+<input type="text" id="sc-v" value="2">
+<label for="sc-rho">密度 ρ（kg/m³、0より大きく20,000以下）※水は約1,000、空気は約1.2</label>
+<input type="text" id="sc-rho" value="1000">
+<div class="out sc-result" id="sc-out"></div>
+<p class="sc-sub" id="sc-sub"></p>
+<p class="note" id="sc-msg"></p>
+<div class="row">
+<button id="btn-calc-sudden-contraction">計算する</button>
+<button class="sub" id="btn-copy-sudden-contraction">結果をコピー</button>
+</div>
+<p class="note" id="sc-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">急縮小の損失係数は、鋭い縁の場合の実用近似として K≒0.5×（1－A2÷A1） を使います。断面積は管径の2乗に比例するため、A2÷A1＝（D2÷D1）² となります。圧力損失は Δp＝K×0.5×ρ×v2²、損失水頭は h＝K×v2²÷（2×g）です（g＝9.80665 m/s²、v2は小径側の流速）。大径側の流速は連続の式から v1＝v2×A2÷A1 です。既定例では断面積比0.25、Kは0.375、圧力損失は約750 Pa（0.75 kPa）、損失水頭は約0.076479 m、大径側の流速は0.5 m/sになります。実際の損失係数は縁の丸みや形状で変わるため、角を丸めた入口では損失は小さくなります。広がる場合の損失は急拡大損失計算、一般の部品の損失は局部損失計算、管摩擦の損失は管の圧力損失計算もあわせて使えます。</p>
+</div>
+</section>
+<section class="hub-panel" id="sudden-expansion" data-search="急拡大損失計算 sudden-expansion ボルダ・カルノー 急拡">
+<button class="hub-toggle" data-target="sudden-expansion" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>急拡大損失計算</h2>
+<p class="lead">管径が急に広がる部分について、小径側と大径側の管径、小径側の流速と流体の密度から、ボルダ・カルノーの式で損失係数と圧力損失・損失水頭を求めます。既定値は小径50 mm・大径100 mm・流速2 m/s・密度1,000 kg/m³の例です。処理はブラウザ内で行われます。</p>
+<label for="se-d1">小径側の管径 D1（mm、0より大きく10,000以下）</label>
+<input type="text" id="se-d1" value="50">
+<label for="se-d2">大径側の管径 D2（mm、D1以上10,000以下）</label>
+<input type="text" id="se-d2" value="100">
+<label for="se-v">小径側の流速 v1（m/s、0以上100以下）</label>
+<input type="text" id="se-v" value="2">
+<label for="se-rho">密度 ρ（kg/m³、0より大きく20,000以下）※水は約1,000、空気は約1.2</label>
+<input type="text" id="se-rho" value="1000">
+<div class="out se-result" id="se-out"></div>
+<p class="se-sub" id="se-sub"></p>
+<p class="note" id="se-msg"></p>
+<div class="row">
+<button id="btn-calc-sudden-expansion">計算する</button>
+<button class="sub" id="btn-copy-sudden-expansion">結果をコピー</button>
+</div>
+<p class="note" id="se-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">急拡大の損失係数は K＝（1－A1÷A2）² です。断面積は管径の2乗に比例するため、A1÷A2＝（D1÷D2）² となります。圧力損失は Δp＝K×0.5×ρ×v1²、損失水頭は h＝K×v1²÷（2×g）です（g＝9.80665 m/s²）。大径側の流速は連続の式から v2＝v1×A1÷A2 です。既定例では断面積比0.25、Kは0.5625、圧力損失は約1,125 Pa（1.125 kPa）、損失水頭は約0.1147 m、大径側の流速は0.5 m/sになります。管出口（タンクへ放出）の損失は、拡大比が非常に大きい場合の近似として K≒1 で扱えます。一般の部品の損失は局部損失計算、管摩擦の損失は管の圧力損失計算もあわせて使えます。</p>
+</div>
+</section>
+
+<section class="hub-shared" id="hub-shared-g3" aria-label="開水路の共有入力">
+<h3>このグループの共有入力（径深・勾配・断面積）</h3>
+<p>ヘーゼン・ウィリアムスとマニングで共通の R・S・A です。「適用」を押したときだけ両パネルへ反映します（C と n は式固有なので共有しません）。初期値はヘーゼン・ウィリアムス側の値です。</p>
+<label for="g3-r">径深 R（m）</label>
+<input type="text" id="g3-r" value="0.25">
+<label for="g3-s">勾配 S</label>
+<input type="text" id="g3-s" value="0.001">
+<label for="g3-a">通水断面積 A（m²）</label>
+<input type="text" id="g3-a" value="2">
+<button type="button" id="g3-apply">R・S・Aを両パネルへ適用</button>
+<p id="g3-status" role="status"></p>
+</section>
+
+<h2 class="hub-group-h">開水路・タンク（2）</h2>
+<section class="hub-panel" id="manning" data-search="マニング式計算 manning">
+<button class="hub-toggle" data-target="manning" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>マニング式計算</h2>
+<p class="lead">開水路の流れについて、粗度係数nと径深、水面勾配と通水断面積から、マニング式で平均流速と流量を求めます。既定値は粗度係数0.013・径深0.5 m・勾配0.001・断面積2 m²の例です。処理はブラウザ内で行われます。</p>
+<label for="mn-n">粗度係数 n（0より大きく1以下）※コンクリート約0.013、土水路約0.025、自然河川約0.030</label>
+<input type="text" id="mn-n" value="0.013">
+<label for="mn-r">径深 R（m、0より大きく100以下）※通水断面積÷潤辺</label>
+<input type="text" id="mn-r" value="0.5">
+<label for="mn-s">水面勾配 S（0以上1以下）※例：1/1000＝0.001</label>
+<input type="text" id="mn-s" value="0.001">
+<label for="mn-a">通水断面積 A（m²、0より大きく100,000以下）</label>
+<input type="text" id="mn-a" value="2">
+<div class="out mn-result" id="mn-out"></div>
+<p class="mn-sub" id="mn-sub"></p>
+<p class="note" id="mn-msg"></p>
+<div class="row">
+<button id="btn-calc-manning">計算する</button>
+<button class="sub" id="btn-copy-manning">結果をコピー</button>
+</div>
+<p class="note" id="mn-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">マニング式は V＝（1÷n）×R^(2/3)×S^(1/2) です。Vは平均流速（m/s）、nは粗度係数、Rは径深（m）、Sは水面勾配です。流量は Q＝A×V（Aは通水断面積）で求めます。既定例では平均流速は約1.5324 m/s、流量は約3.0648 m³/s（約3,064.78 L/s、約183.89 m³/min）になります。粗度係数が大きいほど、また勾配が小さいほど流速は遅くなります。勾配が0の場合は流速・流量とも0になります。この式は等流（流速や水深が場所で変わらない流れ）の近似であり、実際の設計では水路形状や粗度の選定を別途確認してください。管内の流れにはハーゲン・ポアズイユの式計算や管の圧力損失計算もあわせて使えます。</p>
+</div>
+</section>
+<section class="hub-panel" id="torricelli" data-search="トリチェリの定理計算 torricelli">
+<button class="hub-toggle" data-target="torricelli" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>トリチェリの定理計算</h2>
+<p class="lead">タンクの液面から穴までの高さ（水位）と穴の直径から、流出速度と流量を計算します。既定値は水位2 m・穴径20 mm・流量係数1の例です。重力加速度は9.80665 m/s²を使います。処理はブラウザ内で行われます。</p>
+<label for="tc-h">水位 h（m、0以上1,000以下）※液面から穴までの高さ</label>
+<input type="text" id="tc-h" value="2">
+<label for="tc-d">穴径 d（mm、0より大きく10,000以下）</label>
+<input type="text" id="tc-d" value="20">
+<label for="tc-cd">流量係数 Cd（0より大きく1以下）</label>
+<input type="text" id="tc-cd" value="1">
+<div class="out tc-result" id="tc-out"></div>
+<p class="tc-sub" id="tc-sub"></p>
+<p class="note" id="tc-msg"></p>
+<div class="row">
+<button id="btn-calc-torricelli">計算する</button>
+<button class="sub" id="btn-copy-torricelli">結果をコピー</button>
+</div>
+<p class="note" id="tc-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">トリチェリの定理では、流出速度 v＝√（2×g×h） です（gは重力加速度、hは液面から穴までの高さ）。穴の断面積 A＝π×（d÷2）²、体積流量 Q＝Cd×A×v で計算します。既定例では v は約6.2631 m/s、断面積は約0.00031416 m²、体積流量は約0.0019676 m³/s（約1.9676 L/s、約0.118057 m³/min）になります。水位が下がると流出は弱まるため、実際の排水では時間とともに流量も減ります。この計算は水位が一定の場合の瞬時値です。</p>
+</div>
+</section>
+<h2 class="hub-group-h">流量計測（3）</h2>
+<section class="hub-panel" id="orifice" data-search="オリフィス流量計算 orifice">
+<button class="hub-toggle" data-target="orifice" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>オリフィス流量計算</h2>
+<p class="lead">オリフィス（絞り板）の管径と絞り径、差圧と流体の密度から、流量と流速を計算します。既定値は管径100 mm・絞り径50 mm・差圧10 kPa・密度998 kg/m³（水）・流量係数0.61の例です。処理はブラウザ内で行われます。</p>
+<label for="or-d1">管径 D1（mm、0より大きく10,000以下）</label>
+<input type="text" id="or-d1" value="100">
+<label for="or-d2">絞り径 D2（mm、0より大きく管径未満）</label>
+<input type="text" id="or-d2" value="50">
+<label for="or-dp">差圧 ΔP（kPa、0以上1,000,000以下）</label>
+<input type="text" id="or-dp" value="10">
+<label for="or-rho">密度 ρ（kg/m³、0より大きく100,000以下）</label>
+<input type="text" id="or-rho" value="998">
+<label for="or-cd">流量係数 Cd（0より大きく1以下）</label>
+<input type="text" id="or-cd" value="0.61">
+<div class="out or-result" id="or-out"></div>
+<p class="or-sub" id="or-sub"></p>
+<p class="note" id="or-msg"></p>
+<div class="row">
+<button id="btn-calc-orifice">計算する</button>
+<button class="sub" id="btn-copy-orifice">結果をコピー</button>
+</div>
+<p class="note" id="or-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">非圧縮性流れのベルヌーイの式と連続の式を使います。直径比 β＝D2÷D1、絞り部流速 v2＝Cd×√（2×ΔP÷（ρ×（1－β⁴）））、管内流速 v1＝v2×β²、体積流量 Q＝絞り断面積×v2、質量流量＝ρ×Q です。既定例では β＝0.5 となり、絞り部流速は約2.8203 m/s、管内流速は約0.705073 m/s、体積流量は約0.0055376 m³/s（約5.5376 L/s）、質量流量は約5.5266 kg/s になります。ベンチュリ管と式の形は同じですが、オリフィスは縮流が大きいため流量係数が小さくなります。</p>
+</div>
+</section>
+<section class="hub-panel" id="venturi" data-search="ベンチュリ管流量計算 venturi">
+<button class="hub-toggle" data-target="venturi" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ベンチュリ管流量計算</h2>
+<p class="lead">ベンチュリ管の入口径とスロート径、差圧と流体の密度から、流量と流速を計算します。既定値は入口径100 mm・スロート径50 mm・差圧10 kPa・密度998 kg/m³（水）・流量係数0.98の例です。処理はブラウザ内で行われます。</p>
+<label for="vt-d1">入口径 D1（mm、0より大きく10,000以下）</label>
+<input type="text" id="vt-d1" value="100">
+<label for="vt-d2">スロート径 D2（mm、0より大きく入口径未満）</label>
+<input type="text" id="vt-d2" value="50">
+<label for="vt-dp">差圧 ΔP（kPa、0以上1,000,000以下）</label>
+<input type="text" id="vt-dp" value="10">
+<label for="vt-rho">密度 ρ（kg/m³、0より大きく100,000以下）</label>
+<input type="text" id="vt-rho" value="998">
+<label for="vt-cd">流量係数 Cd（0より大きく1以下）</label>
+<input type="text" id="vt-cd" value="0.98">
+<div class="out vt-result" id="vt-out"></div>
+<p class="vt-sub" id="vt-sub"></p>
+<p class="note" id="vt-msg"></p>
+<div class="row">
+<button id="btn-calc-venturi">計算する</button>
+<button class="sub" id="btn-copy-venturi">結果をコピー</button>
+</div>
+<p class="note" id="vt-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">非圧縮性流れのベルヌーイの式と連続の式を使います。直径比 β＝D2÷D1、スロート流速 v2＝Cd×√（2×ΔP÷（ρ×（1－β⁴）））、入口流速 v1＝v2×β²、体積流量 Q＝スロート断面積×v2、質量流量＝ρ×Q です。既定例では β＝0.5 となり、スロート流速は約4.5310 m/s、入口流速は約1.1327 m/s、体積流量は約0.0088965 m³/s（約8.8965 L/s）、質量流量は約8.8787 kg/s になります。</p>
+</div>
+</section>
+<section class="hub-panel" id="pitot-tube" data-search="ピトー管流速計算 pitot-tube ピトー 流速 差圧">
+<button class="hub-toggle" data-target="pitot-tube" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ピトー管流速計算</h2>
+<p class="lead">ピトー管で測る全圧と静圧の差圧と、流体の密度から流速を計算します。既定値は全圧102.856 kPa・静圧101.325 kPa・密度1.225 kg/m³（海面の空気）の例です。処理はブラウザ内で行われます。</p>
+<label for="pt-total">全圧 Pt（kPa、0より大きく1,000,000以下）</label>
+<input type="text" id="pt-total" value="102.856">
+<label for="pt-static">静圧 Ps（kPa、0より大きく1,000,000以下）</label>
+<input type="text" id="pt-static" value="101.325">
+<label for="pt-rho">密度 ρ（kg/m³、0より大きく100,000以下）</label>
+<input type="text" id="pt-rho" value="1.225">
+<div class="out pt-result" id="pt-out"></div>
+<p class="pt-sub" id="pt-sub"></p>
+<p class="note" id="pt-msg"></p>
+<div class="row">
+<button id="btn-calc-pitot-tube">計算する</button>
+<button class="sub" id="btn-copy-pitot-tube">結果をコピー</button>
+</div>
+<p class="note" id="pt-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">非圧縮性流れのベルヌーイの式を使います。差圧 ΔP＝全圧－静圧、流速 v＝√（2×ΔP÷ρ）です。差圧はそのまま動圧と等しくなります。既定例では差圧1.531 kPa（1,531 Pa）になり、流速は約49.996 m/s（約179.99 km/h）になります。マッハ数0.3を超えるような高速では圧縮性の影響が出るため、この式は目安として使ってください。</p>
+</div>
+</section>
+
+<section class="hub-shared" id="hub-shared-g5" aria-label="圧縮性流体の共有入力">
+<h3>このグループの共有入力（マッハ数・比熱比・圧力・温度・密度）</h3>
+<p>よどみ点と衝撃波で共通の5入力です。「適用」を押したときだけ両パネルへ反映します。衝撃波側は M≧1 が必要なため、M が1未満のときは衝撃波へは反映しません。</p>
+<label for="g5-mach">マッハ数 M</label>
+<input type="text" id="g5-mach" value="2">
+<label for="g5-gamma">比熱比 γ</label>
+<input type="text" id="g5-gamma" value="1.4">
+<label for="g5-p">圧力 P（kPa）</label>
+<input type="text" id="g5-p" value="101.325">
+<label for="g5-t">温度 T（K）</label>
+<input type="text" id="g5-t" value="300">
+<label for="g5-rho">密度 ρ（kg/m³）</label>
+<input type="text" id="g5-rho" value="1.225">
+<button type="button" id="g5-apply">5入力を両パネルへ適用</button>
+<p id="g5-status" role="status"></p>
+</section>
+
+<h2 class="hub-group-h">圧縮性流体（2）</h2>
+<section class="hub-panel" id="stagnation-pressure" data-search="よどみ点圧力・温度計算 stagnation-pressure">
+<button class="hub-toggle" data-target="stagnation-pressure" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>よどみ点圧力・温度計算</h2>
+<p class="lead">圧縮性流れのマッハ数と比熱比から、よどみ点（全）圧力・温度・密度を計算します。既定値はマッハ数2、比熱比1.4（空気）、静圧101.325 kPa・静温300 K・静密度1.225 kg/m³の例です。処理はブラウザ内で行われます。</p>
+<label for="sp-mach">マッハ数 M（0以上100以下）</label>
+<input type="text" id="sp-mach" value="2">
+<label for="sp-gamma">比熱比 γ（1より大きく2以下）</label>
+<input type="text" id="sp-gamma" value="1.4">
+<label for="sp-p">静圧 P（kPa、0より大きく1,000,000以下）</label>
+<input type="text" id="sp-p" value="101.325">
+<label for="sp-t">静温 T（K、0より大きく100,000以下）</label>
+<input type="text" id="sp-t" value="300">
+<label for="sp-rho">静密度 ρ（kg/m³、0より大きく100,000以下）</label>
+<input type="text" id="sp-rho" value="1.225">
+<div class="out sp-result" id="sp-out"></div>
+<p class="sp-sub" id="sp-sub"></p>
+<p class="note" id="sp-msg"></p>
+<div class="row">
+<button id="btn-calc-stagnation-pressure">計算する</button>
+<button class="sub" id="btn-copy-stagnation-pressure">結果をコピー</button>
+</div>
+<p class="note" id="sp-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">等エントロピー流れの関係式を使います。温度比 T<sub>0</sub>／T＝1＋（γ－1）÷2×M²、圧力比 P<sub>0</sub>／P＝（T<sub>0</sub>／T）<sup>γ÷（γ－1）</sup>、密度比 ρ<sub>0</sub>／ρ＝（T<sub>0</sub>／T）<sup>1÷（γ－1）</sup>です。既定例では温度比1.8、圧力比約7.824、密度比約4.347になり、よどみ点圧力は約792.81 kPa、よどみ点温度は540 K、よどみ点密度は約5.325 kg/m³になります。衝撃波がある場合は全圧が下がるため、この式はそのまま使えません。理想気体・断熱・等エントロピーを仮定します。</p>
+</div>
+</section>
+<section class="hub-panel" id="shock-jump" data-search="衝撃波の跳躍条件計算 shock-jump">
+<button class="hub-toggle" data-target="shock-jump" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>衝撃波の跳躍条件計算</h2>
+<p class="lead">垂直衝撃波の上流マッハ数と比熱比から、下流の圧力・温度・密度と下流マッハ数を計算します。既定値はマッハ数2、比熱比1.4（空気）、上流は101.325 kPa・300 K・1.225 kg/m³の例です。処理はブラウザ内で行われます。</p>
+<label for="sj-mach">上流マッハ数 M1（1以上100以下）</label>
+<input type="text" id="sj-mach" value="2">
+<label for="sj-gamma">比熱比 γ（1より大きく2以下）</label>
+<input type="text" id="sj-gamma" value="1.4">
+<label for="sj-p1">上流圧力 P1（kPa、0より大きく1,000,000以下）</label>
+<input type="text" id="sj-p1" value="101.325">
+<label for="sj-t1">上流温度 T1（K、0より大きく100,000以下）</label>
+<input type="text" id="sj-t1" value="300">
+<label for="sj-rho1">上流密度 ρ1（kg/m³、0より大きく100,000以下）</label>
+<input type="text" id="sj-rho1" value="1.225">
+<div class="out sj-result" id="sj-out"></div>
+<p class="sj-sub" id="sj-sub"></p>
+<p class="note" id="sj-msg"></p>
+<div class="row">
+<button id="btn-calc-shock-jump">計算する</button>
+<button class="sub" id="btn-copy-shock-jump">結果をコピー</button>
+</div>
+<p class="note" id="sj-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">垂直衝撃波のランキン・ユゴニオ関係式を使います。圧力比 P<sub>2</sub>／P<sub>1</sub>＝1＋2γ÷（γ＋1）×（M<sub>1</sub>²－1）、密度比 ρ<sub>2</sub>／ρ<sub>1</sub>＝（γ＋1）×M<sub>1</sub>²÷（（γ－1）×M<sub>1</sub>²＋2）、温度比は圧力比÷密度比、下流マッハ数は M<sub>2</sub>²＝（（γ－1）×M<sub>1</sub>²＋2）÷（2γ×M<sub>1</sub>²－（γ－1））です。既定例では圧力比4.5、密度比約2.667、温度比1.6875、下流マッハ数約0.577になります。密度比はマッハ数を上げても（γ＋1）÷（γ－1）（γ＝1.4では6）を超えません。理想気体・断熱・定常な垂直衝撃波を仮定します。</p>
+</div>
+</section>
+</main>
+<script>
+// ハブ共通UI: 検索でパネルを絞り込み、トグルで開閉、アンカー先は自動で開く
+(function(){
+  var search = document.getElementById('hub-search');
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    document.querySelectorAll('.hub-panel').forEach(function(p){
+      var hit = !q || p.getAttribute('data-search').toLowerCase().indexOf(q) >= 0;
+      p.style.display = hit ? '' : 'none';
+      if (hit && q) p.classList.remove('closed');
+    });
+  }
+  search.addEventListener('input', applyFilter);
+  document.querySelectorAll('.hub-toggle').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = document.getElementById(b.getAttribute('data-target'));
+      p.classList.toggle('closed');
+      b.setAttribute('aria-expanded', String(!p.classList.contains('closed')));
+    });
+  });
+  if (location.hash){
+    var t = document.querySelector(location.hash);
+    if (t) t.classList.remove('closed');
+  }
+})();
+</script>
+<script>
+
+// ハブ共有入力の配線（計算ロジックには触らない）
+// 仕様: HUB_A_DESIGN.ja.md の2・3節。個別に書き換えたパネルは「共有から外れた」
+// 扱いにし、プリセット変更・適用ボタンでは上書きしない。全パネル再適用でのみ戻る。
+(function(){
+  function el(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat(el(id).value); return isFinite(v) ? v : null; }
+  function setStatus(id, msg){ var e = el(id); if (e) e.textContent = msg; }
+
+  // field -> [{id, max}]（min はすべて 0 より大。v は 0 以上）
+  var TARGETS = {
+    rho: [ {id:'hp-rho',max:100000}, {id:'ml-rho',max:20000}, {id:'sc-rho',max:20000},
+           {id:'se-rho',max:20000}, {id:'or-rho',max:100000}, {id:'vt-rho',max:100000}, {id:'pt-rho',max:100000} ],
+    d:   [ {id:'cb-d',max:10000}, {id:'hp-d',max:10000}, {id:'sc-d1',max:10000},
+           {id:'se-d2',max:10000}, {id:'or-d1',max:10000}, {id:'vt-d1',max:10000} ],
+    v:   [ {id:'ml-v',max:100,min:0}, {id:'sc-v',max:100,min:0}, {id:'se-v',max:100,min:0} ]
+  };
+  var detached = {}; // "rho:ml-rho" -> true
+  Object.keys(TARGETS).forEach(function(field){
+    TARGETS[field].forEach(function(t){
+      var e = el(t.id); if (!e) return;
+      e.addEventListener('input', function(){ detached[field + ':' + t.id] = true; });
+    });
+  });
+
+  function applyField(field, value, force){
+    var notes = [], applied = 0;
+    TARGETS[field].forEach(function(t){
+      var key = field + ':' + t.id;
+      if (!force && detached[key]) { notes.push(t.id + ' は個別に変更済みのため未反映'); return; }
+      var min = (t.min !== undefined ? t.min : 0);
+      var okRange = (field === 'v') ? (value >= min && value <= t.max) : (value > min && value <= t.max);
+      if (!okRange) { notes.push(t.id + ' は範囲外のため未反映（上限 ' + t.max + '）'); return; }
+      el(t.id).value = String(value);
+      delete detached[key];
+      applied++;
+    });
+    return {applied: applied, notes: notes};
+  }
+
+  function applyMain(force){
+    var msgs = [];
+    [['rho','shared-rho'], ['d','shared-d'], ['v','shared-v']].forEach(function(pair){
+      var v = num(pair[1]);
+      if (v === null) { msgs.push(pair[0] + ': 数値で入力してください'); return; }
+      var r = applyField(pair[0], v, force);
+      msgs.push(pair[0] + ' を ' + r.applied + '件へ反映');
+      r.notes.forEach(function(n){ msgs.push(n); });
+    });
+    setStatus('shared-status', msgs.join('／'));
+  }
+
+  el('shared-rho-preset').addEventListener('change', function(){
+    var p = el('shared-rho-preset').value;
+    if (p === '') return;
+    el('shared-rho').value = p;
+    var r = applyField('rho', parseFloat(p), false);
+    setStatus('shared-status', '密度プリセットを ' + r.applied + '件へ反映' + (r.notes.length ? '／' + r.notes.join('／') : ''));
+  });
+  el('shared-apply').addEventListener('click', function(){ applyMain(false); });
+  el('shared-apply-force').addEventListener('click', function(){ applyMain(true); });
+
+  // グループ3小共有（R・S・A）: hw と mn へ同時適用。範囲は両式共通。
+  el('g3-apply').addEventListener('click', function(){
+    var r = num('g3-r'), s = num('g3-s'), a = num('g3-a'), msgs = [];
+    if (r !== null && r > 0 && r <= 100) { el('hw-r').value = String(r); el('mn-r').value = String(r); msgs.push('R=' + r); }
+    else msgs.push('R は0より大きく100以下で入力してください');
+    if (s !== null && s >= 0 && s <= 1) { el('hw-s').value = String(s); el('mn-s').value = String(s); msgs.push('S=' + s); }
+    else msgs.push('S は0以上1以下で入力してください');
+    if (a !== null && a > 0 && a <= 100000) { el('hw-a').value = String(a); el('mn-a').value = String(a); msgs.push('A=' + a); }
+    else msgs.push('A は0より大きく100,000以下で入力してください');
+    setStatus('g3-status', msgs.join('／'));
+  });
+
+  // グループ5小共有（M・γ・P・T・ρ）: sp と sj へ同時適用。sj は M>=1 を追加検証。
+  el('g5-apply').addEventListener('click', function(){
+    var m = num('g5-mach'), g = num('g5-gamma'), p = num('g5-p'), t = num('g5-t'), rho = num('g5-rho'), msgs = [];
+    function setBoth(spId, sjId, v, ok, label){
+      if (!ok) { msgs.push(label + ' の範囲が不正なため未反映'); return; }
+      el(spId).value = String(v); el(sjId).value = String(v); msgs.push(label + '=' + v);
+    }
+    if (m !== null && m >= 0 && m <= 100) { el('sp-mach').value = String(m); msgs.push('よどみ点 M=' + m); }
+    else msgs.push('M は0以上100以下で入力してください');
+    if (m !== null && m >= 1 && m <= 100) { el('sj-mach').value = String(m); msgs.push('衝撃波 M=' + m); }
+    else if (m !== null) msgs.push('衝撃波は M≧1 が必要なため未反映');
+    setBoth('sp-gamma', 'sj-gamma', g, (g !== null && g > 1 && g <= 2), 'γ');
+    setBoth('sp-p', 'sj-p1', p, (p !== null && p > 0 && p <= 1000000), 'P');
+    setBoth('sp-t', 'sj-t1', t, (t !== null && t > 0 && t <= 100000), 'T');
+    setBoth('sp-rho', 'sj-rho1', rho, (rho !== null && rho > 0 && rho <= 100000), 'ρ');
+    setStatus('g5-status', msgs.join('／'));
+  });
+
+  // 結果の流速を共有欄へ送るボタン（押した場合だけ共有 v を更新し局部損失3件へ強制反映）
+  var SENDERS = [
+    {stem:'hazen-williams', out:'hw-out', re:/平均流速 V：約([0-9.,eE+-]+) m\/s/, label:'ヘーゼン・ウィリアムスの平均流速'},
+    {stem:'manning', out:'mn-out', re:/平均流速 V：約([0-9.,eE+-]+) m\/s/, label:'マニングの平均流速'},
+    {stem:'orifice', out:'or-out', re:/管内流速 v1：約([0-9.,eE+-]+) m\/s/, label:'オリフィスの管内流速 v1'},
+    {stem:'venturi', out:'vt-out', re:/入口流速 v1：約([0-9.,eE+-]+) m\/s/, label:'ベンチュリの入口流速 v1'},
+    {stem:'pitot-tube', out:'pt-out', re:/流速：約([0-9.,eE+-]+) m\/s/, label:'ピトー管の流速'}
+  ];
+  SENDERS.forEach(function(s){
+    var panel = el(s.stem); if (!panel) return;
+    var body = panel.querySelector('.panel-body'); if (!body) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'hub-send-v'; b.textContent = 'この流速を共有欄へ送る';
+    b.addEventListener('click', function(){
+      var out = el(s.out);
+      var text = out ? out.textContent : '';
+      var m = text.match(s.re);
+      if (!m) { setStatus('shared-status', s.label + '：先にこのパネルで計算してください。'); return; }
+      var v = parseFloat(m[1].replace(/,/g, ''));
+      if (!isFinite(v)) { setStatus('shared-status', s.label + '：流速を読み取れませんでした。'); return; }
+      el('shared-v').value = String(v);
+      var r = applyField('v', v, true);
+      setStatus('shared-status', s.label + ' ' + v + ' m/s を共有流速にし、局部損失 ' + r.applied + '件へ反映しました。');
+      var main = el('hub-shared-main'); if (main && main.scrollIntoView) main.scrollIntoView();
+    });
+    body.appendChild(b);
+  });
+})();
+
+</script>
+<!-- colebrook -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcCB(reynolds, dmm, epsmm){
+  if (reynolds === '' || dmm === '' || epsmm === '') throw new Error('すべての項目を入力してください。');
+  if (reynolds === null || dmm === null || epsmm === null) throw new Error('入力は数値で入力してください。');
+  if (!(reynolds > 0) || reynolds > 1000000000) throw new Error('レイノルズ数は0より大きく1,000,000,000以下で入力してください。');
+  if (!(dmm > 0) || dmm > 10000) throw new Error('管径は0より大きく10,000 mm以下で入力してください。');
+  if (!(epsmm >= 0) || epsmm > 10) throw new Error('粗さは0以上10 mm以下で入力してください。');
+  if (epsmm >= dmm) throw new Error('粗さは管径より小さい値で入力してください。');
+  var rel = epsmm / dmm;
+  var regime = reynolds < 2300 ? '層流' : (reynolds < 4000 ? '遷移域' : '乱流');
+  var f, haaland = null, method;
+  if (reynolds < 2300) {
+    f = 64 / reynolds;
+    method = '層流式 f＝64÷Re';
+  } else {
+    var cur = 0.02;
+    for (var i = 0; i < 100; i++) {
+      var rhs = -2 * Math.log10(rel / 3.7 + 2.51 / (reynolds * Math.sqrt(cur)));
+      var next = 1 / (rhs * rhs);
+      if (Math.abs(next - cur) < 1e-12) { cur = next; break; }
+      cur = next;
+    }
+    f = cur;
+    method = 'コールブルック式（反復計算）';
+    haaland = Math.pow(-1.8 * Math.log10(Math.pow(rel / 3.7, 1.11) + 6.9 / reynolds), -2);
+  }
+  return {reynolds: reynolds, dmm: dmm, epsmm: epsmm, relRoughness: rel, friction: f, haaland: haaland, regime: regime, method: method};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('管摩擦係数 f：約' + fmtSci(res.friction) + '（' + res.method + '）');
+  lines.push('相対粗さ ε÷D：約' + fmtSci(res.relRoughness) + '／流れの区分：' + res.regime);
+  if (res.haaland !== null) lines.push('ハーランド近似：約' + fmtSci(res.haaland));
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('cb-msg');
+    var outEl = document.getElementById('cb-out');
+    var subEl = document.getElementById('cb-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcCB(parseNum(document.getElementById('cb-re').value), parseNum(document.getElementById('cb-d').value), parseNum(document.getElementById('cb-eps').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.regime === '層流' ? 'レイノルズ数が約2,300以下のため層流です。層流では管摩擦係数は粗さの影響を受けません。' : (res.regime === '遷移域' ? '注意：レイノルズ数が約2,300〜4,000の遷移域のため、値は参考値です。' : '求めた管摩擦係数は、ダルシー・ワイスバッハ式で圧力損失の計算に使えます。');
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-colebrook').addEventListener('click', run);
+  document.getElementById('btn-copy-colebrook').addEventListener('click', function(){
+    var msg = document.getElementById('cb-copymsg');
+    var text = document.getElementById('cb-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcCB: calcCB, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- hagen-poiseuille -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcHP(mu, len, dmm, qls, rho){
+  if (mu === '' || len === '' || dmm === '' || qls === '' || rho === '') throw new Error('すべての項目を入力してください。');
+  if (mu === null || len === null || dmm === null || qls === null || rho === null) throw new Error('入力は数値で入力してください。');
+  if (!(mu > 0) || mu > 1000) throw new Error('粘度は0より大きく1,000 Pa・s以下で入力してください。');
+  if (!(len > 0) || len > 100000) throw new Error('管長は0より大きく100,000 m以下で入力してください。');
+  if (!(dmm > 0) || dmm > 10000) throw new Error('管径は0より大きく10,000 mm以下で入力してください。');
+  if (!(qls >= 0) || qls > 1000000) throw new Error('体積流量は0以上1,000,000 L/s以下で入力してください。');
+  if (!(rho > 0) || rho > 100000) throw new Error('密度は0より大きく100,000 kg/m³以下で入力してください。');
+  var d = dmm / 1000;
+  var q = qls / 1000;
+  var dp = 128 * mu * len * q / (Math.PI * Math.pow(d, 4));
+  var area = Math.PI * d * d / 4;
+  var v = q / area;
+  var re = rho * v * d / mu;
+  var tau = dp * d / (4 * len);
+  var regime = re < 2300 ? '層流' : (re < 4000 ? '遷移域' : '乱流');
+  return {mu: mu, len: len, dmm: dmm, qls: qls, rho: rho, dpPa: dp, dpKpa: dp / 1000, area: area, velocity: v, reynolds: re, tau: tau, regime: regime};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('圧力損失 Δp：約' + fmtSci(res.dpPa) + ' Pa（約' + fmtSci(res.dpKpa) + ' kPa）');
+  lines.push('平均流速：約' + fmtSci(res.velocity) + ' m/s／管の断面積：約' + fmtSci(res.area) + ' m²');
+  lines.push('レイノルズ数：約' + fmtSci(res.reynolds) + '（' + res.regime + '）／壁面せん断応力：約' + fmtSci(res.tau) + ' Pa');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('hp-msg');
+    var outEl = document.getElementById('hp-out');
+    var subEl = document.getElementById('hp-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcHP(parseNum(document.getElementById('hp-mu').value), parseNum(document.getElementById('hp-len').value), parseNum(document.getElementById('hp-d').value), parseNum(document.getElementById('hp-q').value), parseNum(document.getElementById('hp-rho').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.reynolds < 2300 ? 'レイノルズ数が約2,300以下のため、層流としてこの式が使える目安の範囲です。' : '注意：レイノルズ数が層流の目安（約2,300）を超えています。この式の結果は層流を前提とした参考値で、実際の圧力損失とは異なる場合があります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-hagen-poiseuille').addEventListener('click', run);
+  document.getElementById('btn-copy-hagen-poiseuille').addEventListener('click', function(){
+    var msg = document.getElementById('hp-copymsg');
+    var text = document.getElementById('hp-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcHP: calcHP, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- hazen-williams -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcHW(c, r, s, a){
+  if (c === '' || r === '' || s === '' || a === '') throw new Error('すべての項目を入力してください。');
+  if (c === null || r === null || s === null || a === null) throw new Error('入力は数値で入力してください。');
+  if (!(c > 0) || c > 300) throw new Error('流速係数は0より大きく300以下で入力してください。');
+  if (!(r > 0) || r > 100) throw new Error('径深は0より大きく100 m以下で入力してください。');
+  if (!(s >= 0) || s > 1) throw new Error('勾配は0以上1以下で入力してください。');
+  if (!(a > 0) || a > 100000) throw new Error('通水断面積は0より大きく100,000 m²以下で入力してください。');
+  var vel = 0.849 * c * Math.pow(r, 0.63) * Math.pow(s, 0.54);
+  var q = a * vel;
+  return {c: c, r: r, s: s, a: a, velocity: vel, flowM3s: q, flowLs: q * 1000, flowM3min: q * 60};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('平均流速 V：約' + fmtSci(res.velocity) + ' m/s');
+  lines.push('流量 Q：約' + fmtSci(res.flowM3s) + ' m³/s（約' + fmtSci(res.flowLs) + ' L/s／約' + fmtSci(res.flowM3min) + ' m³/min）');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('hw-msg');
+    var outEl = document.getElementById('hw-out');
+    var subEl = document.getElementById('hw-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcHW(parseNum(document.getElementById('hw-c').value), parseNum(document.getElementById('hw-r').value), parseNum(document.getElementById('hw-s').value), parseNum(document.getElementById('hw-a').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.velocity === 0 ? '勾配が0のため、流速・流量は0です。' : '流速係数が大きいほど流速は速く、勾配が大きいほど速くなります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-hazen-williams').addEventListener('click', run);
+  document.getElementById('btn-copy-hazen-williams').addEventListener('click', function(){
+    var msg = document.getElementById('hw-copymsg');
+    var text = document.getElementById('hw-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcHW: calcHW, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- minor-loss -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcML(k, rho, vel){
+  if (k === '' || rho === '' || vel === '') throw new Error('すべての項目を入力してください。');
+  if (k === null || rho === null || vel === null) throw new Error('入力は数値で入力してください。');
+  if (!(k >= 0) || k > 1000) throw new Error('損失係数は0以上1,000以下で入力してください。');
+  if (!(rho > 0) || rho > 20000) throw new Error('密度は0より大きく20,000 kg/m³以下で入力してください。');
+  if (!(vel >= 0) || vel > 100) throw new Error('流速は0以上100 m/s以下で入力してください。');
+  var g = 9.80665;
+  var dyn = 0.5 * rho * vel * vel;
+  var dp = k * dyn;
+  var head = k * vel * vel / (2 * g);
+  return {k: k, rho: rho, vel: vel, dynPressure: dyn, pressureLoss: dp, pressureLossKpa: dp / 1000, headLoss: head};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('圧力損失 Δp：約' + fmtSci(res.pressureLoss) + ' Pa（約' + fmtSci(res.pressureLossKpa) + ' kPa）');
+  lines.push('損失水頭 h：約' + fmtSci(res.headLoss) + ' m／動圧：約' + fmtSci(res.dynPressure) + ' Pa');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('ml-msg');
+    var outEl = document.getElementById('ml-out');
+    var subEl = document.getElementById('ml-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcML(parseNum(document.getElementById('ml-k').value), parseNum(document.getElementById('ml-rho').value), parseNum(document.getElementById('ml-v').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.vel === 0 ? '流速が0のため、局部損失は0です。' : '複数の部品がある場合は、各部品の損失係数Kの合計で計算できます。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-minor-loss').addEventListener('click', run);
+  document.getElementById('btn-copy-minor-loss').addEventListener('click', function(){
+    var msg = document.getElementById('ml-copymsg');
+    var text = document.getElementById('ml-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcML: calcML, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- sudden-contraction -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcSC(d1, d2, vel, rho){
+  if (d1 === '' || d2 === '' || vel === '' || rho === '') throw new Error('すべての項目を入力してください。');
+  if (d1 === null || d2 === null || vel === null || rho === null) throw new Error('入力は数値で入力してください。');
+  if (!(d1 > 0) || d1 > 10000) throw new Error('大径側の管径は0より大きく10,000 mm以下で入力してください。');
+  if (!(d2 > 0) || d2 > d1) throw new Error('小径側の管径は0より大きく大径以下で入力してください。');
+  if (!(vel >= 0) || vel > 100) throw new Error('流速は0以上100 m/s以下で入力してください。');
+  if (!(rho > 0) || rho > 20000) throw new Error('密度は0より大きく20,000 kg/m³以下で入力してください。');
+  var g = 9.80665;
+  var ratio = (d2 / d1) * (d2 / d1);
+  var k = 0.5 * (1 - ratio);
+  var dyn = 0.5 * rho * vel * vel;
+  var dp = k * dyn;
+  var head = k * vel * vel / (2 * g);
+  var v1 = vel * ratio;
+  return {d1: d1, d2: d2, vel: vel, rho: rho, areaRatio: ratio, k: k, dynPressure: dyn, pressureLoss: dp, pressureLossKpa: dp / 1000, headLoss: head, v1: v1};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('損失係数 K：約' + fmtSci(res.k) + '／断面積比 A2÷A1：約' + fmtSci(res.areaRatio));
+  lines.push('圧力損失 Δp：約' + fmtSci(res.pressureLoss) + ' Pa（約' + fmtSci(res.pressureLossKpa) + ' kPa）');
+  lines.push('損失水頭 h：約' + fmtSci(res.headLoss) + ' m／大径側の流速 v1：約' + fmtSci(res.v1) + ' m/s／小径側の動圧：約' + fmtSci(res.dynPressure) + ' Pa');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('sc-msg');
+    var outEl = document.getElementById('sc-out');
+    var subEl = document.getElementById('sc-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcSC(parseNum(document.getElementById('sc-d1').value), parseNum(document.getElementById('sc-d2').value), parseNum(document.getElementById('sc-v').value), parseNum(document.getElementById('sc-rho').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.k === 0 ? '管径が同じため、急縮小損失は0です。' : '縮小の割合が大きいほど損失係数Kは0.5に近づきます（鋭い縁の近似）。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-sudden-contraction').addEventListener('click', run);
+  document.getElementById('btn-copy-sudden-contraction').addEventListener('click', function(){
+    var msg = document.getElementById('sc-copymsg');
+    var text = document.getElementById('sc-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcSC: calcSC, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- sudden-expansion -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcSE(d1, d2, vel, rho){
+  if (d1 === '' || d2 === '' || vel === '' || rho === '') throw new Error('すべての項目を入力してください。');
+  if (d1 === null || d2 === null || vel === null || rho === null) throw new Error('入力は数値で入力してください。');
+  if (!(d1 > 0) || d1 > 10000) throw new Error('小径側の管径は0より大きく10,000 mm以下で入力してください。');
+  if (!(d2 >= d1) || d2 > 10000) throw new Error('大径側の管径は小径以上10,000 mm以下で入力してください。');
+  if (!(vel >= 0) || vel > 100) throw new Error('流速は0以上100 m/s以下で入力してください。');
+  if (!(rho > 0) || rho > 20000) throw new Error('密度は0より大きく20,000 kg/m³以下で入力してください。');
+  var g = 9.80665;
+  var ratio = (d1 / d2) * (d1 / d2);
+  var k = (1 - ratio) * (1 - ratio);
+  var dyn = 0.5 * rho * vel * vel;
+  var dp = k * dyn;
+  var head = k * vel * vel / (2 * g);
+  var v2 = vel * ratio;
+  return {d1: d1, d2: d2, vel: vel, rho: rho, areaRatio: ratio, k: k, dynPressure: dyn, pressureLoss: dp, pressureLossKpa: dp / 1000, headLoss: head, v2: v2};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('損失係数 K：約' + fmtSci(res.k) + '／断面積比 A1÷A2：約' + fmtSci(res.areaRatio));
+  lines.push('圧力損失 Δp：約' + fmtSci(res.pressureLoss) + ' Pa（約' + fmtSci(res.pressureLossKpa) + ' kPa）');
+  lines.push('損失水頭 h：約' + fmtSci(res.headLoss) + ' m／大径側の流速 v2：約' + fmtSci(res.v2) + ' m/s／小径側の動圧：約' + fmtSci(res.dynPressure) + ' Pa');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('se-msg');
+    var outEl = document.getElementById('se-out');
+    var subEl = document.getElementById('se-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcSE(parseNum(document.getElementById('se-d1').value), parseNum(document.getElementById('se-d2').value), parseNum(document.getElementById('se-v').value), parseNum(document.getElementById('se-rho').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.k === 0 ? '管径が同じため、急拡大損失は0です。' : '拡大の割合が大きいほど損失係数Kは1に近づきます。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-sudden-expansion').addEventListener('click', run);
+  document.getElementById('btn-copy-sudden-expansion').addEventListener('click', function(){
+    var msg = document.getElementById('se-copymsg');
+    var text = document.getElementById('se-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcSE: calcSE, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- manning -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcMN(n, r, s, a){
+  if (n === '' || r === '' || s === '' || a === '') throw new Error('すべての項目を入力してください。');
+  if (n === null || r === null || s === null || a === null) throw new Error('入力は数値で入力してください。');
+  if (!(n > 0) || n > 1) throw new Error('粗度係数は0より大きく1以下で入力してください。');
+  if (!(r > 0) || r > 100) throw new Error('径深は0より大きく100 m以下で入力してください。');
+  if (!(s >= 0) || s > 1) throw new Error('勾配は0以上1以下で入力してください。');
+  if (!(a > 0) || a > 100000) throw new Error('通水断面積は0より大きく100,000 m²以下で入力してください。');
+  var vel = (1 / n) * Math.pow(r, 2 / 3) * Math.sqrt(s);
+  var q = a * vel;
+  return {n: n, r: r, s: s, a: a, velocity: vel, flowM3s: q, flowLs: q * 1000, flowM3min: q * 60};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('平均流速 V：約' + fmtSci(res.velocity) + ' m/s');
+  lines.push('流量 Q：約' + fmtSci(res.flowM3s) + ' m³/s（約' + fmtSci(res.flowLs) + ' L/s／約' + fmtSci(res.flowM3min) + ' m³/min）');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('mn-msg');
+    var outEl = document.getElementById('mn-out');
+    var subEl = document.getElementById('mn-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcMN(parseNum(document.getElementById('mn-n').value), parseNum(document.getElementById('mn-r').value), parseNum(document.getElementById('mn-s').value), parseNum(document.getElementById('mn-a').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = res.velocity === 0 ? '勾配が0のため、流速・流量は0です。' : '粗度係数が大きいほど流速は遅く、勾配が大きいほど速くなります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-manning').addEventListener('click', run);
+  document.getElementById('btn-copy-manning').addEventListener('click', function(){
+    var msg = document.getElementById('mn-copymsg');
+    var text = document.getElementById('mn-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcMN: calcMN, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- torricelli -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var G = 9.80665;
+function calcTorricelli(h, dmm, cd){
+  if (h === '' || dmm === '' || cd === '') throw new Error('すべての項目を入力してください。');
+  if (h === null || dmm === null || cd === null) throw new Error('入力は数値で入力してください。');
+  if (!(h >= 0) || h > 1000) throw new Error('水位は0以上1,000 m以下で入力してください。');
+  if (!(dmm > 0) || dmm > 10000) throw new Error('穴径は0より大きく10,000 mm以下で入力してください。');
+  if (!(cd > 0) || cd > 1) throw new Error('流量係数は0より大きく1以下で入力してください。');
+  var vTheory = Math.sqrt(2 * G * h);
+  var v = cd * vTheory;
+  var a = Math.PI * Math.pow(dmm / 1000, 2) / 4;
+  var q = a * v;
+  return {h: h, dmm: dmm, cd: cd, velocityTheory: vTheory, velocity: v, area: a, flowM3s: q, flowLs: q * 1000, flowM3min: q * 60, flowM3h: q * 3600};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('流出速度 v：約' + fmtSci(res.velocity) + ' m/s（理論値 √（2gh）：約' + fmtSci(res.velocityTheory) + ' m/s）');
+  lines.push('体積流量 Q：約' + fmtSci(res.flowM3s) + ' m³/s（約' + fmtSci(res.flowLs) + ' L/s、約' + fmtSci(res.flowM3min) + ' m³/min、約' + fmtSci(res.flowM3h) + ' m³/h）');
+  lines.push('穴の断面積：約' + fmtSci(res.area) + ' m²');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('tc-msg');
+    var outEl = document.getElementById('tc-out');
+    var subEl = document.getElementById('tc-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcTorricelli(parseNum(document.getElementById('tc-h').value), parseNum(document.getElementById('tc-d').value), parseNum(document.getElementById('tc-cd').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '水位が0のとき流出速度・流量は0になります。水位が下がると流量も減るため、タンクを空にするまでの時間はこの瞬時値だけでは求められません。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-torricelli').addEventListener('click', run);
+  document.getElementById('btn-copy-torricelli').addEventListener('click', function(){
+    var msg = document.getElementById('tc-copymsg');
+    var text = document.getElementById('tc-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcTorricelli: calcTorricelli, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- orifice -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcOrifice(d1mm, d2mm, dpKpa, rho, cd){
+  if (d1mm === '' || d2mm === '' || dpKpa === '' || rho === '' || cd === '') throw new Error('すべての項目を入力してください。');
+  if (d1mm === null || d2mm === null || dpKpa === null || rho === null || cd === null) throw new Error('入力は数値で入力してください。');
+  if (!(d1mm > 0) || d1mm > 10000) throw new Error('管径は0より大きく10,000 mm以下で入力してください。');
+  if (!(d2mm > 0) || d2mm > 10000) throw new Error('絞り径は0より大きく10,000 mm以下で入力してください。');
+  if (d2mm >= d1mm) throw new Error('絞り径は管径より小さく入力してください。');
+  if (!(dpKpa >= 0) || dpKpa > 1000000) throw new Error('差圧は0以上1,000,000 kPa以下で入力してください。');
+  if (!(rho > 0) || rho > 100000) throw new Error('密度は0より大きく100,000 kg/m³以下で入力してください。');
+  if (!(cd > 0) || cd > 1) throw new Error('流量係数は0より大きく1以下で入力してください。');
+  var beta = d2mm / d1mm;
+  var dpPa = dpKpa * 1000;
+  var v2theory = Math.sqrt(2 * dpPa / (rho * (1 - Math.pow(beta, 4))));
+  var v2 = cd * v2theory;
+  var v1 = v2 * beta * beta;
+  var a2 = Math.PI * Math.pow(d2mm / 1000, 2) / 4;
+  var a1 = Math.PI * Math.pow(d1mm / 1000, 2) / 4;
+  var q = a2 * v2;
+  return {d1mm: d1mm, d2mm: d2mm, dpKpa: dpKpa, rho: rho, cd: cd, beta: beta, v2theory: v2theory, throatVelocity: v2, pipeVelocity: v1, area1: a1, area2: a2, flowM3s: q, flowLs: q * 1000, flowM3min: q * 60, massFlow: rho * q};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('体積流量 Q：約' + fmtSci(res.flowM3s) + ' m³/s（約' + fmtSci(res.flowLs) + ' L/s、約' + fmtSci(res.flowM3min) + ' m³/min）');
+  lines.push('質量流量：約' + fmtSci(res.massFlow) + ' kg/s');
+  lines.push('絞り部流速 v2：約' + fmtSci(res.throatVelocity) + ' m/s／管内流速 v1：約' + fmtSci(res.pipeVelocity) + ' m/s');
+  lines.push('直径比 β：' + fmtSci(res.beta) + '／絞り断面積：約' + fmtSci(res.area2) + ' m²／管断面積：約' + fmtSci(res.area1) + ' m²');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('or-msg');
+    var outEl = document.getElementById('or-out');
+    var subEl = document.getElementById('or-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcOrifice(parseNum(document.getElementById('or-d1').value), parseNum(document.getElementById('or-d2').value), parseNum(document.getElementById('or-dp').value), parseNum(document.getElementById('or-rho').value), parseNum(document.getElementById('or-cd').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '差圧が0のとき流量・流速は0になります。圧縮性の大きい気体の高速流れでは、この非圧縮の式は目安として使ってください。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-orifice').addEventListener('click', run);
+  document.getElementById('btn-copy-orifice').addEventListener('click', function(){
+    var msg = document.getElementById('or-copymsg');
+    var text = document.getElementById('or-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcOrifice: calcOrifice, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- venturi -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcVenturi(d1mm, d2mm, dpKpa, rho, cd){
+  if (d1mm === '' || d2mm === '' || dpKpa === '' || rho === '' || cd === '') throw new Error('すべての項目を入力してください。');
+  if (d1mm === null || d2mm === null || dpKpa === null || rho === null || cd === null) throw new Error('入力は数値で入力してください。');
+  if (!(d1mm > 0) || d1mm > 10000) throw new Error('入口径は0より大きく10,000 mm以下で入力してください。');
+  if (!(d2mm > 0) || d2mm > 10000) throw new Error('スロート径は0より大きく10,000 mm以下で入力してください。');
+  if (d2mm >= d1mm) throw new Error('スロート径は入口径より小さく入力してください。');
+  if (!(dpKpa >= 0) || dpKpa > 1000000) throw new Error('差圧は0以上1,000,000 kPa以下で入力してください。');
+  if (!(rho > 0) || rho > 100000) throw new Error('密度は0より大きく100,000 kg/m³以下で入力してください。');
+  if (!(cd > 0) || cd > 1) throw new Error('流量係数は0より大きく1以下で入力してください。');
+  var beta = d2mm / d1mm;
+  var dpPa = dpKpa * 1000;
+  var v2theory = Math.sqrt(2 * dpPa / (rho * (1 - Math.pow(beta, 4))));
+  var v2 = cd * v2theory;
+  var v1 = v2 * beta * beta;
+  var a2 = Math.PI * Math.pow(d2mm / 1000, 2) / 4;
+  var a1 = Math.PI * Math.pow(d1mm / 1000, 2) / 4;
+  var q = a2 * v2;
+  return {d1mm: d1mm, d2mm: d2mm, dpKpa: dpKpa, rho: rho, cd: cd, beta: beta, v2theory: v2theory, throatVelocity: v2, inletVelocity: v1, area1: a1, area2: a2, flowM3s: q, flowLs: q * 1000, flowM3min: q * 60, massFlow: rho * q};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('体積流量 Q：約' + fmtSci(res.flowM3s) + ' m³/s（約' + fmtSci(res.flowLs) + ' L/s、約' + fmtSci(res.flowM3min) + ' m³/min）');
+  lines.push('質量流量：約' + fmtSci(res.massFlow) + ' kg/s');
+  lines.push('スロート流速 v2：約' + fmtSci(res.throatVelocity) + ' m/s／入口流速 v1：約' + fmtSci(res.inletVelocity) + ' m/s');
+  lines.push('直径比 β：' + fmtSci(res.beta) + '／スロート断面積：約' + fmtSci(res.area2) + ' m²／入口断面積：約' + fmtSci(res.area1) + ' m²');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('vt-msg');
+    var outEl = document.getElementById('vt-out');
+    var subEl = document.getElementById('vt-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcVenturi(parseNum(document.getElementById('vt-d1').value), parseNum(document.getElementById('vt-d2').value), parseNum(document.getElementById('vt-dp').value), parseNum(document.getElementById('vt-rho').value), parseNum(document.getElementById('vt-cd').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '差圧が0のとき流量・流速は0になります。圧縮性の大きい気体の高速流れでは、この非圧縮の式は目安として使ってください。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-venturi').addEventListener('click', run);
+  document.getElementById('btn-copy-venturi').addEventListener('click', function(){
+    var msg = document.getElementById('vt-copymsg');
+    var text = document.getElementById('vt-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcVenturi: calcVenturi, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- pitot-tube -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcPitot(totalKpa, staticKpa, rho){
+  if (totalKpa === '' || staticKpa === '' || rho === '') throw new Error('すべての項目を入力してください。');
+  if (totalKpa === null || staticKpa === null || rho === null) throw new Error('入力は数値で入力してください。');
+  if (!(totalKpa > 0) || totalKpa > 1000000) throw new Error('全圧は0より大きく1,000,000 kPa以下で入力してください。');
+  if (!(staticKpa > 0) || staticKpa > 1000000) throw new Error('静圧は0より大きく1,000,000 kPa以下で入力してください。');
+  if (totalKpa < staticKpa) throw new Error('全圧は静圧以上で入力してください（全圧が静圧より小さい測定は物理的にあり得ません）。');
+  if (!(rho > 0) || rho > 100000) throw new Error('密度は0より大きく100,000 kg/m³以下で入力してください。');
+  var deltaPa = (totalKpa - staticKpa) * 1000;
+  var velocity = Math.sqrt(2 * deltaPa / rho);
+  return {totalKpa: totalKpa, staticKpa: staticKpa, rho: rho, deltaKpa: totalKpa - staticKpa, deltaPa: deltaPa, velocityMs: velocity, velocityKmh: velocity * 3.6};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('流速：約' + fmtSci(res.velocityMs) + ' m/s（約' + fmtSci(res.velocityKmh) + ' km/h）');
+  lines.push('差圧 ΔP：約' + fmtSci(res.deltaKpa) + ' kPa（約' + fmtSci(res.deltaPa) + ' Pa）＝動圧');
+  lines.push('全圧：' + fmtSci(res.totalKpa) + ' kPa／静圧：' + fmtSci(res.staticKpa) + ' kPa／密度：' + fmtSci(res.rho) + ' kg/m³');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('pt-msg');
+    var outEl = document.getElementById('pt-out');
+    var subEl = document.getElementById('pt-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcPitot(parseNum(document.getElementById('pt-total').value), parseNum(document.getElementById('pt-static').value), parseNum(document.getElementById('pt-rho').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '差圧が0のとき流速は0になります。高速の流れでは圧縮性の影響で実際の流速とずれることがあります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-pitot-tube').addEventListener('click', run);
+  document.getElementById('btn-copy-pitot-tube').addEventListener('click', function(){
+    var msg = document.getElementById('pt-copymsg');
+    var text = document.getElementById('pt-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcPitot: calcPitot, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- stagnation-pressure -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcStagnation(mach, gamma, pKpa, tK, rho){
+  if (mach === '' || gamma === '' || pKpa === '' || tK === '' || rho === '') throw new Error('すべての項目を入力してください。');
+  if (mach === null || gamma === null || pKpa === null || tK === null || rho === null) throw new Error('入力は数値で入力してください。');
+  if (!(mach >= 0) || mach > 100) throw new Error('マッハ数は0以上100以下で入力してください。');
+  if (!(gamma > 1) || gamma > 2) throw new Error('比熱比は1より大きく2以下で入力してください。');
+  if (!(pKpa > 0) || pKpa > 1000000) throw new Error('静圧は0より大きく1,000,000 kPa以下で入力してください。');
+  if (!(tK > 0) || tK > 100000) throw new Error('静温は0より大きく100,000 K以下で入力してください。');
+  if (!(rho > 0) || rho > 100000) throw new Error('静密度は0より大きく100,000 kg/m³以下で入力してください。');
+  var tRatio = 1 + (gamma - 1) / 2 * mach * mach;
+  var pRatio = Math.pow(tRatio, gamma / (gamma - 1));
+  var rhoRatio = Math.pow(tRatio, 1 / (gamma - 1));
+  return {mach: mach, gamma: gamma, pKpa: pKpa, tK: tK, rho: rho, tRatio: tRatio, pRatio: pRatio, rhoRatio: rhoRatio, p0Kpa: pKpa * pRatio, t0K: tK * tRatio, rho0: rho * rhoRatio};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('圧力比 P0／P：約' + fmtSci(res.pRatio) + '／よどみ点圧力：約' + fmtSci(res.p0Kpa) + ' kPa');
+  lines.push('温度比 T0／T：約' + fmtSci(res.tRatio) + '／よどみ点温度：約' + fmtSci(res.t0K) + ' K');
+  lines.push('密度比 ρ0／ρ：約' + fmtSci(res.rhoRatio) + '／よどみ点密度：約' + fmtSci(res.rho0) + ' kg/m³');
+  lines.push('マッハ数：' + fmtSci(res.mach) + '／比熱比：' + fmtSci(res.gamma) + '／静的な値：' + fmtSci(res.pKpa) + ' kPa・' + fmtSci(res.tK) + ' K・' + fmtSci(res.rho) + ' kg/m³');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('sp-msg');
+    var outEl = document.getElementById('sp-out');
+    var subEl = document.getElementById('sp-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcStagnation(parseNum(document.getElementById('sp-mach').value), parseNum(document.getElementById('sp-gamma').value), parseNum(document.getElementById('sp-p').value), parseNum(document.getElementById('sp-t').value), parseNum(document.getElementById('sp-rho').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'マッハ数0ではすべての比が1になります。超音速で衝撃波が立つ場合は、実際の全圧はこの値より下がります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-stagnation-pressure').addEventListener('click', run);
+  document.getElementById('btn-copy-stagnation-pressure').addEventListener('click', function(){
+    var msg = document.getElementById('sp-copymsg');
+    var text = document.getElementById('sp-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcStagnation: calcStagnation, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- shock-jump -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcShockJump(mach, gamma, p1Kpa, t1K, rho1){
+  if (mach === '' || gamma === '' || p1Kpa === '' || t1K === '' || rho1 === '') throw new Error('すべての項目を入力してください。');
+  if (mach === null || gamma === null || p1Kpa === null || t1K === null || rho1 === null) throw new Error('入力は数値で入力してください。');
+  if (!(mach >= 1) || mach > 100) throw new Error('上流マッハ数は1以上100以下で入力してください。');
+  if (!(gamma > 1) || gamma > 2) throw new Error('比熱比は1より大きく2以下で入力してください。');
+  if (!(p1Kpa > 0) || p1Kpa > 1000000) throw new Error('上流圧力は0より大きく1,000,000 kPa以下で入力してください。');
+  if (!(t1K > 0) || t1K > 100000) throw new Error('上流温度は0より大きく100,000 K以下で入力してください。');
+  if (!(rho1 > 0) || rho1 > 100000) throw new Error('上流密度は0より大きく100,000 kg/m³以下で入力してください。');
+  var m2sq = mach * mach;
+  var pRatio = 1 + 2 * gamma / (gamma + 1) * (m2sq - 1);
+  var rhoRatio = (gamma + 1) * m2sq / ((gamma - 1) * m2sq + 2);
+  var tRatio = pRatio / rhoRatio;
+  var mach2 = Math.sqrt(((gamma - 1) * m2sq + 2) / (2 * gamma * m2sq - (gamma - 1)));
+  var rhoLimit = (gamma + 1) / (gamma - 1);
+  return {mach: mach, gamma: gamma, p1Kpa: p1Kpa, t1K: t1K, rho1: rho1, pRatio: pRatio, rhoRatio: rhoRatio, tRatio: tRatio, mach2: mach2, p2Kpa: p1Kpa * pRatio, t2K: t1K * tRatio, rho2: rho1 * rhoRatio, rhoLimit: rhoLimit};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('圧力比 P2／P1：約' + fmtSci(res.pRatio) + '／下流圧力：約' + fmtSci(res.p2Kpa) + ' kPa');
+  lines.push('密度比 ρ2／ρ1：約' + fmtSci(res.rhoRatio) + '／下流密度：約' + fmtSci(res.rho2) + ' kg/m³（密度比の上限：約' + fmtSci(res.rhoLimit) + '）');
+  lines.push('温度比 T2／T1：約' + fmtSci(res.tRatio) + '／下流温度：約' + fmtSci(res.t2K) + ' K');
+  lines.push('下流マッハ数：約' + fmtSci(res.mach2));
+  lines.push('上流マッハ数：' + fmtSci(res.mach) + '／比熱比：' + fmtSci(res.gamma) + '／上流：' + fmtSci(res.p1Kpa) + ' kPa・' + fmtSci(res.t1K) + ' K・' + fmtSci(res.rho1) + ' kg/m³');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('sj-msg');
+    var outEl = document.getElementById('sj-out');
+    var subEl = document.getElementById('sj-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcShockJump(parseNum(document.getElementById('sj-mach').value), parseNum(document.getElementById('sj-gamma').value), parseNum(document.getElementById('sj-p1').value), parseNum(document.getElementById('sj-t1').value), parseNum(document.getElementById('sj-rho1').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'マッハ数1ではすべての比が1になります。マッハ数を大きくしても密度比は上限（γ＝1.4では6）を超えません。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-shock-jump').addEventListener('click', run);
+  document.getElementById('btn-copy-shock-jump').addEventListener('click', function(){
+    var msg = document.getElementById('sj-copymsg');
+    var text = document.getElementById('sj-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcShockJump: calcShockJump, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+</body>
+</html>

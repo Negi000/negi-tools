@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プラズマ・太陽風計算ハブ｜デバイ長・ジャイロ半径・アルヴェーン速度・プラズマベータの計算8件</title>
+<meta name="description" content="デバイ長、ジャイロ半径、イオン音波、クーロン衝突、太陽風動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルまで、プラズマと太陽風の計算8件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.hub-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:84px}
+.hub-panel.closed .panel-body{display:none}
+.hub-toggle{float:right;font-size:12px}
+.hub-group{font-weight:700;margin-top:10px;list-style:none}
+.hub-group-h{margin-top:34px}
+#hub-search{width:100%;box-sizing:border-box;padding:10px;font-size:16px}
+.hub-shared{border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+.hub-shared label{display:block;margin-top:8px}
+.hub-shared button{margin:10px 8px 0 0}
+
+/* debye-length */
+.db-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.db-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* gyroradius */
+.gr-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.gr-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* ion-acoustic */
+.ia-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.ia-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* coulomb-collision */
+.cf-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.cf-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* solar-wind */
+.sw-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.sw-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* alfven */
+.av-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.av-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* plasma-beta */
+.pb-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.pb-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* solar-sail */
+.ss-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.ss-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
+<main>
+<h1>プラズマ・太陽風計算ハブ</h1>
+<p class="lead">プラズマの基礎スケール・太陽風のマクロ量・放射圧の応用の計算8件を1ページにまとめました。各計算はパネル単位で動き、アンカーURL（例：plasma-hub.html#debye-length）で直接開けます。処理はブラウザ内で行われます。</p>
+<label for="hub-search">パネルを検索（名前・別名で絞り込み）</label>
+<input type="text" id="hub-search" placeholder="例：デバイ、アルヴェーン、ベータ">
+<nav aria-label="目次"><ul>
+<li class="hub-group">プラズマの基礎スケール（4）</li>
+<li><a href="#debye-length">デバイ長計算</a></li>
+<li><a href="#gyroradius">ジャイロ半径計算</a></li>
+<li><a href="#ion-acoustic">イオン音波速度計算</a></li>
+<li><a href="#coulomb-collision">クーロン衝突周波数計算</a></li>
+<li class="hub-group">太陽風のマクロ量（3）</li>
+<li><a href="#solar-wind">太陽風動圧計算</a></li>
+<li><a href="#alfven">アルヴェーン速度・マッハ数計算</a></li>
+<li><a href="#plasma-beta">プラズマベータ計算</a></li>
+<li class="hub-group">放射圧の応用（1）</li>
+<li><a href="#solar-sail">ソーラーセイル加速度計算</a></li>
+</ul></nav>
+
+<section class="hub-shared" id="hub-shared-main" aria-label="共有入力">
+<h2>共有入力（数密度・代表温度・磁場）</h2>
+<p>太陽風の典型値（n＝5個/cm³、T＝100,000 K、B＝5 nT）を初期値として入れています。全パネルの既定値がこの典型値で一致しているため、開いた直後から同じ条件で計算できます。各パネルで個別に書き換えた値は上書きしません（共有から外れた扱い）。受け側の範囲を超える値（例：B が 100,000 nT を超えるとアルヴェーン／プラズマベータには入らない）は反映せず、理由を下に表示します。温度はパネルごとに意味が少し違うため「代表温度」として各パネルの温度へ反映します。イオン音波の Te・Ti は独立した物理量のため共有しません。</p>
+<label for="shared-n">数密度 n（個/cm³）※デバイ長／クーロン衝突／太陽風／アルヴェーン／プラズマベータへ</label>
+<input type="text" id="shared-n" value="5">
+<label for="shared-t">代表温度 T（K）※デバイ長／ジャイロ半径／クーロン衝突／プラズマベータの温度へ</label>
+<input type="text" id="shared-t" value="100000">
+<label for="shared-b">磁場 B（nT）※ジャイロ半径／アルヴェーン／プラズマベータへ</label>
+<input type="text" id="shared-b" value="5">
+<button type="button" id="shared-apply">共有を適用</button>
+<button type="button" id="shared-apply-force">全パネルへ再適用（外れたパネルも含む）</button>
+<p id="shared-status" role="status"></p>
+</section>
+
+<h2 class="hub-group-h">プラズマの基礎スケール（4）</h2>
+<section class="hub-panel" id="debye-length" data-search="デバイ長計算 debye-length 遮蔽距離 デバイ">
+<button class="hub-toggle" data-target="debye-length" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>デバイ長計算</h2>
+<p class="lead">太陽風の数密度と温度から、デバイ長とプラズマ周波数を計算します。既定値は密度5個/cm³・温度100,000 Kの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="db-density">数密度 n（個/cm³、0より大きく1,000,000以下）</label>
+<input type="text" id="db-density" value="5">
+<label for="db-temp">温度 T（K、0より大きく1,000,000,000以下）</label>
+<input type="text" id="db-temp" value="100000">
+<div class="out db-result" id="db-out"></div>
+<p class="db-sub" id="db-sub"></p>
+<p class="note" id="db-msg"></p>
+<div class="row">
+<button id="btn-calc-debye-length">計算する</button>
+<button class="sub" id="btn-copy-debye-length">結果をコピー</button>
+</div>
+<p class="note" id="db-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">デバイ長は λ<sub>D</sub>＝√（ε<sub>0</sub>×k×T÷（n×e²）） です。既定例では約9.76 mになります。電子プラズマ周波数は （1÷2π）×√（n×e²÷（ε<sub>0</sub>×m<sub>e</sub>）） で約20.1 kHz、陽子プラズマ周波数は質量比の平方根だけ小さく約469 Hzです。デバイ球内の粒子数は （4/3）×π×n×λ<sub>D</sub>³ で、既定例では約1.95×10<sup>10</sup>個です。温度は電子と陽子で共通とみなす近似です。</p>
+</div>
+</section>
+<section class="hub-panel" id="gyroradius" data-search="ジャイロ半径計算 gyroradius ラーマー半径 ジャイロ サイクロトロン">
+<button class="hub-toggle" data-target="gyroradius" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ジャイロ半径計算</h2>
+<p class="lead">磁場の強さと温度から、電子と陽子のジャイロ半径（ラーマー半径）とサイクロトロン周波数を計算します。既定値は磁場5 nT・温度100,000 Kの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="gr-field">磁場 B（nT、0より大きく1,000,000以下）</label>
+<input type="text" id="gr-field" value="5">
+<label for="gr-temp">温度 T（K、0より大きく1,000,000,000以下）</label>
+<input type="text" id="gr-temp" value="100000">
+<div class="out gr-result" id="gr-out"></div>
+<p class="gr-sub" id="gr-sub"></p>
+<p class="note" id="gr-msg"></p>
+<div class="row">
+<button id="btn-calc-gyroradius">計算する</button>
+<button class="sub" id="btn-copy-gyroradius">結果をコピー</button>
+</div>
+<p class="note" id="gr-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">ジャイロ半径は r＝√（m×k×T）÷（e×B） です。熱速度 v<sub>th</sub>＝√（k×T÷m） を使う形で、既定例では電子で約1.40 km、陽子で約59.99 kmになります。サイクロトロン周波数は f＝e×B÷（2π×m） で、電子で約139.96 Hz、陽子で約0.0762 Hzです。陽子のジャイロ半径が電子より大きいのは、質量比の平方根（約42.85倍）のためです。電子と陽子で温度は共通とみなす近似です。</p>
+</div>
+</section>
+<section class="hub-panel" id="ion-acoustic" data-search="イオン音波速度計算 ion-acoustic イオン音波 音波速度">
+<button class="hub-toggle" data-target="ion-acoustic" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>イオン音波速度計算</h2>
+<p class="lead">プラズマの電子温度とイオン温度から、イオン音波速度を計算します。既定値は電子温度・イオン温度とも100,000 K、陽子（質量1）の典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="ia-te">電子温度 Te（K、0より大きく1,000,000,000以下）</label>
+<input type="text" id="ia-te" value="100000">
+<label for="ia-ti">イオン温度 Ti（K、0以上1,000,000,000以下）</label>
+<input type="text" id="ia-ti" value="100000">
+<label for="ia-mass">イオン質量（陽子質量単位、0より大きく250以下）</label>
+<input type="text" id="ia-mass" value="1">
+<div class="out ia-result" id="ia-out"></div>
+<p class="ia-sub" id="ia-sub"></p>
+<p class="note" id="ia-msg"></p>
+<div class="row">
+<button id="btn-calc-ion-acoustic">計算する</button>
+<button class="sub" id="btn-copy-ion-acoustic">結果をコピー</button>
+</div>
+<p class="note" id="ia-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">イオン音波速度は c<sub>s</sub>＝√（k×（T<sub>e</sub>＋3×T<sub>i</sub>）÷m<sub>i</sub>）で計算します（電子は等温、イオンは1次元断熱を仮定）。既定例では約57.5 km/sになります。電子温度のみの近似 √（k×T<sub>e</sub>÷m<sub>i</sub>）では約28.7 km/sです。イオン音波は、プラズマ中のイオン密度のゆらぎが伝わる速さで、衝撃波やシースの議論で基準になる速度です。</p>
+</div>
+</section>
+<section class="hub-panel" id="coulomb-collision" data-search="クーロン衝突周波数計算 coulomb-collision クーロン 衝突周波数 平均自由行程">
+<button class="hub-toggle" data-target="coulomb-collision" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>クーロン衝突周波数計算</h2>
+<p class="lead">プラズマの数密度と温度から、電子・イオン衝突周波数と電子の平均自由行程を計算します。既定値は密度5個/cm³・温度100,000 Kの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="cf-density">数密度 n（個/cm³、0より大きく1,000,000,000,000,000以下）</label>
+<input type="text" id="cf-density" value="5">
+<label for="cf-temp">温度 T（K、0より大きく1,000,000,000以下）</label>
+<input type="text" id="cf-temp" value="100000">
+<label for="cf-z">イオンの電荷数 Z（1以上92以下）</label>
+<input type="text" id="cf-z" value="1">
+<label for="cf-lnlambda">クーロン対数 lnΛ（1以上50以下）</label>
+<input type="text" id="cf-lnlambda" value="20">
+<div class="out cf-result" id="cf-out"></div>
+<p class="cf-sub" id="cf-sub"></p>
+<p class="note" id="cf-msg"></p>
+<div class="row">
+<button id="btn-calc-coulomb-collision">計算する</button>
+<button class="sub" id="btn-copy-coulomb-collision">結果をコピー</button>
+</div>
+<p class="note" id="cf-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">電子・イオン衝突周波数は NRLプラズマ処方の近似式 ν<sub>ei</sub>＝2.91×10<sup>-6</sup>×Z×n×lnΛ÷T<sub>eV</sub><sup>1.5</sup>（/s）で計算します。温度は 1 eV＝11,604.518 K で換算します。既定例では ν<sub>ei</sub> は約1.15×10<sup>-5</sup> /s、衝突時間は約24.1時間、電子の平均自由行程（熱速度÷衝突周波数）は約0.72 AUになり、太陽風がほぼ無衝突であることが分かります。</p>
+</div>
+</section>
+<h2 class="hub-group-h">太陽風のマクロ量（3）</h2>
+
+<section class="hub-shared" id="hub-shared-g2" aria-label="太陽風グループの共有入力">
+<h3>このグループの共有入力（流速）</h3>
+<p>太陽風とアルヴェーンで共通の流速 v です。「適用」を押したときだけ両パネルへ反映します。各パネルで個別に書き換えた値は上書きしません。</p>
+<label for="g2-v">流速 v（km/s）</label>
+<input type="text" id="g2-v" value="400">
+<button type="button" id="g2-apply">vを両パネルへ適用</button>
+<p id="g2-status" role="status"></p>
+</section>
+
+<section class="hub-panel" id="solar-wind" data-search="太陽風動圧計算 solar-wind 太陽風 動圧 フラックス">
+<button class="hub-toggle" data-target="solar-wind" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>太陽風動圧計算</h2>
+<p class="lead">太陽風の陽子数密度と流速から、動圧、粒子フラックス、運動エネルギーを計算します。既定値は密度5個/cm³・速度400 km/sの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="sw-density">陽子数密度 n（個/cm³、0より大きく1,000,000以下）</label>
+<input type="text" id="sw-density" value="5">
+<label for="sw-velocity">流速 v（km/s、0より大きく10,000以下）</label>
+<input type="text" id="sw-velocity" value="400">
+<div class="out sw-result" id="sw-out"></div>
+<p class="sw-sub" id="sw-sub"></p>
+<p class="note" id="sw-msg"></p>
+<div class="row">
+<button id="btn-calc-solar-wind">計算する</button>
+<button class="sub" id="btn-copy-solar-wind">結果をコピー</button>
+</div>
+<p class="note" id="sw-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">質量密度は ρ＝n×m<sub>p</sub>（陽子質量 m<sub>p</sub>＝1.6726×10^-27 kg）で、動圧は P＝ρ×v² です。密度5個/cm³・速度400 km/sの既定例では ρ は約8.363×10^-21 kg/m³、動圧は約1.338×10^-9 Pa（約1.338 nPa）です。地球付近の太陽風の動圧は通常1〜2 nPa程度で、この圧力が地球磁気圏を押す力の目安になります。粒子フラックスは n×v、運動エネルギーフラックスは ρ×v³÷2、陽子1個の運動エネルギーは m<sub>p</sub>×v²÷2（既定例で約835 eV）です。電子やヘリウムイオン（アルファ粒子）の寄与は含まない、陽子のみの近似です。</p>
+</div>
+</section>
+<section class="hub-panel" id="alfven" data-search="アルヴェーン速度・マッハ数計算 alfven アルヴェーン Alfvén マッハ 磁気圧">
+<button class="hub-toggle" data-target="alfven" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>アルヴェーン速度・マッハ数計算</h2>
+<p class="lead">太陽風の陽子数密度、流速、磁場の強さから、アルヴェーン速度とマッハ数、磁気圧を計算します。既定値は密度5個/cm³・速度400 km/s・磁場5 nTの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="av-density">陽子数密度 n（個/cm³、0より大きく1,000,000以下）</label>
+<input type="text" id="av-density" value="5">
+<label for="av-velocity">流速 v（km/s、0より大きく10,000以下）</label>
+<input type="text" id="av-velocity" value="400">
+<label for="av-field">磁場の強さ B（nT、0より大きく100,000以下）</label>
+<input type="text" id="av-field" value="5">
+<div class="out av-result" id="av-out"></div>
+<p class="av-sub" id="av-sub"></p>
+<p class="note" id="av-msg"></p>
+<div class="row">
+<button id="btn-calc-alfven">計算する</button>
+<button class="sub" id="btn-copy-alfven">結果をコピー</button>
+</div>
+<p class="note" id="av-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">アルヴェーン速度は v<sub>A</sub>＝B÷√(μ<sub>0</sub>×ρ) で、質量密度 ρ は陽子数密度×陽子質量（1.6726×10^-27 kg）、μ<sub>0</sub> は真空の透磁率です。既定例では v<sub>A</sub> は約48.8 km/s、流速400 km/sとの比であるアルヴェーン・マッハ数は約8.2で、太陽風が超アルヴェーン的であることを示します。磁気圧は B²÷(2×μ<sub>0</sub>)（既定例で約0.00995 nPa）で、動圧（約1.338 nPa）よりずっと小さいのが通常です。陽子のジャイロ周波数は q×B÷(2π×m<sub>p</sub>)（既定例で約0.0762 Hz、周期約13.1秒）です。電子やヘリウムイオンの寄与は含まない、陽子のみの近似です。</p>
+</div>
+</section>
+<section class="hub-panel" id="plasma-beta" data-search="プラズマベータ計算 plasma-beta ベータ β 圧力バランス">
+<button class="hub-toggle" data-target="plasma-beta" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>プラズマベータ計算</h2>
+<p class="lead">太陽風の陽子数密度、陽子温度、磁場の強さから、プラズマベータと熱圧、磁気圧を計算します。既定値は密度5個/cm³・温度100,000 K・磁場5 nTの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
+<label for="pb-density">陽子数密度 n（個/cm³、0より大きく1,000,000以下）</label>
+<input type="text" id="pb-density" value="5">
+<label for="pb-temp">陽子温度 T（K、0より大きく1,000,000,000以下）</label>
+<input type="text" id="pb-temp" value="100000">
+<label for="pb-field">磁場の強さ B（nT、0より大きく100,000以下）</label>
+<input type="text" id="pb-field" value="5">
+<div class="out pb-result" id="pb-out"></div>
+<p class="pb-sub" id="pb-sub"></p>
+<p class="note" id="pb-msg"></p>
+<div class="row">
+<button id="btn-calc-plasma-beta">計算する</button>
+<button class="sub" id="btn-copy-plasma-beta">結果をコピー</button>
+</div>
+<p class="note" id="pb-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">プラズマベータは熱圧と磁気圧の比で、ベータ＝2×μ<sub>0</sub>×n×k×T÷B² です。熱圧は n×k×T（既定例で約0.00690 nPa）、磁気圧は B²÷(2×μ<sub>0</sub>)（既定例で約0.00995 nPa）で、ベータは約0.694になります。陽子の熱速度は √(k×T÷m<sub>p</sub>)（既定例で約28.7 km/s）、音速は断熱指数5/3で √(5/3×k×T÷m<sub>p</sub>)（約37.1 km/s）です。温度のeV換算は k×T÷e（既定例で約8.62 eV）です。電子の熱圧は含まない、陽子のみの近似です。電子も同じ温度・密度で含めると熱圧とベータは2倍になります。</p>
+</div>
+</section>
+<h2 class="hub-group-h">放射圧の応用（1）</h2>
+<section class="hub-panel" id="solar-sail" data-search="ソーラーセイル加速度計算 solar-sail ソーラーセイル 太陽帆 光帆 放射圧">
+<button class="hub-toggle" data-target="solar-sail" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ソーラーセイル加速度計算</h2>
+<p class="lead">太陽光の放射圧で帆が受ける力、加速度、1日・1年あたりの速度増加を計算します。既定値は距離1 AU・帆面積100 m²・質量10 kg・反射率1（完全反射）の例です。処理はブラウザ内で行われます。</p>
+<label for="ss-distance">太陽からの距離 r（AU、0.01以上100以下）</label>
+<input type="text" id="ss-distance" value="1">
+<label for="ss-area">帆面積 A（m²、0より大きく100,000,000以下）</label>
+<input type="text" id="ss-area" value="100">
+<label for="ss-mass">機体の総質量 m（kg、0より大きく1,000,000以下）</label>
+<input type="text" id="ss-mass" value="10">
+<label for="ss-reflectivity">反射率 η（0以上1以下、0＝完全吸収・1＝完全反射）</label>
+<input type="text" id="ss-reflectivity" value="1">
+<div class="out ss-result" id="ss-out"></div>
+<p class="ss-sub" id="ss-sub"></p>
+<p class="note" id="ss-msg"></p>
+<div class="row">
+<button id="btn-calc-solar-sail">計算する</button>
+<button class="sub" id="btn-copy-solar-sail">結果をコピー</button>
+</div>
+<p class="note" id="ss-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">太陽光の強度は距離の2乗で弱くなります。1 AUでの太陽定数を1,361 W/m²として、強度 I＝1,361÷r² です。放射圧は P＝I÷c×（1＋η）で、1 AU・完全反射（η＝1）では約9.08×10^-6 Paです。放射力は F＝P×A、加速度は a＝F÷m です。既定例では放射力は約9.08×10^-4 N、加速度は約9.08×10^-5 m/s²（約0.0908 mm/s²）で、小さいながらも休みなく働くため、1日で約7.84 m/s、1年で約2,865 m/sの速度増加になります。距離が半分になると強度と加速度は4倍になります。帆が太陽に対して傾いている場合や、太陽重力の影響は含みません。</p>
+</div>
+</section>
+</main>
+<script>
+// ハブ共通UI: 検索でパネルを絞り込み、トグルで開閉、アンカー先は自動で開く
+(function(){
+  var search = document.getElementById('hub-search');
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    document.querySelectorAll('.hub-panel').forEach(function(p){
+      var hit = !q || p.getAttribute('data-search').toLowerCase().indexOf(q) >= 0;
+      p.style.display = hit ? '' : 'none';
+      if (hit && q) p.classList.remove('closed');
+    });
+  }
+  search.addEventListener('input', applyFilter);
+  document.querySelectorAll('.hub-toggle').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = document.getElementById(b.getAttribute('data-target'));
+      p.classList.toggle('closed');
+      b.setAttribute('aria-expanded', String(!p.classList.contains('closed')));
+    });
+  });
+  if (location.hash){
+    var t = document.querySelector(location.hash);
+    if (t) t.classList.remove('closed');
+  }
+})();
+</script>
+<script>
+
+// ハブC共有入力の配線（計算ロジックには触らない）
+// 仕様: HUB_C_DESIGN.ja.md の2節。結果送信は作らない（同§3）。
+(function(){
+  function el(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat(el(id).value); return isFinite(v) ? v : null; }
+  function setStatus(id, msg){ var e = el(id); if (e) e.textContent = msg; }
+
+  var TARGETS = {
+    n: [ {id:'db-density',max:1000000}, {id:'cf-density',max:1000000000000000},
+         {id:'sw-density',max:1000000}, {id:'av-density',max:1000000}, {id:'pb-density',max:1000000} ],
+    t: [ {id:'db-temp',max:1000000000}, {id:'gr-temp',max:1000000000},
+         {id:'cf-temp',max:1000000000}, {id:'pb-temp',max:1000000000} ],
+    b: [ {id:'gr-field',max:1000000}, {id:'av-field',max:100000}, {id:'pb-field',max:100000} ]
+  };
+  var V_TARGETS = [ {id:'sw-velocity',max:10000}, {id:'av-velocity',max:10000} ];
+  var detached = {};
+  Object.keys(TARGETS).forEach(function(field){
+    TARGETS[field].forEach(function(t){
+      var e = el(t.id); if (!e) return;
+      e.addEventListener('input', function(){ detached[field + ':' + t.id] = true; });
+    });
+  });
+  V_TARGETS.forEach(function(t){
+    var e = el(t.id); if (e) e.addEventListener('input', function(){ detached['v:' + t.id] = true; });
+  });
+
+  function applyField(field, value, force){
+    var notes = [], applied = 0;
+    TARGETS[field].forEach(function(t){
+      var key = field + ':' + t.id;
+      if (!force && detached[key]) { notes.push(t.id + ' は個別に変更済みのため未反映'); return; }
+      if (!(value > 0 && value <= t.max)) { notes.push(t.id + ' は範囲外のため未反映（上限 ' + t.max + '）'); return; }
+      el(t.id).value = String(value);
+      delete detached[key];
+      applied++;
+    });
+    return {applied: applied, notes: notes};
+  }
+
+  function applyMain(force){
+    var msgs = [];
+    [['n','shared-n'], ['t','shared-t'], ['b','shared-b']].forEach(function(pair){
+      var v = num(pair[1]);
+      if (v === null) { msgs.push(pair[0] + ': 数値で入力してください'); return; }
+      var r = applyField(pair[0], v, force);
+      msgs.push(pair[0] + ' を ' + r.applied + '件へ反映');
+      r.notes.forEach(function(n){ msgs.push(n); });
+    });
+    setStatus('shared-status', msgs.join('／'));
+  }
+
+  el('shared-apply').addEventListener('click', function(){ applyMain(false); });
+  el('shared-apply-force').addEventListener('click', function(){ applyMain(true); });
+
+  // グループ2小共有（v）: sw と av へ
+  el('g2-apply').addEventListener('click', function(){
+    var v = num('g2-v'), msgs = [];
+    if (v === null || !(v > 0 && v <= 10000)) { setStatus('g2-status', 'v は0より大きく10,000以下で入力してください'); return; }
+    V_TARGETS.forEach(function(t){
+      if (detached['v:' + t.id]) { msgs.push(t.id + ' は個別に変更済みのため未反映'); return; }
+      el(t.id).value = String(v);
+      msgs.push(t.id + '=' + v);
+    });
+    setStatus('g2-status', msgs.join('／'));
+  });
+})();
+
+</script>
+<!-- debye-length -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var EPS0 = 8.8541878128e-12;
+var BOLTZMANN = 1.380649e-23;
+var ELEM_CHARGE = 1.602176634e-19;
+var ELECTRON_MASS = 9.1093837015e-31;
+var PROTON_MASS = 1.67262192369e-27;
+function calcDebye(densityCm3, tempK){
+  if (densityCm3 === '' || tempK === '') throw new Error('すべての項目を入力してください。');
+  if (densityCm3 === null || tempK === null) throw new Error('入力は数値で入力してください。');
+  if (!(densityCm3 > 0) || densityCm3 > 1000000) throw new Error('数密度は0より大きく1,000,000個/cm³以下で入力してください。');
+  if (!(tempK > 0) || tempK > 1000000000) throw new Error('温度は0より大きく1,000,000,000 K以下で入力してください。');
+  var n = densityCm3 * 1e6;
+  var debyeM = Math.sqrt(EPS0 * BOLTZMANN * tempK / (n * ELEM_CHARGE * ELEM_CHARGE));
+  var fPe = Math.sqrt(n * ELEM_CHARGE * ELEM_CHARGE / (EPS0 * ELECTRON_MASS)) / (2 * Math.PI);
+  var fPi = Math.sqrt(n * ELEM_CHARGE * ELEM_CHARGE / (EPS0 * PROTON_MASS)) / (2 * Math.PI);
+  var nDebye = 4 / 3 * Math.PI * n * Math.pow(debyeM, 3);
+  var tempEv = BOLTZMANN * tempK / ELEM_CHARGE;
+  return {densityCm3: densityCm3, tempK: tempK, debyeM: debyeM, debyeCm: debyeM * 100, fPeHz: fPe, fPiHz: fPi, nDebye: nDebye, tempEv: tempEv};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('デバイ長：約' + fmtSci(res.debyeM) + ' m（約' + fmtSci(res.debyeCm) + ' cm）');
+  lines.push('電子プラズマ周波数：約' + fmtSci(res.fPeHz) + ' Hz／陽子プラズマ周波数：約' + fmtSci(res.fPiHz) + ' Hz');
+  lines.push('デバイ球内の粒子数：約' + fmtSci(res.nDebye) + ' 個');
+  lines.push('温度：' + fmtSci(res.tempK) + ' K（約' + fmtSci(res.tempEv) + ' eV）／数密度：' + fmtSci(res.densityCm3) + ' 個/cm³');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('db-msg');
+    var outEl = document.getElementById('db-out');
+    var subEl = document.getElementById('db-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcDebye(parseNum(document.getElementById('db-density').value), parseNum(document.getElementById('db-temp').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '密度が4倍になるとデバイ長は1/2、プラズマ周波数は2倍になります。温度が4倍になるとデバイ長は2倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-debye-length').addEventListener('click', run);
+  document.getElementById('btn-copy-debye-length').addEventListener('click', function(){
+    var msg = document.getElementById('db-copymsg');
+    var text = document.getElementById('db-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcDebye: calcDebye, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- gyroradius -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var BOLTZMANN = 1.380649e-23;
+var ELEM_CHARGE = 1.602176634e-19;
+var ELECTRON_MASS = 9.1093837015e-31;
+var PROTON_MASS = 1.67262192369e-27;
+function calcGyro(fieldNt, tempK){
+  if (fieldNt === '' || tempK === '') throw new Error('すべての項目を入力してください。');
+  if (fieldNt === null || tempK === null) throw new Error('入力は数値で入力してください。');
+  if (!(fieldNt > 0) || fieldNt > 1000000) throw new Error('磁場は0より大きく1,000,000 nT以下で入力してください。');
+  if (!(tempK > 0) || tempK > 1000000000) throw new Error('温度は0より大きく1,000,000,000 K以下で入力してください。');
+  var b = fieldNt * 1e-9;
+  var rE = Math.sqrt(ELECTRON_MASS * BOLTZMANN * tempK) / (ELEM_CHARGE * b);
+  var rP = Math.sqrt(PROTON_MASS * BOLTZMANN * tempK) / (ELEM_CHARGE * b);
+  var fCe = ELEM_CHARGE * b / (2 * Math.PI * ELECTRON_MASS);
+  var fCi = ELEM_CHARGE * b / (2 * Math.PI * PROTON_MASS);
+  var vTe = Math.sqrt(BOLTZMANN * tempK / ELECTRON_MASS);
+  var vTp = Math.sqrt(BOLTZMANN * tempK / PROTON_MASS);
+  return {fieldNt: fieldNt, tempK: tempK, rEM: rE, rEKM: rE / 1000, rPM: rP, rPKM: rP / 1000, fCeHz: fCe, fCiHz: fCi, vTeMs: vTe, vTpMs: vTp};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('電子ジャイロ半径：約' + fmtSci(res.rEM) + ' m（約' + fmtSci(res.rEKM) + ' km）');
+  lines.push('陽子ジャイロ半径：約' + fmtSci(res.rPM) + ' m（約' + fmtSci(res.rPKM) + ' km）');
+  lines.push('電子サイクロトロン周波数：約' + fmtSci(res.fCeHz) + ' Hz／陽子サイクロトロン周波数：約' + fmtSci(res.fCiHz) + ' Hz');
+  lines.push('電子熱速度：約' + fmtSci(res.vTeMs) + ' m/s／陽子熱速度：約' + fmtSci(res.vTpMs) + ' m/s');
+  lines.push('磁場：' + fmtSci(res.fieldNt) + ' nT／温度：' + fmtSci(res.tempK) + ' K');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('gr-msg');
+    var outEl = document.getElementById('gr-out');
+    var subEl = document.getElementById('gr-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcGyro(parseNum(document.getElementById('gr-field').value), parseNum(document.getElementById('gr-temp').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '磁場が4倍になるとジャイロ半径は1/4、サイクロトロン周波数は4倍になります。温度が4倍になるとジャイロ半径は2倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-gyroradius').addEventListener('click', run);
+  document.getElementById('btn-copy-gyroradius').addEventListener('click', function(){
+    var msg = document.getElementById('gr-copymsg');
+    var text = document.getElementById('gr-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcGyro: calcGyro, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- ion-acoustic -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var BOLTZMANN = 1.380649e-23;
+var PROTON_MASS = 1.67262192369e-27;
+function calcIonAcoustic(teK, tiK, massUnit){
+  if (teK === '' || tiK === '' || massUnit === '') throw new Error('すべての項目を入力してください。');
+  if (teK === null || tiK === null || massUnit === null) throw new Error('入力は数値で入力してください。');
+  if (!(teK > 0) || teK > 1000000000) throw new Error('電子温度は0より大きく1,000,000,000 K以下で入力してください。');
+  if (!(tiK >= 0) || tiK > 1000000000) throw new Error('イオン温度は0以上1,000,000,000 K以下で入力してください。');
+  if (!(massUnit > 0) || massUnit > 250) throw new Error('イオン質量は0より大きく250以下で入力してください。');
+  var mi = PROTON_MASS * massUnit;
+  var cs = Math.sqrt(BOLTZMANN * (teK + 3 * tiK) / mi);
+  var csE = Math.sqrt(BOLTZMANN * teK / mi);
+  var vTi = Math.sqrt(BOLTZMANN * tiK / mi);
+  var ratio = vTi > 0 ? cs / vTi : null;
+  return {teK: teK, tiK: tiK, massUnit: massUnit, csMs: cs, csKms: cs / 1000, csEMs: csE, csEKms: csE / 1000, vTiMs: vTi, ratio: ratio};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('イオン音波速度：約' + fmtSci(res.csMs) + ' m/s（約' + fmtSci(res.csKms) + ' km/s）');
+  lines.push('電子温度のみの近似：約' + fmtSci(res.csEMs) + ' m/s（約' + fmtSci(res.csEKms) + ' km/s）');
+  lines.push('イオン熱速度：約' + fmtSci(res.vTiMs) + ' m/s' + (res.ratio !== null ? '／イオン音波速度÷イオン熱速度：約' + fmtSci(res.ratio) : ''));
+  lines.push('電子温度：' + fmtSci(res.teK) + ' K／イオン温度：' + fmtSci(res.tiK) + ' K／イオン質量：' + fmtSci(res.massUnit) + '（陽子質量単位）');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('ia-msg');
+    var outEl = document.getElementById('ia-out');
+    var subEl = document.getElementById('ia-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcIonAcoustic(parseNum(document.getElementById('ia-te').value), parseNum(document.getElementById('ia-ti').value), parseNum(document.getElementById('ia-mass').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'イオン温度が0で電子温度が4倍になると速度は2倍になります。イオン質量が4倍になると速度は1/2になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-ion-acoustic').addEventListener('click', run);
+  document.getElementById('btn-copy-ion-acoustic').addEventListener('click', function(){
+    var msg = document.getElementById('ia-copymsg');
+    var text = document.getElementById('ia-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcIonAcoustic: calcIonAcoustic, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- coulomb-collision -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var BOLTZMANN = 1.380649e-23;
+var ELEM_CHARGE = 1.602176634e-19;
+var ELECTRON_MASS = 9.1093837015e-31;
+var AU_M = 1.495978707e11;
+function calcCollision(densityCm3, tempK, z, lnLambda){
+  if (densityCm3 === '' || tempK === '' || z === '' || lnLambda === '') throw new Error('すべての項目を入力してください。');
+  if (densityCm3 === null || tempK === null || z === null || lnLambda === null) throw new Error('入力は数値で入力してください。');
+  if (!(densityCm3 > 0) || densityCm3 > 1e15) throw new Error('数密度は0より大きく1,000,000,000,000,000 個/cm³以下で入力してください。');
+  if (!(tempK > 0) || tempK > 1000000000) throw new Error('温度は0より大きく1,000,000,000 K以下で入力してください。');
+  if (!(z >= 1) || z > 92) throw new Error('電荷数Zは1以上92以下で入力してください。');
+  if (!(lnLambda >= 1) || lnLambda > 50) throw new Error('クーロン対数lnΛは1以上50以下で入力してください。');
+  var tempEv = tempK * BOLTZMANN / ELEM_CHARGE;
+  var nu = 2.91e-6 * z * densityCm3 * lnLambda / Math.pow(tempEv, 1.5);
+  var tauS = 1 / nu;
+  var vTh = Math.sqrt(BOLTZMANN * tempK / ELECTRON_MASS);
+  var mfpM = vTh / nu;
+  return {densityCm3: densityCm3, tempK: tempK, z: z, lnLambda: lnLambda, tempEv: tempEv, nuPerS: nu, tauS: tauS, tauH: tauS / 3600, vThMs: vTh, mfpM: mfpM, mfpAU: mfpM / AU_M};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('電子・イオン衝突周波数：約' + fmtSci(res.nuPerS) + ' /s');
+  lines.push('衝突時間：約' + fmtSci(res.tauS) + ' s（約' + fmtSci(res.tauH) + ' 時間）');
+  lines.push('電子の平均自由行程：約' + fmtSci(res.mfpM) + ' m（約' + fmtSci(res.mfpAU) + ' AU）');
+  lines.push('電子熱速度：約' + fmtSci(res.vThMs) + ' m/s／温度：' + fmtSci(res.tempEv) + ' eV');
+  lines.push('数密度：' + fmtSci(res.densityCm3) + ' 個/cm³／温度：' + fmtSci(res.tempK) + ' K／Z：' + fmtSci(res.z) + '／lnΛ：' + fmtSci(res.lnLambda));
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('cf-msg');
+    var outEl = document.getElementById('cf-out');
+    var subEl = document.getElementById('cf-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcCollision(parseNum(document.getElementById('cf-density').value), parseNum(document.getElementById('cf-temp').value), parseNum(document.getElementById('cf-z').value), parseNum(document.getElementById('cf-lnlambda').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '密度が4倍になると衝突周波数は4倍になります。温度が4倍になると衝突周波数は1/8になり、平均自由行程は16倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-coulomb-collision').addEventListener('click', run);
+  document.getElementById('btn-copy-coulomb-collision').addEventListener('click', function(){
+    var msg = document.getElementById('cf-copymsg');
+    var text = document.getElementById('cf-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcCollision: calcCollision, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- solar-wind -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var PROTON_MASS = 1.67262192369e-27;
+var ELECTRON_VOLT = 1.602176634e-19;
+function calcSolarWind(densityCm3, velocityKmS){
+  if (densityCm3 === '' || velocityKmS === '') throw new Error('すべての項目を入力してください。');
+  if (densityCm3 === null || velocityKmS === null) throw new Error('入力は数値で入力してください。');
+  if (!(densityCm3 > 0) || densityCm3 > 1000000) throw new Error('数密度は0より大きく1,000,000個/cm³以下で入力してください。');
+  if (!(velocityKmS > 0) || velocityKmS > 10000) throw new Error('流速は0より大きく10,000 km/s以下で入力してください。');
+  var n = densityCm3 * 1e6;
+  var v = velocityKmS * 1000;
+  var rho = n * PROTON_MASS;
+  var pressure = rho * v * v;
+  var flux = n * v;
+  var energyFlux = 0.5 * rho * v * v * v;
+  var protonEnergyJ = 0.5 * PROTON_MASS * v * v;
+  var protonEnergyEv = protonEnergyJ / ELECTRON_VOLT;
+  return {densityCm3: densityCm3, velocityKmS: velocityKmS, rho: rho, pressure: pressure, pressureNpa: pressure * 1e9, flux: flux, fluxCm: flux / 1e4, energyFlux: energyFlux, protonEnergyEv: protonEnergyEv};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('質量密度：約' + fmtSci(res.rho) + ' kg/m³／動圧：約' + fmtSci(res.pressure) + ' Pa（約' + fmtSci(res.pressureNpa) + ' nPa）');
+  lines.push('粒子フラックス：約' + fmtSci(res.flux) + ' 個/(m²・s)（約' + fmtSci(res.fluxCm) + ' 個/(cm²・s)）');
+  lines.push('運動エネルギーフラックス：約' + fmtSci(res.energyFlux) + ' W/m²');
+  lines.push('陽子1個の運動エネルギー：約' + fmtSci(res.protonEnergyEv) + ' eV');
+  lines.push('数密度：' + fmtSci(res.densityCm3) + ' 個/cm³／流速：' + fmtSci(res.velocityKmS) + ' km/s');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('sw-msg');
+    var outEl = document.getElementById('sw-out');
+    var subEl = document.getElementById('sw-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcSolarWind(parseNum(document.getElementById('sw-density').value), parseNum(document.getElementById('sw-velocity').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '速度が2倍になると動圧は4倍、運動エネルギーフラックスは8倍になります。密度が2倍になると動圧とフラックスは2倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-solar-wind').addEventListener('click', run);
+  document.getElementById('btn-copy-solar-wind').addEventListener('click', function(){
+    var msg = document.getElementById('sw-copymsg');
+    var text = document.getElementById('sw-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcSolarWind: calcSolarWind, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- alfven -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var PROTON_MASS = 1.67262192369e-27;
+var MU0 = 1.25663706212e-6;
+var ELEM_CHARGE = 1.602176634e-19;
+function calcAlfven(densityCm3, velocityKmS, fieldNt){
+  if (densityCm3 === '' || velocityKmS === '' || fieldNt === '') throw new Error('すべての項目を入力してください。');
+  if (densityCm3 === null || velocityKmS === null || fieldNt === null) throw new Error('入力は数値で入力してください。');
+  if (!(densityCm3 > 0) || densityCm3 > 1000000) throw new Error('数密度は0より大きく1,000,000個/cm³以下で入力してください。');
+  if (!(velocityKmS > 0) || velocityKmS > 10000) throw new Error('流速は0より大きく10,000 km/s以下で入力してください。');
+  if (!(fieldNt > 0) || fieldNt > 100000) throw new Error('磁場は0より大きく100,000 nT以下で入力してください。');
+  var n = densityCm3 * 1e6;
+  var v = velocityKmS * 1000;
+  var b = fieldNt * 1e-9;
+  var rho = n * PROTON_MASS;
+  var alfven = b / Math.sqrt(MU0 * rho);
+  var mach = v / alfven;
+  var magPressure = b * b / (2 * MU0);
+  var dynPressure = rho * v * v;
+  var gyroFreq = ELEM_CHARGE * b / (2 * Math.PI * PROTON_MASS);
+  return {densityCm3: densityCm3, velocityKmS: velocityKmS, fieldNt: fieldNt, rho: rho, alfvenKmS: alfven / 1000, mach: mach, magPressureNpa: magPressure * 1e9, dynPressureNpa: dynPressure * 1e9, pressureRatio: dynPressure / magPressure, gyroFreq: gyroFreq, gyroPeriod: 1 / gyroFreq};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('アルヴェーン速度：約' + fmtSci(res.alfvenKmS) + ' km/s／アルヴェーン・マッハ数：約' + fmtSci(res.mach));
+  lines.push('磁気圧：約' + fmtSci(res.magPressureNpa) + ' nPa／動圧：約' + fmtSci(res.dynPressureNpa) + ' nPa（動圧÷磁気圧：約' + fmtSci(res.pressureRatio) + '）');
+  lines.push('陽子のジャイロ周波数：約' + fmtSci(res.gyroFreq) + ' Hz（周期：約' + fmtSci(res.gyroPeriod) + ' 秒）');
+  lines.push('質量密度：約' + fmtSci(res.rho) + ' kg/m³');
+  lines.push('数密度：' + fmtSci(res.densityCm3) + ' 個/cm³／流速：' + fmtSci(res.velocityKmS) + ' km/s／磁場：' + fmtSci(res.fieldNt) + ' nT');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('av-msg');
+    var outEl = document.getElementById('av-out');
+    var subEl = document.getElementById('av-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcAlfven(parseNum(document.getElementById('av-density').value), parseNum(document.getElementById('av-velocity').value), parseNum(document.getElementById('av-field').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'マッハ数が1より大きいと超アルヴェーン的です。磁場が2倍になるとアルヴェーン速度は2倍、密度が4倍になると半分になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-alfven').addEventListener('click', run);
+  document.getElementById('btn-copy-alfven').addEventListener('click', function(){
+    var msg = document.getElementById('av-copymsg');
+    var text = document.getElementById('av-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcAlfven: calcAlfven, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- plasma-beta -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var PROTON_MASS = 1.67262192369e-27;
+var MU0 = 1.25663706212e-6;
+var BOLTZMANN = 1.380649e-23;
+var ELEM_CHARGE = 1.602176634e-19;
+function calcPlasmaBeta(densityCm3, tempK, fieldNt){
+  if (densityCm3 === '' || tempK === '' || fieldNt === '') throw new Error('すべての項目を入力してください。');
+  if (densityCm3 === null || tempK === null || fieldNt === null) throw new Error('入力は数値で入力してください。');
+  if (!(densityCm3 > 0) || densityCm3 > 1000000) throw new Error('数密度は0より大きく1,000,000個/cm³以下で入力してください。');
+  if (!(tempK > 0) || tempK > 1000000000) throw new Error('温度は0より大きく1,000,000,000 K以下で入力してください。');
+  if (!(fieldNt > 0) || fieldNt > 100000) throw new Error('磁場は0より大きく100,000 nT以下で入力してください。');
+  var n = densityCm3 * 1e6;
+  var b = fieldNt * 1e-9;
+  var thermalPressure = n * BOLTZMANN * tempK;
+  var magPressure = b * b / (2 * MU0);
+  var beta = thermalPressure / magPressure;
+  var thermalVelocity = Math.sqrt(BOLTZMANN * tempK / PROTON_MASS);
+  var soundSpeed = Math.sqrt(5 / 3 * BOLTZMANN * tempK / PROTON_MASS);
+  var tempEv = BOLTZMANN * tempK / ELEM_CHARGE;
+  return {densityCm3: densityCm3, tempK: tempK, fieldNt: fieldNt, beta: beta, thermalPressureNpa: thermalPressure * 1e9, magPressureNpa: magPressure * 1e9, thermalVelocityKmS: thermalVelocity / 1000, soundSpeedKmS: soundSpeed / 1000, tempEv: tempEv};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('プラズマベータ：約' + fmtSci(res.beta));
+  lines.push('熱圧：約' + fmtSci(res.thermalPressureNpa) + ' nPa／磁気圧：約' + fmtSci(res.magPressureNpa) + ' nPa');
+  lines.push('陽子の熱速度：約' + fmtSci(res.thermalVelocityKmS) + ' km/s／音速：約' + fmtSci(res.soundSpeedKmS) + ' km/s');
+  lines.push('温度：' + fmtSci(res.tempK) + ' K（約' + fmtSci(res.tempEv) + ' eV）');
+  lines.push('数密度：' + fmtSci(res.densityCm3) + ' 個/cm³／磁場：' + fmtSci(res.fieldNt) + ' nT');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('pb-msg');
+    var outEl = document.getElementById('pb-out');
+    var subEl = document.getElementById('pb-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcPlasmaBeta(parseNum(document.getElementById('pb-density').value), parseNum(document.getElementById('pb-temp').value), parseNum(document.getElementById('pb-field').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'ベータが1より大きいと熱圧が支配的、1より小さいと磁場が支配的です。磁場が2倍になるとベータは1/4、温度が2倍になると2倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-plasma-beta').addEventListener('click', run);
+  document.getElementById('btn-copy-plasma-beta').addEventListener('click', function(){
+    var msg = document.getElementById('pb-copymsg');
+    var text = document.getElementById('pb-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcPlasmaBeta: calcPlasmaBeta, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- solar-sail -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var C_LIGHT = 299792458;
+var SOLAR_CONSTANT = 1361;
+function calcSolarSail(distanceAu, areaM2, massKg, reflectivity){
+  if (distanceAu === '' || areaM2 === '' || massKg === '' || reflectivity === '') throw new Error('すべての項目を入力してください。');
+  if (distanceAu === null || areaM2 === null || massKg === null || reflectivity === null) throw new Error('入力は数値で入力してください。');
+  if (!(distanceAu >= 0.01) || distanceAu > 100) throw new Error('距離は0.01 AU以上100 AU以下で入力してください。');
+  if (!(areaM2 > 0) || areaM2 > 100000000) throw new Error('帆面積は0より大きく100,000,000 m²以下で入力してください。');
+  if (!(massKg > 0) || massKg > 1000000) throw new Error('質量は0より大きく1,000,000 kg以下で入力してください。');
+  if (!(reflectivity >= 0) || reflectivity > 1) throw new Error('反射率は0以上1以下で入力してください。');
+  var intensity = SOLAR_CONSTANT / (distanceAu * distanceAu);
+  var pressure = intensity / C_LIGHT * (1 + reflectivity);
+  var force = pressure * areaM2;
+  var acceleration = force / massKg;
+  var dvDay = acceleration * 86400;
+  var dvYear = acceleration * 31557600;
+  return {distanceAu: distanceAu, areaM2: areaM2, massKg: massKg, reflectivity: reflectivity, intensity: intensity, pressure: pressure, force: force, acceleration: acceleration, accelerationMm: acceleration * 1000, dvDay: dvDay, dvYear: dvYear};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('太陽光の強度：約' + fmtSci(res.intensity) + ' W/m²／放射圧：約' + fmtSci(res.pressure) + ' Pa');
+  lines.push('放射力：約' + fmtSci(res.force) + ' N');
+  lines.push('加速度：約' + fmtSci(res.acceleration) + ' m/s²（約' + fmtSci(res.accelerationMm) + ' mm/s²）');
+  lines.push('速度増加：1日あたり約' + fmtSci(res.dvDay) + ' m/s／1年あたり約' + fmtSci(res.dvYear) + ' m/s');
+  lines.push('距離：' + fmtSci(res.distanceAu) + ' AU／帆面積：' + fmtSci(res.areaM2) + ' m²／質量：' + fmtSci(res.massKg) + ' kg／反射率：' + fmtSci(res.reflectivity));
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('ss-msg');
+    var outEl = document.getElementById('ss-out');
+    var subEl = document.getElementById('ss-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcSolarSail(parseNum(document.getElementById('ss-distance').value), parseNum(document.getElementById('ss-area').value), parseNum(document.getElementById('ss-mass').value), parseNum(document.getElementById('ss-reflectivity').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '距離が半分になると加速度は4倍になります。反射率0（完全吸収）では加速度は完全反射の半分になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-solar-sail').addEventListener('click', run);
+  document.getElementById('btn-copy-solar-sail').addEventListener('click', function(){
+    var msg = document.getElementById('ss-copymsg');
+    var text = document.getElementById('ss-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcSolarSail: calcSolarSail, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+</body>
+</html>

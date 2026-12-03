@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レーザー・光学計算ハブ｜集光・ガウシアンビーム・フルエンス・放射圧の計算8件</title>
+<meta name="description" content="焦点スポット、ガウシアンビーム、コヒーレンス長、レーザー平均出力・総エネルギー・フルエンス、光子数、放射圧まで、レーザーと光学の計算8件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.hub-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:84px}
+.hub-panel.closed .panel-body{display:none}
+.hub-toggle{float:right;font-size:12px}
+.hub-group{font-weight:700;margin-top:10px;list-style:none}
+.hub-group-h{margin-top:34px}
+#hub-search{width:100%;box-sizing:border-box;padding:10px;font-size:16px}
+.hub-shared{border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+.hub-shared label{display:block;margin-top:8px}
+.hub-shared button{margin:10px 8px 0 0}
+.hub-send{margin-top:10px;margin-right:8px}
+
+/* focal-spot */
+.fs-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.fs-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* gaussian-beam */
+.gb-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.gb-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* coherence-length */
+.cl-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.cl-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* laser-average-power */
+.la-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.la-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* laser-total-energy */
+.lt-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.lt-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* laser-fluence */
+.lf-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.lf-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* laser-photon-count */
+.lp-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.lp-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* radiation-pressure */
+.rp-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.rp-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
+<main>
+<h1>レーザー・光学計算ハブ</h1>
+<p class="lead">ビーム光学・パルスエネルギー・光子と放射圧の計算8件を1ページにまとめました。各計算はパネル単位で動き、アンカーURL（例：laser-hub.html#focal-spot）で直接開けます。処理はブラウザ内で行われます。</p>
+<label for="hub-search">パネルを検索（名前・別名で絞り込み）</label>
+<input type="text" id="hub-search" placeholder="例：フルエンス、光圧、ウエスト">
+<nav aria-label="目次"><ul>
+<li class="hub-group">ビーム光学（3）</li>
+<li><a href="#focal-spot">焦点スポット径計算</a></li>
+<li><a href="#gaussian-beam">ガウシアンビーム計算</a></li>
+<li><a href="#coherence-length">コヒーレンス長計算</a></li>
+<li class="hub-group">パルスエネルギー（3）</li>
+<li><a href="#laser-average-power">レーザー平均出力計算</a></li>
+<li><a href="#laser-total-energy">レーザー総照射エネルギー計算</a></li>
+<li><a href="#laser-fluence">レーザーフルエンス・ピーク強度計算</a></li>
+<li class="hub-group">光子・放射圧（2）</li>
+<li><a href="#laser-photon-count">レーザー光子数計算</a></li>
+<li><a href="#radiation-pressure">光子運動量・放射圧計算</a></li>
+</ul></nav>
+
+<section class="hub-shared" id="hub-shared-main" aria-label="共有入力">
+<h2>共有入力（波長・パルスエネルギー・繰り返し周波数）</h2>
+<p>波長 λ は既定値がパネルごとに違うため、初期状態は未設定（各パネルの既定値を使用）です。プリセットを選ぶか「共有を適用」を押したときだけ反映します。E と f は全パネルの既定値が一致しているため初期値を入れています。各パネルで個別に書き換えた値は上書きしません（共有から外れた扱い）。受け側の検証で弾かれる値（コヒーレンス長の Δλ 以上になる λ、平均出力のデューティ比が1以上になる f）は反映せず、理由を下に表示します。</p>
+<label for="shared-lambda-preset">波長プリセット</label>
+<select id="shared-lambda-preset">
+<option value="">未設定（各パネルの既定値）</option>
+<option value="632.8">632.8 nm（He-Ne）</option>
+<option value="1064">1,064 nm（Nd:YAG）</option>
+<option value="532">532 nm（SHG）</option>
+</select>
+<label for="shared-lambda">波長 λ（nm）</label>
+<input type="text" id="shared-lambda" value="" placeholder="未設定">
+<label for="shared-e">パルスエネルギー E（mJ）※平均出力／総エネルギー／フルエンス／光子数へ</label>
+<input type="text" id="shared-e" value="10">
+<label for="shared-f">繰り返し周波数 f（Hz）※平均出力／総エネルギー／光子数へ</label>
+<input type="text" id="shared-f" value="1000">
+<button type="button" id="shared-apply">共有を適用</button>
+<button type="button" id="shared-apply-force">全パネルへ再適用（外れたパネルも含む）</button>
+<p id="shared-status" role="status"></p>
+</section>
+
+<h2 class="hub-group-h">ビーム光学（3）</h2>
+<section class="hub-panel" id="focal-spot" data-search="焦点スポット径計算 focal-spot 集光 スポット径 レイリー長">
+<button class="hub-toggle" data-target="focal-spot" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>焦点スポット径計算</h2>
+<p class="lead">平行なレーザー光をレンズで集光したときの、焦点でのスポット径を計算します。既定値は波長1,064 nm（YAGレーザー）・焦点距離100 mm・入射ビーム径10 mm・M²＝1の例です。スポット径は強度が中心の1/e²になる直径です。処理はブラウザ内で行われます。</p>
+<label for="fs-lambda">波長 λ（nm、0より大きく100,000以下）</label>
+<input type="text" id="fs-lambda" value="1064">
+<label for="fs-focal">焦点距離 f（mm、0より大きく1,000,000以下）</label>
+<input type="text" id="fs-focal" value="100">
+<label for="fs-diam">入射ビーム径 D（mm、0より大きく1,000,000以下）</label>
+<input type="text" id="fs-diam" value="10">
+<label for="fs-m2">ビーム品質 M²（1以上1,000以下）</label>
+<input type="text" id="fs-m2" value="1">
+<div class="out fs-result" id="fs-out"></div>
+<p class="fs-sub" id="fs-sub"></p>
+<p class="note" id="fs-msg"></p>
+<div class="row">
+<button id="btn-calc-focal-spot">計算する</button>
+<button class="sub" id="btn-copy-focal-spot">結果をコピー</button>
+</div>
+<p class="note" id="fs-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">レンズに入るビームの半径を w（＝D÷2）とすると、焦点でのビームウエスト半径は w0＝M²×λ×f÷（π×w） です。直径で書くと 2w0＝4×M²×λ×f÷（π×D） となります。たとえば λ＝1,064 nm、f＝100 mm、D＝10 mm、M²＝1 では、スポット直径は約13.5 μmになります。焦点でのレイリー長は zR＝π×w0²÷（M²×λ） で、その2倍が焦点深度（共焦点パラメータ）の目安です。近似NAは D÷（2×f） で、F値は f÷D です。入射ビーム径を2倍にするとスポット径は半分になりますが、レイリー長は1/4になります。</p>
+</div>
+</section>
+<section class="hub-panel" id="gaussian-beam" data-search="ガウシアンビーム計算 gaussian-beam ガウシアン ビームウエスト 発散角">
+<button class="hub-toggle" data-target="gaussian-beam" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ガウシアンビーム計算</h2>
+<p class="lead">レーザー光の波長とビームウエスト半径から、レイリー長、共焦点パラメータ、発散角、任意の距離でのビーム半径を計算します。既定値は波長632.8 nm（He-Neレーザー）・ウエスト半径10 μm・距離100 mmの例です。ビーム半径は強度が中心の1/e²になる半径です。処理はブラウザ内で行われます。</p>
+<label for="gb-lambda">波長 λ（nm、0より大きく100,000以下）</label>
+<input type="text" id="gb-lambda" value="632.8">
+<label for="gb-waist">ビームウエスト半径 w0（μm、0より大きく1,000,000以下）</label>
+<input type="text" id="gb-waist" value="10">
+<label for="gb-dist">ウエストからの距離 z（mm、0以上1,000,000,000以下）</label>
+<input type="text" id="gb-dist" value="100">
+<div class="out gb-result" id="gb-out"></div>
+<p class="gb-sub" id="gb-sub"></p>
+<p class="note" id="gb-msg"></p>
+<div class="row">
+<button id="btn-calc-gaussian-beam">計算する</button>
+<button class="sub" id="btn-copy-gaussian-beam">結果をコピー</button>
+</div>
+<p class="note" id="gb-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">ガウシアンビームは、最も細く絞れた場所（ビームウエスト、半径 w0）から両側へ広がっていくレーザー光の基本モデルです。レイリー長は zR＝π×w0²÷λ で、ウエストからこの距離だけ進むとビーム半径は√2倍になります。共焦点パラメータはその2倍（b＝2×zR）で、焦点深度の目安です。遠方での発散角（半角）は θ＝λ÷（π×w0） で、ウエストが小さいほど大きく広がります。距離 z でのビーム半径は w(z)＝w0×√（1＋（z÷zR）²） です。たとえば λ＝632.8 nm、w0＝10 μm では zR は約0.496 mm、θ は約20.1 mrad となり、100 mm先では半径は約2.01 mmまで広がります。</p>
+</div>
+</section>
+<section class="hub-panel" id="coherence-length" data-search="コヒーレンス長計算 coherence-length 可干渉距離 コヒーレンス">
+<button class="hub-toggle" data-target="coherence-length" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>コヒーレンス長計算</h2>
+<p class="lead">光の中心波長とスペクトル幅（半値幅）から、コヒーレンス長、コヒーレンス時間、周波数幅を計算します。既定値は波長550 nm・スペクトル幅20 nmのLEDの例です。コヒーレンス長は Lc＝λ²÷Δλ の目安式で求めます（スペクトルの形によって係数は変わります）。処理はブラウザ内で行われます。</p>
+<label for="cl-lambda">中心波長 λ（nm、0より大きく100,000以下）</label>
+<input type="text" id="cl-lambda" value="550">
+<label for="cl-width">スペクトル幅 Δλ（nm、0より大きく中心波長未満）</label>
+<input type="text" id="cl-width" value="20">
+<div class="out cl-result" id="cl-out"></div>
+<p class="cl-sub" id="cl-sub"></p>
+<p class="note" id="cl-msg"></p>
+<div class="row">
+<button id="btn-calc-coherence-length">計算する</button>
+<button class="sub" id="btn-copy-coherence-length">結果をコピー</button>
+</div>
+<p class="note" id="cl-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">コヒーレンス長は、光の波の位相がそろっているとみなせる距離で、干渉が起きる光路差の目安です。中心波長を λ、スペクトル幅を Δλ とすると、目安は Lc＝λ²÷Δλ です。たとえば λ＝550 nm、Δλ＝20 nm のLEDでは Lc＝550²÷20＝15,125 nm＝約15.1 μm と短く、光路差がこれを超えると干渉縞は見えにくくなります。コヒーレンス時間は tc＝Lc÷c、周波数幅は Δν＝c×Δλ÷λ² で、tc＝1÷Δν になっています。スペクトル幅が狭いレーザーほど、コヒーレンス長は長くなります。</p>
+</div>
+</section>
+
+<section class="hub-shared" id="hub-shared-g2" aria-label="パルスエネルギーの共有入力">
+<h3>このグループの共有入力（パルス幅）</h3>
+<p>平均出力とフルエンスで共通の τ です。「適用」を押したときだけ両パネルへ反映します。平均出力側はパルス幅×繰り返し周波数＜1（デューティ比）が必須のため、1以上になる場合は平均出力へは反映しません。</p>
+<label for="g2-tau">パルス幅 τ（ns）</label>
+<input type="text" id="g2-tau" value="10">
+<button type="button" id="g2-apply">τを両パネルへ適用</button>
+<p id="g2-status" role="status"></p>
+</section>
+
+<h2 class="hub-group-h">パルスエネルギー（3）</h2>
+<section class="hub-panel" id="laser-average-power" data-search="レーザー平均出力計算 laser-average-power">
+<button class="hub-toggle" data-target="laser-average-power" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>レーザー平均出力計算</h2>
+<p class="lead">パルスレーザーの平均出力とピーク出力、パルス周期とデューティ比を計算します。既定値はパルスエネルギー10 mJ・繰り返し周波数1,000 Hz・パルス幅10 nsの例です。パルス波形は矩形として計算します。処理はブラウザ内で行われます。</p>
+<label for="la-energy">パルスエネルギー E（mJ、0より大きく1,000,000以下）</label>
+<input type="text" id="la-energy" value="10">
+<label for="la-rep">繰り返し周波数 f（Hz、0より大きく10,000,000以下）</label>
+<input type="text" id="la-rep" value="1000">
+<label for="la-pulse">パルス幅 τ（ns、0より大きく1,000,000以下）</label>
+<input type="text" id="la-pulse" value="10">
+<div class="out la-result" id="la-out"></div>
+<p class="la-sub" id="la-sub"></p>
+<p class="note" id="la-msg"></p>
+<div class="row">
+<button id="btn-calc-laser-average-power">計算する</button>
+<button class="sub" id="btn-copy-laser-average-power">結果をコピー</button>
+</div>
+<p class="note" id="la-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">平均出力は Pavg＝E×f です。たとえば E＝10 mJ、f＝1,000 Hz では 0.01 J×1,000＝10 W になります。ピーク出力は Ppeak＝E÷τ で、同じ例に τ＝10 ns を加えると 0.01 J÷10 ns＝1 MW です。パルス周期は T＝1÷f（この例では1 ms）、デューティ比は D＝τ×f（この例では0.001%）で、平均出力＝ピーク出力×デューティ比 の関係が成り立ちます。繰り返し周波数を2倍にすると平均出力とデューティ比は2倍になりますが、ピーク出力は変わりません。パルス幅を半分にするとピーク出力は2倍になりますが、平均出力は変わりません。熱負荷の見積もりには平均出力を、非線形効果や損傷の見積もりにはピーク出力を使うのが目安です。</p>
+</div>
+</section>
+<section class="hub-panel" id="laser-total-energy" data-search="レーザー総照射エネルギー計算 laser-total-energy">
+<button class="hub-toggle" data-target="laser-total-energy" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>レーザー総照射エネルギー計算</h2>
+<p class="lead">パルスレーザーの総パルス数と総照射エネルギー、平均出力を計算します。既定値はパルスエネルギー10 mJ・繰り返し周波数1,000 Hz・照射時間60秒の例です。処理はブラウザ内で行われます。</p>
+<label for="lt-energy">パルスエネルギー E（mJ、0より大きく1,000,000以下）</label>
+<input type="text" id="lt-energy" value="10">
+<label for="lt-rep">繰り返し周波数 f（Hz、0より大きく10,000,000以下）</label>
+<input type="text" id="lt-rep" value="1000">
+<label for="lt-time">照射時間 t（秒、0より大きく1,000,000以下）</label>
+<input type="text" id="lt-time" value="60">
+<div class="out lt-result" id="lt-out"></div>
+<p class="lt-sub" id="lt-sub"></p>
+<p class="note" id="lt-msg"></p>
+<div class="row">
+<button id="btn-calc-laser-total-energy">計算する</button>
+<button class="sub" id="btn-copy-laser-total-energy">結果をコピー</button>
+</div>
+<p class="note" id="lt-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">総パルス数は N＝f×t です。たとえば f＝1,000 Hz、t＝60秒 では 60,000発 になります。総照射エネルギーは Etotal＝E×N で、E＝10 mJ の例では 0.01 J×60,000＝600 J です。平均出力は Pavg＝E×f（この例では10 W）で、総照射エネルギー＝平均出力×照射時間（10 W×60秒＝600 J）でも同じ値になります。照射時間を2倍にすると総パルス数と総エネルギーは2倍になりますが、平均出力は変わりません。加工や露光の総量の見積もりには総エネルギーを、熱負荷の見積もりには平均出力をあわせて使うのが目安です。総パルス数が整数にならない場合、実際の発数は開始・終了タイミングで前後するため、計算値は目安として扱ってください。</p>
+</div>
+</section>
+<section class="hub-panel" id="laser-fluence" data-search="レーザーフルエンス・ピーク強度計算 laser-fluence エネルギー密度 フルエンス">
+<button class="hub-toggle" data-target="laser-fluence" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>レーザーフルエンス・ピーク強度計算</h2>
+<p class="lead">パルスレーザーを材料に当てたときの、フルエンス（エネルギー密度）とピーク強度を計算します。既定値はパルスエネルギー10 mJ・パルス幅10 ns・スポット直径100 μmの例です。パルス波形は矩形、スポット内の分布は一様として計算します。処理はブラウザ内で行われます。</p>
+<label for="lf-energy">パルスエネルギー E（mJ、0より大きく1,000,000以下）</label>
+<input type="text" id="lf-energy" value="10">
+<label for="lf-pulse">パルス幅 τ（ns、0より大きく1,000,000以下）</label>
+<input type="text" id="lf-pulse" value="10">
+<label for="lf-diam">スポット直径 D（μm、0より大きく1,000,000以下）</label>
+<input type="text" id="lf-diam" value="100">
+<div class="out lf-result" id="lf-out"></div>
+<p class="lf-sub" id="lf-sub"></p>
+<p class="note" id="lf-msg"></p>
+<div class="row">
+<button id="btn-calc-laser-fluence">計算する</button>
+<button class="sub" id="btn-copy-laser-fluence">結果をコピー</button>
+</div>
+<p class="note" id="lf-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">照射面積は A＝π×（D÷2）² です。フルエンスは F＝E÷A、ピーク出力は P＝E÷τ、ピーク強度は I＝P÷A＝F÷τ で求めます。たとえば E＝10 mJ、τ＝10 ns、D＝100 μm では、面積は約7.854×10⁻⁵ cm²、ピーク出力は1 MW、フルエンスは約127.3 J/cm²、ピーク強度は約12.73 GW/cm² になります。スポット径を半分にすると面積が1/4になるため、フルエンスとピーク強度はどちらも4倍になります。レーザー加工のしきい値や損傷しきい値（LIDT）の見積もりに使えます。実際のレーザーはガウシアン分布を持つことが多く、その場合の中心ピークはこの一様分布の近似より大きくなります。</p>
+</div>
+</section>
+<h2 class="hub-group-h">光子・放射圧（2）</h2>
+<section class="hub-panel" id="laser-photon-count" data-search="レーザー光子数計算 laser-photon-count 光子数 フォトン">
+<button class="hub-toggle" data-target="laser-photon-count" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>レーザー光子数計算</h2>
+<p class="lead">レーザーの光子1個のエネルギー、1パルスあたりの光子数と毎秒の光子数（光子レート）を計算します。既定値は波長1,064 nm・パルスエネルギー10 mJ・繰り返し周波数1,000 Hzの例です。処理はブラウザ内で行われます。</p>
+<label for="lp-wavelength">波長 λ（nm、0より大きく100,000以下）</label>
+<input type="text" id="lp-wavelength" value="1064">
+<label for="lp-energy">パルスエネルギー E（mJ、0より大きく1,000,000以下）</label>
+<input type="text" id="lp-energy" value="10">
+<label for="lp-rep">繰り返し周波数 f（Hz、0より大きく10,000,000以下）</label>
+<input type="text" id="lp-rep" value="1000">
+<div class="out lp-result" id="lp-out"></div>
+<p class="lp-sub" id="lp-sub"></p>
+<p class="note" id="lp-msg"></p>
+<div class="row">
+<button id="btn-calc-laser-photon-count">計算する</button>
+<button class="sub" id="btn-copy-laser-photon-count">結果をコピー</button>
+</div>
+<p class="note" id="lp-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">光子1個のエネルギーは Eph＝h×c÷λ です（hはプランク定数、cは光速）。波長1,064 nmでは Eph は約1.867×10^-19 J（約1.165 eV）です。1パルスあたりの光子数は パルスエネルギー÷Eph で、10 mJの例では 0.01 J÷1.867×10^-19 J＝約5.36×10^16個 になります。光子レート（毎秒の光子数）は 光子数×繰り返し周波数 で、この例では約5.36×10^19個／秒です。波長が半分になると光子エネルギーは2倍になるため、同じエネルギーでも光子数は半分になります。検出器の量子効率や計数率、光子統計の見積もりに使う値です。実際のパルスには波長の広がりがあるため、計算値は中心波長での目安として扱ってください。</p>
+</div>
+</section>
+<section class="hub-panel" id="radiation-pressure" data-search="光子運動量・放射圧計算 radiation-pressure 光圧 放射圧">
+<button class="hub-toggle" data-target="radiation-pressure" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>光子運動量・放射圧計算</h2>
+<p class="lead">光子1個の運動量、毎秒の光子数（光子レート）、光が面に及ぼす放射圧と放射力を計算します。既定値は波長1,064 nm・出力1 W・スポット径1 mmの例です。処理はブラウザ内で行われます。</p>
+<label for="rp-wavelength">波長 λ（nm、0より大きく100,000以下）</label>
+<input type="text" id="rp-wavelength" value="1064">
+<label for="rp-power">光出力 P（W、0より大きく1,000,000以下）</label>
+<input type="text" id="rp-power" value="1">
+<label for="rp-spot">スポット径 D（mm、0より大きく10,000以下）</label>
+<input type="text" id="rp-spot" value="1">
+<div class="out rp-result" id="rp-out"></div>
+<p class="rp-sub" id="rp-sub"></p>
+<p class="note" id="rp-msg"></p>
+<div class="row">
+<button id="btn-calc-radiation-pressure">計算する</button>
+<button class="sub" id="btn-copy-radiation-pressure">結果をコピー</button>
+</div>
+<p class="note" id="rp-copymsg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">光子1個の運動量は p＝h÷λ です（hはプランク定数）。波長1,064 nmでは約6.23×10^-28 kg・m/sです。光子レートは出力÷光子エネルギー（h×c÷λ）で、この例では約5.36×10^18個／秒です。放射圧は、光を完全に吸収する面では強度 I÷c、完全に反射する面では 2×I÷c です。強度は出力÷スポット面積で、スポット径1 mmの面積は約7.854×10^-7 m²、強度は約1.273×10^6 W/m²になるため、放射圧は吸収で約0.00425 Pa、反射で約0.00849 Paです。放射力（力の合計）は吸収で出力÷c＝約3.34×10^-9 N、反射でその2倍となり、スポット径には依存しません。太陽帆（ソーラーセイル）や光ピンセット、レーザー加工での反作用の見積もりに使う値です。</p>
+</div>
+</section>
+</main>
+<script>
+// ハブ共通UI: 検索でパネルを絞り込み、トグルで開閉、アンカー先は自動で開く
+(function(){
+  var search = document.getElementById('hub-search');
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    document.querySelectorAll('.hub-panel').forEach(function(p){
+      var hit = !q || p.getAttribute('data-search').toLowerCase().indexOf(q) >= 0;
+      p.style.display = hit ? '' : 'none';
+      if (hit && q) p.classList.remove('closed');
+    });
+  }
+  search.addEventListener('input', applyFilter);
+  document.querySelectorAll('.hub-toggle').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = document.getElementById(b.getAttribute('data-target'));
+      p.classList.toggle('closed');
+      b.setAttribute('aria-expanded', String(!p.classList.contains('closed')));
+    });
+  });
+  if (location.hash){
+    var t = document.querySelector(location.hash);
+    if (t) t.classList.remove('closed');
+  }
+})();
+</script>
+<script>
+
+// ハブB共有入力の配線（計算ロジックには触らない）
+// 仕様: HUB_B_DESIGN.ja.md の2・3節。
+(function(){
+  function el(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat(el(id).value); return isFinite(v) ? v : null; }
+  function setStatus(id, msg){ var e = el(id); if (e) e.textContent = msg; }
+
+  var TARGETS = {
+    lambda: [ {id:'fs-lambda',max:100000}, {id:'gb-lambda',max:100000}, {id:'cl-lambda',max:100000},
+              {id:'lp-wavelength',max:100000}, {id:'rp-wavelength',max:100000} ],
+    e: [ {id:'la-energy',max:1000000}, {id:'lt-energy',max:1000000}, {id:'lf-energy',max:1000000}, {id:'lp-energy',max:1000000} ],
+    f: [ {id:'la-rep',max:10000000}, {id:'lt-rep',max:10000000}, {id:'lp-rep',max:10000000} ]
+  };
+  var detached = {};
+  Object.keys(TARGETS).forEach(function(field){
+    TARGETS[field].forEach(function(t){
+      var e = el(t.id); if (!e) return;
+      e.addEventListener('input', function(){ detached[field + ':' + t.id] = true; });
+    });
+  });
+  ['la-pulse','lf-pulse'].forEach(function(id){
+    var e = el(id); if (e) e.addEventListener('input', function(){ detached['tau:' + id] = true; });
+  });
+
+  // 受け側の追加検証。trueなら反映可、文字列なら未反映の理由。
+  function guard(field, targetId, value){
+    if (field === 'lambda' && targetId === 'cl-lambda') {
+      var w = num('cl-width');
+      if (w !== null && value <= w) return 'cl-lambda は Δλ（' + w + ' nm）以上になるため未反映';
+    }
+    if (field === 'f' && targetId === 'la-rep') {
+      var tau = num('la-pulse');
+      if (tau !== null && tau * 1e-9 * value >= 1) return 'la-rep はデューティ比が1以上になるため未反映';
+    }
+    return true;
+  }
+
+  function applyField(field, value, force){
+    var notes = [], applied = 0;
+    TARGETS[field].forEach(function(t){
+      var key = field + ':' + t.id;
+      if (!force && detached[key]) { notes.push(t.id + ' は個別に変更済みのため未反映'); return; }
+      if (!(value > 0 && value <= t.max)) { notes.push(t.id + ' は範囲外のため未反映（上限 ' + t.max + '）'); return; }
+      var g = guard(field, t.id, value);
+      if (g !== true) { notes.push(g); return; }
+      el(t.id).value = String(value);
+      delete detached[key];
+      applied++;
+    });
+    return {applied: applied, notes: notes};
+  }
+
+  function applyMain(force){
+    var msgs = [];
+    var lam = el('shared-lambda').value.trim();
+    if (lam === '') msgs.push('λ: 未設定のため反映なし');
+    else {
+      var lv = parseFloat(lam);
+      if (!isFinite(lv)) msgs.push('λ: 数値で入力してください');
+      else { var r0 = applyField('lambda', lv, force); msgs.push('λ を ' + r0.applied + '件へ反映'); r0.notes.forEach(function(n){ msgs.push(n); }); }
+    }
+    [['e','shared-e'], ['f','shared-f']].forEach(function(pair){
+      var v = num(pair[1]);
+      if (v === null) { msgs.push(pair[0] + ': 数値で入力してください'); return; }
+      var r = applyField(pair[0], v, force);
+      msgs.push(pair[0] + ' を ' + r.applied + '件へ反映');
+      r.notes.forEach(function(n){ msgs.push(n); });
+    });
+    setStatus('shared-status', msgs.join('／'));
+  }
+
+  el('shared-lambda-preset').addEventListener('change', function(){
+    var p = el('shared-lambda-preset').value;
+    if (p === '') { el('shared-lambda').value = ''; return; }
+    el('shared-lambda').value = p;
+    var r = applyField('lambda', parseFloat(p), false);
+    setStatus('shared-status', '波長プリセットを ' + r.applied + '件へ反映' + (r.notes.length ? '／' + r.notes.join('／') : ''));
+  });
+  el('shared-apply').addEventListener('click', function(){ applyMain(false); });
+  el('shared-apply-force').addEventListener('click', function(){ applyMain(true); });
+
+  // グループ2小共有（τ）: la と lf へ。la はデューティ比＜1 を追加検証。
+  el('g2-apply').addEventListener('click', function(){
+    var tau = num('g2-tau'), msgs = [];
+    if (tau === null || !(tau > 0 && tau <= 1000000)) { setStatus('g2-status', 'τ は0より大きく1,000,000以下で入力してください'); return; }
+    if (detached['tau:lf-pulse']) msgs.push('lf-pulse は個別に変更済みのため未反映');
+    else { el('lf-pulse').value = String(tau); msgs.push('フルエンス τ=' + tau); }
+    if (detached['tau:la-pulse']) msgs.push('la-pulse は個別に変更済みのため未反映');
+    else {
+      var rep = num('la-rep');
+      if (rep !== null && tau * 1e-9 * rep >= 1) msgs.push('平均出力はデューティ比が1以上になるため未反映');
+      else { el('la-pulse').value = String(tau); msgs.push('平均出力 τ=' + tau); }
+    }
+    setStatus('g2-status', msgs.join('／'));
+  });
+
+  // 結果送信（押した場合だけ。自動では書き換えない）
+  var SENDERS = [
+    {stem:'focal-spot', out:'fs-out', re:/焦点スポット半径 w0：約([0-9.,eE+-]+) μm/, target:'gb-waist', max:1000000, label:'焦点スポット半径 w0', btn:'この w0 をガウシアンビームのウエストへ送る'},
+    {stem:'focal-spot', out:'fs-out', re:/焦点スポット直径 2w0：約([0-9.,eE+-]+) μm/, target:'lf-diam', max:1000000, label:'焦点スポット直径 2w0', btn:'このスポット直径をフルエンスへ送る'},
+    {stem:'laser-average-power', out:'la-out', re:/平均出力 Pavg：約([0-9.,eE+-]+) W/, target:'rp-power', max:1000000, label:'平均出力 Pavg', btn:'この平均出力を放射圧の光出力へ送る'},
+    {stem:'laser-total-energy', out:'lt-out', re:/平均出力 Pavg：約([0-9.,eE+-]+) W/, target:'rp-power', max:1000000, label:'平均出力 Pavg', btn:'この平均出力を放射圧の光出力へ送る'}
+  ];
+  SENDERS.forEach(function(s){
+    var panel = el(s.stem); if (!panel) return;
+    var body = panel.querySelector('.panel-body'); if (!body) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'hub-send'; b.textContent = s.btn;
+    b.addEventListener('click', function(){
+      var out = el(s.out);
+      var m = (out ? out.textContent : '').match(s.re);
+      if (!m) { setStatus('shared-status', s.label + '：先にこのパネルで計算してください。'); return; }
+      var v = parseFloat(m[1].replace(/,/g, ''));
+      if (!isFinite(v) || !(v > 0 && v <= s.max)) { setStatus('shared-status', s.label + '：値が受け側の範囲外のため未反映。'); return; }
+      el(s.target).value = String(v);
+      setStatus('shared-status', s.label + ' ' + v + ' を ' + s.target + ' へ反映しました。');
+    });
+    body.appendChild(b);
+  });
+})();
+
+</script>
+<!-- focal-spot -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcFocalSpot(lambdaNm, focalMm, diamMm, m2){
+  if (lambdaNm === '' || focalMm === '' || diamMm === '' || m2 === '') throw new Error('すべての項目を入力してください。');
+  if (lambdaNm === null || focalMm === null || diamMm === null || m2 === null) throw new Error('入力は数値で入力してください。');
+  if (!(lambdaNm > 0) || lambdaNm > 100000) throw new Error('波長は0より大きく100,000 nm以下で入力してください。');
+  if (!(focalMm > 0) || focalMm > 1000000) throw new Error('焦点距離は0より大きく1,000,000 mm以下で入力してください。');
+  if (!(diamMm > 0) || diamMm > 1000000) throw new Error('入射ビーム径は0より大きく1,000,000 mm以下で入力してください。');
+  if (!(m2 >= 1) || m2 > 1000) throw new Error('M²は1以上1,000以下で入力してください。');
+  var lambdaM = lambdaNm * 1e-9;
+  var fM = focalMm * 1e-3;
+  var dM = diamMm * 1e-3;
+  var w0M = 2 * m2 * lambdaM * fM / (Math.PI * dM);
+  var zrM = Math.PI * w0M * w0M / (m2 * lambdaM);
+  return {lambdaNm: lambdaNm, focalMm: focalMm, diamMm: diamMm, m2: m2, w0M: w0M, w0Um: w0M * 1e6, diaUm: w0M * 2e6, diaMm: w0M * 2000, zrM: zrM, zrMm: zrM * 1000, confocalMm: zrM * 2000, na: dM / (2 * fM), fnum: fM / dM};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('焦点スポット直径 2w0：約' + fmtSci(res.diaUm) + ' μm（約' + fmtSci(res.diaMm) + ' mm）');
+  lines.push('焦点スポット半径 w0：約' + fmtSci(res.w0Um) + ' μm');
+  lines.push('レイリー長 zR：約' + fmtSci(res.zrMm) + ' mm');
+  lines.push('焦点深度（共焦点パラメータ 2×zR）：約' + fmtSci(res.confocalMm) + ' mm');
+  lines.push('近似NA：約' + fmtSci(res.na) + '／F値：約' + fmtSci(res.fnum));
+  lines.push('波長：' + fmtSci(res.lambdaNm) + ' nm／焦点距離：' + fmtSci(res.focalMm) + ' mm／入射ビーム径：' + fmtSci(res.diamMm) + ' mm／M²：' + fmtSci(res.m2));
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('fs-msg');
+    var outEl = document.getElementById('fs-out');
+    var subEl = document.getElementById('fs-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcFocalSpot(parseNum(document.getElementById('fs-lambda').value), parseNum(document.getElementById('fs-focal').value), parseNum(document.getElementById('fs-diam').value), parseNum(document.getElementById('fs-m2').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '入射ビーム径を2倍にするとスポット径は半分になり、レイリー長は1/4になります。M²が2倍になるとスポット径は2倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-focal-spot').addEventListener('click', run);
+  document.getElementById('btn-copy-focal-spot').addEventListener('click', function(){
+    var msg = document.getElementById('fs-copymsg');
+    var text = document.getElementById('fs-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcFocalSpot: calcFocalSpot, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- gaussian-beam -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcGaussianBeam(lambdaNm, waistUm, distMm){
+  if (lambdaNm === '' || waistUm === '' || distMm === '') throw new Error('すべての項目を入力してください。');
+  if (lambdaNm === null || waistUm === null || distMm === null) throw new Error('入力は数値で入力してください。');
+  if (!(lambdaNm > 0) || lambdaNm > 100000) throw new Error('波長は0より大きく100,000 nm以下で入力してください。');
+  if (!(waistUm > 0) || waistUm > 1000000) throw new Error('ビームウエスト半径は0より大きく1,000,000 μm以下で入力してください。');
+  if (!(distMm >= 0) || distMm > 1000000000) throw new Error('距離は0以上1,000,000,000 mm以下で入力してください。');
+  var lambdaM = lambdaNm * 1e-9;
+  var w0M = waistUm * 1e-6;
+  var zM = distMm * 1e-3;
+  var zrM = Math.PI * w0M * w0M / lambdaM;
+  var thetaRad = lambdaM / (Math.PI * w0M);
+  var wzM = w0M * Math.sqrt(1 + Math.pow(zM / zrM, 2));
+  return {lambdaNm: lambdaNm, waistUm: waistUm, distMm: distMm, zrM: zrM, zrMm: zrM * 1000, confocalMm: zrM * 2000, thetaRad: thetaRad, thetaMrad: thetaRad * 1000, thetaDeg: thetaRad * 180 / Math.PI, wzM: wzM, wzUm: wzM * 1e6, wzMm: wzM * 1000, diaMm: wzM * 2000};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('レイリー長 zR：約' + fmtSci(res.zrMm) + ' mm');
+  lines.push('共焦点パラメータ b（2×zR）：約' + fmtSci(res.confocalMm) + ' mm');
+  lines.push('発散角 θ（半角）：約' + fmtSci(res.thetaMrad) + ' mrad（約' + fmtSci(res.thetaDeg) + ' 度）');
+  lines.push('距離 ' + fmtSci(res.distMm) + ' mmでのビーム半径 w(z)：約' + fmtSci(res.wzUm) + ' μm（約' + fmtSci(res.wzMm) + ' mm、直径 約' + fmtSci(res.diaMm) + ' mm）');
+  lines.push('波長：' + fmtSci(res.lambdaNm) + ' nm／ウエスト半径：' + fmtSci(res.waistUm) + ' μm');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('gb-msg');
+    var outEl = document.getElementById('gb-out');
+    var subEl = document.getElementById('gb-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcGaussianBeam(parseNum(document.getElementById('gb-lambda').value), parseNum(document.getElementById('gb-waist').value), parseNum(document.getElementById('gb-dist').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'ウエスト半径を2倍にすると、レイリー長は4倍になり、発散角は半分になります。距離がレイリー長と等しい場所では、ビーム半径はウエストの√2倍（約1.414倍）になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-gaussian-beam').addEventListener('click', run);
+  document.getElementById('btn-copy-gaussian-beam').addEventListener('click', function(){
+    var msg = document.getElementById('gb-copymsg');
+    var text = document.getElementById('gb-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcGaussianBeam: calcGaussianBeam, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- coherence-length -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcCoherence(lambdaNm, widthNm){
+  if (lambdaNm === '' || widthNm === '') throw new Error('すべての項目を入力してください。');
+  if (lambdaNm === null || widthNm === null) throw new Error('入力は数値で入力してください。');
+  if (!(lambdaNm > 0) || lambdaNm > 100000) throw new Error('中心波長は0より大きく100,000 nm以下で入力してください。');
+  if (!(widthNm > 0) || widthNm >= lambdaNm) throw new Error('スペクトル幅は0より大きく中心波長未満で入力してください。');
+  var c = 299792458;
+  var lcNm = lambdaNm * lambdaNm / widthNm;
+  var lcUm = lcNm / 1000;
+  var lcMm = lcNm / 1e6;
+  var dNuHz = c * (widthNm * 1e-9) / Math.pow(lambdaNm * 1e-9, 2);
+  var tcSec = 1 / dNuHz;
+  return {lambdaNm: lambdaNm, widthNm: widthNm, lcNm: lcNm, lcUm: lcUm, lcMm: lcMm, dNuHz: dNuHz, dNuThz: dNuHz / 1e12, tcSec: tcSec, tcFs: tcSec * 1e15};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('コヒーレンス長 Lc：約' + fmtSci(res.lcUm) + ' μm（' + fmtSci(res.lcNm) + ' nm／' + fmtSci(res.lcMm) + ' mm）');
+  lines.push('コヒーレンス時間 tc：約' + fmtSci(res.tcFs) + ' fs');
+  lines.push('周波数幅 Δν：約' + fmtSci(res.dNuThz) + ' THz');
+  lines.push('中心波長：' + fmtSci(res.lambdaNm) + ' nm／スペクトル幅：' + fmtSci(res.widthNm) + ' nm');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('cl-msg');
+    var outEl = document.getElementById('cl-out');
+    var subEl = document.getElementById('cl-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcCoherence(parseNum(document.getElementById('cl-lambda').value), parseNum(document.getElementById('cl-width').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '光路差がコヒーレンス長を超えると干渉縞は見えにくくなります。スペクトル幅が半分になると、コヒーレンス長は2倍になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-coherence-length').addEventListener('click', run);
+  document.getElementById('btn-copy-coherence-length').addEventListener('click', function(){
+    var msg = document.getElementById('cl-copymsg');
+    var text = document.getElementById('cl-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcCoherence: calcCoherence, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- laser-average-power -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcLaserAveragePower(energyMj, repHz, pulseNs){
+  if (energyMj === '' || repHz === '' || pulseNs === '') throw new Error('すべての項目を入力してください。');
+  if (energyMj === null || repHz === null || pulseNs === null) throw new Error('入力は数値で入力してください。');
+  if (!(energyMj > 0) || energyMj > 1000000) throw new Error('パルスエネルギーは0より大きく1,000,000 mJ以下で入力してください。');
+  if (!(repHz > 0) || repHz > 10000000) throw new Error('繰り返し周波数は0より大きく10,000,000 Hz以下で入力してください。');
+  if (!(pulseNs > 0) || pulseNs > 1000000) throw new Error('パルス幅は0より大きく1,000,000 ns以下で入力してください。');
+  var energyJ = energyMj * 1e-3;
+  var pulseS = pulseNs * 1e-9;
+  var avgW = energyJ * repHz;
+  var peakW = energyJ / pulseS;
+  var periodS = 1 / repHz;
+  var duty = pulseS * repHz;
+  if (duty >= 1) throw new Error('パルス幅×繰り返し周波数が1以上です。パルスが重なってしまうため、値を見直してください。');
+  return {energyMj: energyMj, repHz: repHz, pulseNs: pulseNs, energyJ: energyJ, avgW: avgW, peakW: peakW, peakMw: peakW / 1e6, periodS: periodS, periodMs: periodS * 1e3, duty: duty, dutyPct: duty * 100, ratio: peakW / avgW};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('平均出力 Pavg：約' + fmtSci(res.avgW) + ' W');
+  lines.push('ピーク出力 Ppeak：約' + fmtSci(res.peakMw) + ' MW（約' + fmtSci(res.peakW) + ' W）');
+  lines.push('パルス周期 T：約' + fmtSci(res.periodMs) + ' ms（約' + fmtSci(res.periodS) + ' 秒）');
+  lines.push('デューティ比 D：約' + fmtSci(res.dutyPct) + ' %（ピーク／平均比 約' + fmtSci(res.ratio) + '倍）');
+  lines.push('パルスエネルギー：' + fmtSci(res.energyMj) + ' mJ／繰り返し周波数：' + fmtSci(res.repHz) + ' Hz／パルス幅：' + fmtSci(res.pulseNs) + ' ns');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('la-msg');
+    var outEl = document.getElementById('la-out');
+    var subEl = document.getElementById('la-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcLaserAveragePower(parseNum(document.getElementById('la-energy').value), parseNum(document.getElementById('la-rep').value), parseNum(document.getElementById('la-pulse').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '繰り返し周波数を2倍にすると平均出力は2倍になります（ピーク出力は不変）。パルス幅を半分にするとピーク出力は2倍になります（平均出力は不変）。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-laser-average-power').addEventListener('click', run);
+  document.getElementById('btn-copy-laser-average-power').addEventListener('click', function(){
+    var msg = document.getElementById('la-copymsg');
+    var text = document.getElementById('la-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcLaserAveragePower: calcLaserAveragePower, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- laser-total-energy -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcLaserTotalEnergy(energyMj, repHz, timeS){
+  if (energyMj === '' || repHz === '' || timeS === '') throw new Error('すべての項目を入力してください。');
+  if (energyMj === null || repHz === null || timeS === null) throw new Error('入力は数値で入力してください。');
+  if (!(energyMj > 0) || energyMj > 1000000) throw new Error('パルスエネルギーは0より大きく1,000,000 mJ以下で入力してください。');
+  if (!(repHz > 0) || repHz > 10000000) throw new Error('繰り返し周波数は0より大きく10,000,000 Hz以下で入力してください。');
+  if (!(timeS > 0) || timeS > 1000000) throw new Error('照射時間は0より大きく1,000,000秒以下で入力してください。');
+  var energyJ = energyMj * 1e-3;
+  var pulses = repHz * timeS;
+  var totalJ = energyJ * pulses;
+  var avgW = energyJ * repHz;
+  return {energyMj: energyMj, repHz: repHz, timeS: timeS, energyJ: energyJ, pulses: pulses, totalJ: totalJ, totalMj: totalJ * 1e3, avgW: avgW, timeMin: timeS / 60};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('総パルス数 N：約' + fmtSci(res.pulses) + ' 発');
+  lines.push('総照射エネルギー Etotal：約' + fmtSci(res.totalJ) + ' J（約' + fmtSci(res.totalMj) + ' mJ）');
+  lines.push('平均出力 Pavg：約' + fmtSci(res.avgW) + ' W');
+  lines.push('パルスエネルギー：' + fmtSci(res.energyMj) + ' mJ／繰り返し周波数：' + fmtSci(res.repHz) + ' Hz／照射時間：' + fmtSci(res.timeS) + ' 秒（約' + fmtSci(res.timeMin) + ' 分）');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('lt-msg');
+    var outEl = document.getElementById('lt-out');
+    var subEl = document.getElementById('lt-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcLaserTotalEnergy(parseNum(document.getElementById('lt-energy').value), parseNum(document.getElementById('lt-rep').value), parseNum(document.getElementById('lt-time').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '照射時間を2倍にすると総パルス数と総エネルギーは2倍になります（平均出力は不変）。総エネルギー＝平均出力×照射時間でも計算できます。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-laser-total-energy').addEventListener('click', run);
+  document.getElementById('btn-copy-laser-total-energy').addEventListener('click', function(){
+    var msg = document.getElementById('lt-copymsg');
+    var text = document.getElementById('lt-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcLaserTotalEnergy: calcLaserTotalEnergy, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- laser-fluence -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+function calcLaserFluence(energyMj, pulseNs, diamUm){
+  if (energyMj === '' || pulseNs === '' || diamUm === '') throw new Error('すべての項目を入力してください。');
+  if (energyMj === null || pulseNs === null || diamUm === null) throw new Error('入力は数値で入力してください。');
+  if (!(energyMj > 0) || energyMj > 1000000) throw new Error('パルスエネルギーは0より大きく1,000,000 mJ以下で入力してください。');
+  if (!(pulseNs > 0) || pulseNs > 1000000) throw new Error('パルス幅は0より大きく1,000,000 ns以下で入力してください。');
+  if (!(diamUm > 0) || diamUm > 1000000) throw new Error('スポット直径は0より大きく1,000,000 μm以下で入力してください。');
+  var energyJ = energyMj * 1e-3;
+  var pulseS = pulseNs * 1e-9;
+  var diamCm = diamUm * 1e-4;
+  var areaCm2 = Math.PI * Math.pow(diamCm / 2, 2);
+  var peakW = energyJ / pulseS;
+  var fluence = energyJ / areaCm2;
+  var intensity = peakW / areaCm2;
+  return {energyMj: energyMj, pulseNs: pulseNs, diamUm: diamUm, energyJ: energyJ, pulseS: pulseS, areaCm2: areaCm2, peakW: peakW, peakKw: peakW / 1e3, peakMw: peakW / 1e6, fluence: fluence, intensity: intensity, intensityGw: intensity / 1e9};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('ピーク出力 P：約' + fmtSci(res.peakMw) + ' MW（約' + fmtSci(res.peakW) + ' W）');
+  lines.push('照射面積 A：約' + fmtSci(res.areaCm2) + ' cm²');
+  lines.push('フルエンス F：約' + fmtSci(res.fluence) + ' J/cm²');
+  lines.push('ピーク強度 I：約' + fmtSci(res.intensityGw) + ' GW/cm²（約' + fmtSci(res.intensity) + ' W/cm²）');
+  lines.push('パルスエネルギー：' + fmtSci(res.energyMj) + ' mJ／パルス幅：' + fmtSci(res.pulseNs) + ' ns／スポット直径：' + fmtSci(res.diamUm) + ' μm');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('lf-msg');
+    var outEl = document.getElementById('lf-out');
+    var subEl = document.getElementById('lf-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcLaserFluence(parseNum(document.getElementById('lf-energy').value), parseNum(document.getElementById('lf-pulse').value), parseNum(document.getElementById('lf-diam').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = 'スポット径を半分にすると、フルエンスとピーク強度は4倍になります。パルス幅を半分にするとピーク出力とピーク強度は2倍になります（フルエンスは変わりません）。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-laser-fluence').addEventListener('click', run);
+  document.getElementById('btn-copy-laser-fluence').addEventListener('click', function(){
+    var msg = document.getElementById('lf-copymsg');
+    var text = document.getElementById('lf-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcLaserFluence: calcLaserFluence, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- laser-photon-count -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var H_PLANCK = 6.62607015e-34;
+var C_LIGHT = 299792458;
+var E_CHARGE = 1.602176634e-19;
+function calcLaserPhotonCount(wavelengthNm, energyMj, repHz){
+  if (wavelengthNm === '' || energyMj === '' || repHz === '') throw new Error('すべての項目を入力してください。');
+  if (wavelengthNm === null || energyMj === null || repHz === null) throw new Error('入力は数値で入力してください。');
+  if (!(wavelengthNm > 0) || wavelengthNm > 100000) throw new Error('波長は0より大きく100,000 nm以下で入力してください。');
+  if (!(energyMj > 0) || energyMj > 1000000) throw new Error('パルスエネルギーは0より大きく1,000,000 mJ以下で入力してください。');
+  if (!(repHz > 0) || repHz > 10000000) throw new Error('繰り返し周波数は0より大きく10,000,000 Hz以下で入力してください。');
+  var lambdaM = wavelengthNm * 1e-9;
+  var photonJ = H_PLANCK * C_LIGHT / lambdaM;
+  var photonEv = photonJ / E_CHARGE;
+  var freqHz = C_LIGHT / lambdaM;
+  var energyJ = energyMj * 1e-3;
+  var photonsPerPulse = energyJ / photonJ;
+  var photonRate = photonsPerPulse * repHz;
+  return {wavelengthNm: wavelengthNm, energyMj: energyMj, repHz: repHz, photonJ: photonJ, photonEv: photonEv, freqHz: freqHz, photonsPerPulse: photonsPerPulse, photonRate: photonRate};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('光子エネルギー Eph：約' + fmtSci(res.photonJ) + ' J（約' + fmtSci(res.photonEv) + ' eV）');
+  lines.push('1パルスあたりの光子数：約' + fmtSci(res.photonsPerPulse) + ' 個');
+  lines.push('光子レート：約' + fmtSci(res.photonRate) + ' 個／秒');
+  lines.push('光の周波数：約' + fmtSci(res.freqHz) + ' Hz／波長：' + fmtSci(res.wavelengthNm) + ' nm／パルスエネルギー：' + fmtSci(res.energyMj) + ' mJ／繰り返し周波数：' + fmtSci(res.repHz) + ' Hz');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('lp-msg');
+    var outEl = document.getElementById('lp-out');
+    var subEl = document.getElementById('lp-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcLaserPhotonCount(parseNum(document.getElementById('lp-wavelength').value), parseNum(document.getElementById('lp-energy').value), parseNum(document.getElementById('lp-rep').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '波長が半分になると光子エネルギーは2倍になり、同じパルスエネルギーでの光子数は半分になります。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-laser-photon-count').addEventListener('click', run);
+  document.getElementById('btn-copy-laser-photon-count').addEventListener('click', function(){
+    var msg = document.getElementById('lp-copymsg');
+    var text = document.getElementById('lp-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcLaserPhotonCount: calcLaserPhotonCount, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+<!-- radiation-pressure -->
+<script>
+(function(){
+function parseNum(raw){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function fmtNum(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 100) return fmt(v, 2);
+  if (a >= 1) return fmt(v, 4);
+  if (a >= 0.01) return fmt(v, 6);
+  return v.toExponential(4);
+}
+function fmtSci(v){
+  if (v === 0) return '0';
+  if (!Number.isFinite(v)) return v > 0 ? '∞' : '-∞';
+  var a = Math.abs(v);
+  if (a >= 0.001 && a < 10000) return fmtNum(v);
+  return v.toExponential(4);
+}
+var H_PLANCK = 6.62607015e-34;
+var C_LIGHT = 299792458;
+function calcRadiationPressure(wavelengthNm, powerW, spotMm){
+  if (wavelengthNm === '' || powerW === '' || spotMm === '') throw new Error('すべての項目を入力してください。');
+  if (wavelengthNm === null || powerW === null || spotMm === null) throw new Error('入力は数値で入力してください。');
+  if (!(wavelengthNm > 0) || wavelengthNm > 100000) throw new Error('波長は0より大きく100,000 nm以下で入力してください。');
+  if (!(powerW > 0) || powerW > 1000000) throw new Error('光出力は0より大きく1,000,000 W以下で入力してください。');
+  if (!(spotMm > 0) || spotMm > 10000) throw new Error('スポット径は0より大きく10,000 mm以下で入力してください。');
+  var lambdaM = wavelengthNm * 1e-9;
+  var photonJ = H_PLANCK * C_LIGHT / lambdaM;
+  var photonMomentum = H_PLANCK / lambdaM;
+  var photonRate = powerW / photonJ;
+  var radiusM = (spotMm * 1e-3) / 2;
+  var areaM2 = Math.PI * radiusM * radiusM;
+  var intensity = powerW / areaM2;
+  var forceAbs = powerW / C_LIGHT;
+  var forceRef = 2 * powerW / C_LIGHT;
+  var pressureAbs = intensity / C_LIGHT;
+  var pressureRef = 2 * intensity / C_LIGHT;
+  return {wavelengthNm: wavelengthNm, powerW: powerW, spotMm: spotMm, photonJ: photonJ, photonMomentum: photonMomentum, photonRate: photonRate, areaM2: areaM2, intensity: intensity, forceAbs: forceAbs, forceRef: forceRef, pressureAbs: pressureAbs, pressureRef: pressureRef};
+}
+function formatResult(res){
+  var lines = [];
+  lines.push('光子運動量 p：約' + fmtSci(res.photonMomentum) + ' kg・m/s（光子エネルギー：約' + fmtSci(res.photonJ) + ' J）');
+  lines.push('光子レート：約' + fmtSci(res.photonRate) + ' 個／秒');
+  lines.push('放射圧（吸収）：約' + fmtSci(res.pressureAbs) + ' Pa／放射圧（完全反射）：約' + fmtSci(res.pressureRef) + ' Pa');
+  lines.push('放射力（吸収）：約' + fmtSci(res.forceAbs) + ' N／放射力（完全反射）：約' + fmtSci(res.forceRef) + ' N');
+  lines.push('強度：約' + fmtSci(res.intensity) + ' W/m²／スポット面積：約' + fmtSci(res.areaM2) + ' m²／波長：' + fmtSci(res.wavelengthNm) + ' nm／出力：' + fmtSci(res.powerW) + ' W／スポット径：' + fmtSci(res.spotMm) + ' mm');
+  return lines.join(String.fromCharCode(10));
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('rp-msg');
+    var outEl = document.getElementById('rp-out');
+    var subEl = document.getElementById('rp-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var res = calcRadiationPressure(parseNum(document.getElementById('rp-wavelength').value), parseNum(document.getElementById('rp-power').value), parseNum(document.getElementById('rp-spot').value));
+      outEl.textContent = formatResult(res);
+      subEl.textContent = '反射する面では放射圧と放射力が吸収の2倍になります。スポット径を半分にすると圧力は4倍になりますが、力の合計は変わりません。';
+      return res;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-radiation-pressure').addEventListener('click', run);
+  document.getElementById('btn-copy-radiation-pressure').addEventListener('click', function(){
+    var msg = document.getElementById('rp-copymsg');
+    var text = document.getElementById('rp-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcRadiationPressure: calcRadiationPressure, formatResult: formatResult, fmtNum: fmtNum, fmtSci: fmtSci};
+}
+})();
+</script>
+</body>
+</html>
