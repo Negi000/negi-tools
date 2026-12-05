@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流体・管路計算ハブ｜管摩擦・損失・流量計測・圧縮性流体の計算13件</title>
-<meta name="description" content="コールブルック式、ハーゲン・ポアズイユ、局部損失、マニング式、オリフィス・ベンチュリ・ピトー管、よどみ点・衝撃波まで、流体と管路の計算13件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
+<title>流体・管路計算ハブ｜管摩擦・損失・流量計測・圧縮性流体の計算21件</title>
+<meta name="description" content="レイノルズ数、コールブルック式、ハーゲン・ポアズイユ、局部損失、マニング式、オリフィス・ベンチュリ・ピトー管、よどみ点・衝撃波まで、流体と管路の計算21件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
 <link rel="stylesheet" href="style.css">
 <style>
 
@@ -20,23 +20,72 @@
 .hub-shared button{margin:10px 8px 0 0}
 .hub-send-v{margin-top:10px}
 
+/* reynolds */
+.rd-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.rd-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* bernoulli */
+.bn-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.bn-example{max-height:none;overflow:visible}
+.bn-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* dynamic-pressure */
+.dp-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.dp-example{max-height:none;overflow:visible}
+.dp-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* flow-rate */
+.fr-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.fr-example{max-height:none;overflow:visible}
+.fr-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* flow-velocity */
+.fv-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.fv-example{max-height:none;overflow:visible}
+.fv-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* froude */
+.fr-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.fr-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* archimedes */
+.ar-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.ar-example{max-height:none;overflow:visible}
+.ar-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
+/* weber */
+.wb-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.wb-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
+input[type=text]{width:100%;box-sizing:border-box}
+label{display:block;margin-top:10px}
 /* colebrook */
 .cb-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.cb-example{max-height:none;overflow:visible}
 .cb-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* hagen-poiseuille */
 .hp-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.hp-example{max-height:none;overflow:visible}
 .hp-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* hazen-williams */
 .hw-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.hw-example{max-height:none;overflow:visible}
 .hw-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* minor-loss */
 .ml-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.ml-example{max-height:none;overflow:visible}
 .ml-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
@@ -52,6 +101,7 @@ input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* manning */
 .mn-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.mn-example{max-height:none;overflow:visible}
 .mn-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
@@ -62,16 +112,19 @@ input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* orifice */
 .or-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.or-example{max-height:none;overflow:visible}
 .or-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* venturi */
 .vt-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.vt-example{max-height:none;overflow:visible}
 .vt-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
 /* pitot-tube */
 .pt-result{font-size:15px;margin:6px 0;white-space:pre-line}
+.pt-example{max-height:none;overflow:visible}
 .pt-sub{font-size:14px;color:#555;margin:4px 0;white-space:pre-line}
 input[type=text]{width:100%;box-sizing:border-box}
 label{display:block;margin-top:10px}
@@ -91,10 +144,19 @@ label{display:block;margin-top:10px}
 <header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
 <main>
 <h1>流体・管路計算ハブ</h1>
-<p class="lead">管摩擦・損失・開水路・流量計測・圧縮性流体の計算13件を1ページにまとめました。各計算はパネル単位で動き、アンカーURL（例：fluid-hub.html#colebrook）で直接開けます。処理はブラウザ内で行われます。</p>
+<p class="lead">流れの基礎・管摩擦・損失・開水路・流量計測・圧縮性流体の計算21件を1ページにまとめました。各計算はパネル単位で動き、アンカーURL（例：fluid-hub.html#colebrook）で直接開けます。処理はブラウザ内で行われます。</p>
 <label for="hub-search">パネルを検索（名前・別名で絞り込み）</label>
 <input type="text" id="hub-search" placeholder="例：ピトー、ボルダ、摩擦">
 <nav aria-label="目次"><ul>
+<li class="hub-group">流れの基礎（8）</li>
+<li><a href="#reynolds">レイノルズ数計算</a></li>
+<li><a href="#bernoulli">ベルヌーイの定理計算</a></li>
+<li><a href="#dynamic-pressure">動圧計算</a></li>
+<li><a href="#flow-rate">流量計算</a></li>
+<li><a href="#flow-velocity">流速計算</a></li>
+<li><a href="#froude">フルード数計算</a></li>
+<li><a href="#archimedes">アルキメデス数計算</a></li>
+<li><a href="#weber">ウェーバー数計算</a></li>
 <li class="hub-group">摩擦・管路損失（3）</li>
 <li><a href="#colebrook">コールブルック式計算</a></li>
 <li><a href="#hagen-poiseuille">ハーゲン・ポアズイユの式計算</a></li>
@@ -126,15 +188,298 @@ label{display:block;margin-top:10px}
 </select>
 <label for="shared-rho">密度 ρ（kg/m³）</label>
 <input type="text" id="shared-rho" value="1000">
-<label for="shared-d">管径 D（mm）※コールブルック／ハーゲン・ポアズイユの管径、急縮小・急拡大の大径側、オリフィス・ベンチュリの入口径へ</label>
+<label for="shared-d">管径 D（mm）※コールブルック／ハーゲン・ポアズイユの管径、急縮小・急拡大の大径側、オリフィス・ベンチュリの入口径、流量・流速の内径へ</label>
 <input type="text" id="shared-d" value="100">
-<label for="shared-v">流速 v（m/s）※局部損失3件へ（急縮小は小径側 v2、急拡大は小径側 v1 が基準）</label>
+<label for="shared-v">流速 v（m/s）※局部損失3件とレイノルズ数・動圧・流量・フルード数・ウェーバー数へ（急縮小は小径側 v2、急拡大は小径側 v1 が基準。流量は上限100のため、100を超える流速は流量へは反映しません）</label>
 <input type="text" id="shared-v" value="2">
 <button type="button" id="shared-apply">共有を適用</button>
 <button type="button" id="shared-apply-force">全パネルへ再適用（外れたパネルも含む）</button>
 <p id="shared-status" role="status"></p>
 </section>
 
+<h2 class="hub-group-h">流れの基礎（8）</h2>
+<section class="hub-panel" id="reynolds" data-search="レイノルズ数計算 reynolds レイノルズ 層流 乱流 動粘度">
+<button class="hub-toggle" data-target="reynolds" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>レイノルズ数計算</h2>
+<p class="lead">流速、代表長さ、動粘度からレイノルズ数を計算します。レイノルズ数は流れが層流か乱流かの目安になる無次元数です。たとえば空気（15℃、動粘度約0.0000146m²/秒）の中を流速10m/秒・代表長さ1mで流れる場合、レイノルズ数は約684,932です。流れの目安も表示します。処理はブラウザ内で行われます。</p>
+<label for="re-velocity">流速（m/秒）</label>
+<input type="text" id="re-velocity" value="10" inputmode="decimal">
+<label for="re-length">代表長さ（m）</label>
+<input type="text" id="re-length" value="1" inputmode="decimal">
+<label for="re-viscosity">動粘度（m²/秒）</label>
+<input type="text" id="re-viscosity" value="0.0000146" inputmode="decimal">
+<div class="out rd-result" id="re-out"></div>
+<p class="rd-sub" id="re-sub"></p>
+<p class="note" id="re-msg"></p>
+<div class="row">
+<button id="btn-calc-reynolds">計算する</button>
+<button class="sub" id="btn-sample1-reynolds">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-reynolds">入力例2を入れる</button>
+<button class="sub" id="btn-copy-reynolds">結果をコピー</button>
+</div>
+<p class="note" id="in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">レイノルズ数は「流速×代表長さ÷動粘度」で求めます。代表長さは、管の中の流れなら管の内径、平板の周りの流れなら平板の長さなど、流れを代表する長さを使います。動粘度の目安は、空気（15℃）で約0.0000146m²/秒、水（20℃）で約0.000001004m²/秒です。管の中の流れでは、レイノルズ数がおよそ2,300未満で層流、2,300〜4,000で遷移域、4,000超で乱流が目安ですが、平板の周りの流れなど条件によって基準は変わるため、このツールの判定は管内流れの目安として表示します。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、流速10m/秒・代表長さ1m・動粘度0.0000146m²/秒（空気15℃）が入って計算まで実行します。レイノルズ数は約684,932で、管内流れの目安では乱流の領域です。「入力例2を入れる」を押すと、流速0.1m/秒・代表長さ0.01m・動粘度0.000001m²/秒（水）が入って計算まで実行します。レイノルズ数は約1,000で、管内流れの目安では層流の領域です。</p>
+<div class="out">入力例1: レイノルズ数：約684,932
+流速×代表長さ：10m²/秒
+目安：管内流れの目安では乱流の領域です
+入力例2: レイノルズ数：約1,000
+流速×代表長さ：0.001m²/秒
+目安：管内流れの目安では層流の領域です</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="bernoulli" data-search="ベルヌーイの定理計算 bernoulli ベルヌーイ 圧力 流速 動圧">
+<button class="hub-toggle" data-target="bernoulli" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ベルヌーイの定理計算</h2>
+<p class="lead">同じ高さで流速が変わったときの圧力を、ベルヌーイの定理で計算します。たとえば水（密度998kg/m³）で圧力101.325kPa・流速1m/秒の流れが流速2m/秒になると、圧力は約99.83kPaへ下がります。2点の動圧も表示します。処理はブラウザ内で行われます。</p>
+<label for="bn-p1">地点1の圧力（kPa）</label>
+<input type="text" id="bn-p1" value="101.325">
+<label for="bn-v1">地点1の流速（m/秒）</label>
+<input type="text" id="bn-v1" value="1">
+<label for="bn-v2">地点2の流速（m/秒）</label>
+<input type="text" id="bn-v2" value="2">
+<label for="bn-rho">流体の密度（kg/m³）</label>
+<input type="text" id="bn-rho" value="998">
+<div class="out bn-result" id="bn-out"></div>
+<p class="bn-sub" id="bn-sub"></p>
+<p class="note" id="bn-msg"></p>
+<div class="row">
+<button id="btn-calc-bernoulli">計算する</button>
+<button class="sub" id="btn-sample1-bernoulli">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-bernoulli">入力例2を入れる</button>
+<button class="sub" id="btn-copy-bernoulli">結果をコピー</button>
+</div>
+<p class="note" id="in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">ベルヌーイの定理では、同じ高さ・定常流・非圧縮性・粘性なしの前提で「圧力＋0.5×密度×流速の2乗」が一定になります。そのため地点2の圧力は「地点1の圧力＋0.5×密度×（地点1の流速の2乗－地点2の流速の2乗）」で求めます。実際の流れでは摩擦による圧力損失があるため、結果は目安です。高さの差がある場合や圧縮性の大きい気体の高速流には、そのまま使えません。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、地点1の圧力101.325kPa・地点1の流速1m/秒・地点2の流速2m/秒・密度998kg/m³（水の目安）が入って計算まで実行します。地点2の圧力は約99.83kPa、圧力の変化は約-1.50kPaで、流速が上がったため圧力は下がります。「入力例2を入れる」を押すと、地点1の圧力50kPa・地点1の流速5m/秒・地点2の流速2m/秒・密度1,000kg/m³が入って計算まで実行します。地点2の圧力は約60.50kPa、圧力の変化は約10.50kPaで、流速が下がったため圧力は上がります。</p>
+<div class="out bn-example">入力例1: 地点2の圧力：約99.83kPa（約99,828Pa）
+圧力の変化：約-1.50kPa
+動圧：地点1 約499.0Pa／地点2 約1,996.0Pa
+入力例2: 地点2の圧力：約60.50kPa（約60,500Pa）
+圧力の変化：約10.50kPa
+動圧：地点1 約12,500.0Pa／地点2 約2,000.0Pa</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="dynamic-pressure" data-search="動圧計算 dynamic-pressure 動圧 速度圧 速度水頭">
+<button class="hub-toggle" data-target="dynamic-pressure" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>動圧計算</h2>
+<p class="lead">流体の密度と流速から動圧（速度圧）を計算します。動圧は流れの速さによる圧力で、ピトー管で流速を測るときなどに使います。たとえば空気（密度約1.225kg/m³）が流速10m/秒で流れる場合、動圧は約61.3Paです。kPa換算と水柱の目安も表示します。処理はブラウザ内で行われます。</p>
+<label for="dp-density">密度（kg/m³）</label>
+<input type="text" id="dp-density" value="1.225">
+<label for="dp-velocity">流速（m/秒）</label>
+<input type="text" id="dp-velocity" value="10">
+<div class="out dp-result" id="dp-out"></div>
+<p class="dp-sub" id="dp-sub"></p>
+<p class="note" id="dp-msg"></p>
+<div class="row">
+<button id="btn-calc-dynamic-pressure">計算する</button>
+<button class="sub" id="btn-sample1-dynamic-pressure">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-dynamic-pressure">入力例2を入れる</button>
+<button class="sub" id="btn-copy-dynamic-pressure">結果をコピー</button>
+</div>
+<p class="note" id="in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">動圧は「0.5×密度×流速の2乗」で求めます。流速が2倍になると動圧は4倍になります。密度の目安は、空気（15℃・海面）で約1.225kg/m³、水（20℃）で約998kg/m³です。水が流速1m/秒で流れると動圧は約499Paになります。このツールは非圧縮の流れを前提にした目安です。速い流れでは圧縮性の影響が出る場合があります。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、空気を想定した密度1.225kg/m³・流速10m/秒が入って計算まで実行します。動圧は約61.3Pa（約0.061kPa）、水柱換算は約6.2mm、速度水頭は約5.10mになります。「入力例2を入れる」を押すと、水を想定した密度998kg/m³・流速2m/秒が入って計算まで実行します。動圧は約1,996.0Pa（約1.996kPa）、水柱換算は約203.5mm、速度水頭は約0.20mになります。</p>
+<div class="out dp-example">入力例1: 動圧：約61.3Pa（約0.061kPa）
+水柱換算：約6.2mm／速度水頭：約5.10m
+入力例2: 動圧：約1,996.0Pa（約1.996kPa）
+水柱換算：約203.5mm／速度水頭：約0.20m</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="flow-rate" data-search="流量計算 flow-rate 流量 流速 管径 断面積">
+<button class="hub-toggle" data-target="flow-rate" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>流量計算</h2>
+<p class="lead">流速と管の内径から、円管の流量を計算します。たとえば流速1m/秒・内径100mmの場合、流量は約7.85L/秒（約471L/分）です。断面積と単位換算も表示します。処理はブラウザ内で行われます。</p>
+<label for="fr-velocity">流速（m/秒）</label>
+<input type="text" inputmode="decimal" id="fr-velocity" value="1">
+<label for="fr-diameter">管の内径（mm）</label>
+<input type="text" inputmode="decimal" id="fr-diameter" value="100">
+<div class="out fr-result" id="fr-out"></div>
+<p class="fr-sub" id="fr-sub"></p>
+<p class="note" id="fr-msg"></p>
+<div class="row">
+<button id="btn-calc-flow-rate">計算する</button>
+<button class="sub" id="btn-sample1-flow-rate">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-flow-rate">入力例2を入れる</button>
+<button class="sub" id="btn-copy-flow-rate">結果をコピー</button>
+</div>
+<p class="note" id="in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">流量は「流速×断面積」で求めます。断面積は内径から「π×内径の2乗÷4」で計算します。流量は m³/秒のほか、L/秒・L/分・m³/時へ換算して表示します。流速は管断面の平均流速を想定した目安で、実際の流量は流れの分布や測定位置で変わることがあります。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、流速1m/秒・内径100mmが入って計算まで実行します。流量は約471.2L/分（約7.85L/秒）、断面積は約78.54cm²になります。「入力例2を入れる」を押すと、流速2m/秒・内径50mmが入って計算まで実行します。流量は約235.6L/分（約3.93L/秒）、断面積は約19.63cm²になります。</p>
+<div class="out fr-example">入力例1: 流量：約471.2L/分（約7.85L/秒）
+流量（m³）：約0.0079m³/秒（約28.27m³/時）
+断面積：約78.54cm²（約0.0079m²）
+入力例2: 流量：約235.6L/分（約3.93L/秒）
+流量（m³）：約0.0039m³/秒（約14.14m³/時）
+断面積：約19.63cm²（約0.0020m²）</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="flow-velocity" data-search="流速計算 flow-velocity 流速 流量 管径 断面積">
+<button class="hub-toggle" data-target="flow-velocity" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>流速計算</h2>
+<p class="lead">流量と管の内径から流速を計算します。たとえば流量471.2L/分・内径100mmの管では、流速は約1.00m/秒になります。流量のm³/時換算と断面積も表示します。処理はブラウザ内で行われます。</p>
+<label for="fv-q">流量（L/分）</label>
+<input type="text" id="fv-q" value="471.2">
+<label for="fv-d">管の内径（mm）</label>
+<input type="text" id="fv-d" value="100">
+<div class="out fv-result" id="fv-out"></div>
+<p class="fv-sub" id="fv-sub"></p>
+<p class="note" id="fv-msg"></p>
+<div class="row">
+<button id="btn-calc-flow-velocity">計算する</button>
+<button class="sub" id="btn-sample1-flow-velocity">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-flow-velocity">入力例2を入れる</button>
+<button class="sub" id="btn-copy-flow-velocity">結果をコピー</button>
+</div>
+<p class="note" id="in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">流速は「流量÷断面積」で求めます。断面積は「π×内径の2乗÷4」です。流量はL/分をm³/秒へ換算してから計算します（1L/分＝約0.000016667m³/秒）。管径が2倍になると断面積は4倍になるため、同じ流量では流速は4分の1になります。実際の流速は管内の位置で分布があるため、ここでの値は断面平均流速です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、流量471.2L/分・内径100mmが入って計算まで実行します。流速は約1.00m/秒、流量は約28.27m³/時、断面積は約78.54cm²になります。「入力例2を入れる」を押すと、流量235.6L/分・内径50mmが入って計算まで実行します。流速は約2.00m/秒、流量は約14.14m³/時、断面積は約19.63cm²になります。</p>
+<div class="out fv-example">入力例1: 流速：約1.00m/秒
+流量：約28.27m³/時（約0.0079m³/秒）
+管の断面積：約78.54cm²
+入力例2: 流速：約2.00m/秒
+流量：約14.14m³/時（約0.0039m³/秒）
+管の断面積：約19.63cm²</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="froude" data-search="フルード数計算 froude フルード 常流 射流 開水路">
+<button class="hub-toggle" data-target="froude" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>フルード数計算</h2>
+<p class="lead">流速と代表長さ（開水路では水深）からフルード数を計算します。たとえば流速3m/秒・水深1mでは、フルード数は約0.96で常流になります。流れの判定と長波の伝播速度も表示します。処理はブラウザ内で行われます。</p>
+<label for="froude-v">流速（m/秒）</label>
+<input type="text" id="froude-v" value="3">
+<label for="froude-l">代表長さ・水深（m）</label>
+<input type="text" id="froude-l" value="1">
+<div class="out fr-result" id="froude-out"></div>
+<p class="fr-sub" id="froude-sub"></p>
+<p class="note" id="froude-msg"></p>
+<div class="row">
+<button id="btn-calc-froude">計算する</button>
+<button class="sub" id="btn-sample1-froude">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-froude">入力例2を入れる</button>
+<button class="sub" id="btn-copy-froude">結果をコピー</button>
+</div>
+<p class="note" id="froude-in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">フルード数は「流速÷√（重力加速度×代表長さ）」で求めます。重力加速度は9.80665m/秒²を使います。分母の√（重力加速度×代表長さ）は浅水の長波が伝わる速さで、流速がそれより遅い常流（フルード数1未満）では波が上流にも伝わり、速い射流（1より大きい）では下流へしか伝わりません。1に近いほど限界流です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、流速3m/秒・代表長さ1mが入って計算まで実行します。フルード数は約0.958で常流、長波の伝播速度は約3.13m/秒です。「入力例2を入れる」を押すと、流速5m/秒・代表長さ0.5mが入って計算まで実行します。フルード数は約2.258で射流、長波の伝播速度は約2.21m/秒です。</p>
+<div class="out">入力例1: フルード数：約0.958
+流れの状態：常流
+長波の伝播速度：約3.13m/秒
+入力例2: フルード数：約2.258
+流れの状態：射流
+長波の伝播速度：約2.21m/秒</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="archimedes" data-search="アルキメデス数計算 archimedes アルキメデス 浮力 沈降 粒子 無次元数">
+<button class="hub-toggle" data-target="archimedes" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>アルキメデス数計算</h2>
+<p class="lead">重力加速度・代表長さ・流体密度・粒子密度・粘度からアルキメデス数を計算します。たとえば重力加速度9.81m/s²・代表長さ0.001m・流体密度1000kg/m³・粒子密度2500kg/m³・粘度0.001Pa・sでは、アルキメデス数は約14,715です。処理はブラウザ内で行われます。</p>
+<label for="ar-g">重力加速度（m/s²）</label>
+<input type="text" id="ar-g" value="9.81">
+<label for="ar-l">代表長さ（粒子の直径など、m）</label>
+<input type="text" id="ar-l" value="0.001">
+<label for="ar-rhof">流体密度（kg/m³）</label>
+<input type="text" id="ar-rhof" value="1000">
+<label for="ar-rhos">粒子密度（kg/m³）</label>
+<input type="text" id="ar-rhos" value="2500">
+<label for="ar-mu">粘度（Pa・s）</label>
+<input type="text" id="ar-mu" value="0.001">
+<div class="out ar-result" id="ar-out"></div>
+<p class="ar-sub" id="ar-sub"></p>
+<p class="note" id="ar-msg"></p>
+<div class="row">
+<button id="btn-calc-archimedes">計算する</button>
+<button class="sub" id="btn-sample1-archimedes">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-archimedes">入力例2を入れる</button>
+<button class="sub" id="btn-copy-archimedes">結果をコピー</button>
+</div>
+<p class="note" id="ar-in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">アルキメデス数は「重力加速度×代表長さの3乗×流体密度×（粒子密度−流体密度）÷粘度の2乗」で求める無次元数で、流体中の粒子の沈降や流動層の挙動を見積もるときに使います。値が小さいほど粘性の影響が大きく、大きいほど浮力（重力と密度差）の影響が大きくなります。目安は、1未満が粘性が支配的な範囲、1以上100未満が粘性と浮力が競合する範囲、100以上10,000未満が浮力の影響が大きい範囲、10,000以上が浮力が支配的な範囲です。粒子密度が流体密度以下の場合は沈降しないため、この計算では粒子密度が流体密度より大きい場合を対象にします。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、重力加速度9.81m/s²・代表長さ0.001m・流体密度1000kg/m³・粒子密度2500kg/m³・粘度0.001Pa・sが入って計算まで実行します。アルキメデス数は約14,715.0000で、浮力が支配的な範囲です。「入力例2を入れる」を押すと、重力加速度9.81m/s²・代表長さ0.001m・流体密度1000kg/m³・粒子密度1500kg/m³・粘度0.01Pa・sが入って計算まで実行します。アルキメデス数は約49.0500で、粘性と浮力が競合する範囲です。</p>
+<div class="out ar-example">入力例1: アルキメデス数：約14,715.0000
+目安：浮力が支配的な範囲
+入力例2: アルキメデス数：約49.0500
+目安：粘性と浮力が競合する範囲</div>
+</section>
+<nav class="rel">
+</div>
+</section>
+<section class="hub-panel" id="weber" data-search="ウェーバー数計算 weber ウェーバー 表面張力 慣性力 液滴 噴霧 分裂 無次元数">
+<button class="hub-toggle" data-target="weber" aria-expanded="true">表示／非表示</button>
+<div class="panel-body">
+<h2>ウェーバー数計算</h2>
+<p class="lead">密度・流速・代表長さ・表面張力からウェーバー数を計算します。たとえば水（密度1,000kg/m³）・流速1m/秒・代表長さ0.01m・表面張力0.0728N/mでは、ウェーバー数は約137で慣性力が支配的です。処理はブラウザ内で行われます。</p>
+<label for="wb-rho">密度（kg/m³）</label>
+<input type="text" id="wb-rho" value="1000">
+<label for="wb-v">流速（m/秒）</label>
+<input type="text" id="wb-v" value="1">
+<label for="wb-l">代表長さ（m）</label>
+<input type="text" id="wb-l" value="0.01">
+<label for="wb-sigma">表面張力（N/m）</label>
+<input type="text" id="wb-sigma" value="0.0728">
+<div class="out wb-result" id="wb-out"></div>
+<p class="wb-sub" id="wb-sub"></p>
+<p class="note" id="wb-msg"></p>
+<div class="row">
+<button id="btn-calc-weber">計算する</button>
+<button class="sub" id="btn-sample1-weber">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-weber">入力例2を入れる</button>
+<button class="sub" id="btn-copy-weber">結果をコピー</button>
+</div>
+<p class="note" id="wb-in-msg"></p>
+<h2>計算の仕組み</h2>
+<p class="lead">ウェーバー数は「密度×流速の2乗×代表長さ÷表面張力」で求める無次元数で、慣性力と表面張力の比を表します。1未満では表面張力が支配的で液滴は球形に近づき、大きくなるほど慣性力が勝って液滴の変形・分裂や噴霧が起こりやすくなります。水の表面張力は20℃で約0.0728N/mです。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、密度1,000kg/m³・流速1m/秒・代表長さ0.01m・表面張力0.0728N/mが入って計算まで実行します。ウェーバー数は約137.36で、慣性力が支配的です。「入力例2を入れる」を押すと、密度1,000kg/m³・流速0.1m/秒・代表長さ0.001m・表面張力0.0728N/mが入って計算まで実行します。ウェーバー数は約0.14で、表面張力が支配的です。</p>
+<div class="out">入力例1: ウェーバー数：約137.36
+状態：慣性力が支配的
+入力例2: ウェーバー数：約0.14
+状態：表面張力が支配的</div>
+</section>
+<nav class="rel">
+</div>
+</section>
 <h2 class="hub-group-h">摩擦・管路損失（3）</h2>
 <section class="hub-panel" id="colebrook" data-search="コールブルック式計算 colebrook ダルシー摩擦係数 ムーディー">
 <button class="hub-toggle" data-target="colebrook" aria-expanded="true">表示／非表示</button>
@@ -152,11 +497,24 @@ label{display:block;margin-top:10px}
 <p class="note" id="cb-msg"></p>
 <div class="row">
 <button id="btn-calc-colebrook">計算する</button>
+<button class="sub" id="btn-sample1-colebrook">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-colebrook">入力例2を入れる</button>
 <button class="sub" id="btn-copy-colebrook">結果をコピー</button>
 </div>
 <p class="note" id="cb-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">乱流では 1÷√f＝－2×log10（ε÷（3.7×D）＋2.51÷（Re×√f）） を f について反復計算で解きます。相対粗さは ε÷D です。層流（Reが約2,300以下）では f＝64÷Re を使います。あわせて、明示的な近似式であるハーランド式 f＝｛－1.8×log10（（ε÷（3.7×D））^1.11＋6.9÷Re）｝^-2 の値も表示します。既定例では相対粗さ0.00045、管摩擦係数は約0.020120（ハーランド近似は約0.019855）になります。求めた f は、ダルシー・ワイスバッハ式 Δp＝f×（L÷D）×0.5×ρ×v² で圧力損失の計算に使えます。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、レイノルズ数100,000・管径100mm・粗さ0.045mm（市販鋼管の目安）が入って計算まで実行します。相対粗さは0.00045、管摩擦係数は約0.020120、ハーランド近似は約0.019855です。「入力例2を入れる」を押すと、レイノルズ数50,000・管径50mm・粗さ0.26mm（鋳鉄管の目安）が入って計算まで実行します。相対粗さは0.0052と大きく、管摩擦係数は約0.032496、ハーランド近似は約0.032410です。管が粗いほど管摩擦係数は大きくなります。</p>
+<div class="out cb-example">入力例1: 管摩擦係数 f：約0.020120（コールブルック式（反復計算））
+相対粗さ ε÷D：約4.5000e-4／流れの区分：乱流
+ハーランド近似：約0.019855
+入力例2: 管摩擦係数 f：約0.032496（コールブルック式（反復計算））
+相対粗さ ε÷D：約5.2000e-3／流れの区分：乱流
+ハーランド近似：約0.032410</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="hagen-poiseuille" data-search="ハーゲン・ポアズイユの式計算 hagen-poiseuille">
@@ -165,25 +523,38 @@ label{display:block;margin-top:10px}
 <h2>ハーゲン・ポアズイユの式計算</h2>
 <p class="lead">円管内の層流について、粘度・管長・管径・体積流量から圧力損失を計算します。既定値は粘度0.001 Pa・s・管長10 m・管径20 mm・流量0.02 L/s・密度1,000 kg/m³の例です。処理はブラウザ内で行われます。</p>
 <label for="hp-mu">粘度 μ（Pa・s、0より大きく1,000以下）※水は約0.001</label>
-<input type="text" id="hp-mu" value="0.001">
+<input type="text" inputmode="decimal" id="hp-mu" value="0.001">
 <label for="hp-len">管長 L（m、0より大きく100,000以下）</label>
-<input type="text" id="hp-len" value="10">
+<input type="text" inputmode="decimal" id="hp-len" value="10">
 <label for="hp-d">管径 D（mm、0より大きく10,000以下）</label>
-<input type="text" id="hp-d" value="20">
+<input type="text" inputmode="decimal" id="hp-d" value="20">
 <label for="hp-q">体積流量 Q（L/s、0以上1,000,000以下）</label>
-<input type="text" id="hp-q" value="0.02">
+<input type="text" inputmode="decimal" id="hp-q" value="0.02">
 <label for="hp-rho">密度 ρ（kg/m³、0より大きく100,000以下）※レイノルズ数の計算用</label>
-<input type="text" id="hp-rho" value="1000">
+<input type="text" inputmode="decimal" id="hp-rho" value="1000">
 <div class="out hp-result" id="hp-out"></div>
 <p class="hp-sub" id="hp-sub"></p>
 <p class="note" id="hp-msg"></p>
 <div class="row">
 <button id="btn-calc-hagen-poiseuille">計算する</button>
+<button class="sub" id="btn-sample1-hagen-poiseuille">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-hagen-poiseuille">入力例2を入れる</button>
 <button class="sub" id="btn-copy-hagen-poiseuille">結果をコピー</button>
 </div>
 <p class="note" id="hp-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">圧力損失 Δp＝128×μ×L×Q÷（π×D⁴） で計算します。平均流速は流量を管の断面積で割った値、レイノルズ数は Re＝ρ×v×D÷μ です。壁面せん断応力は τ＝Δp×D÷（4×L） です。既定例では Δp は約50.9296 Pa、平均流速は約0.063662 m/s、レイノルズ数は約1,273.24（層流）になります。圧力損失は管径の4乗に反比例するのが特徴で、管径が2倍になると16分の1、流量が2倍になると2倍になります。この式は層流でのみ成り立つため、レイノルズ数が大きい流れには使えません。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、粘度0.001 Pa・s（水程度）・管長10 m・管径20 mm・流量0.02 L/s・密度1,000 kg/m³が入って計算まで実行します。圧力損失は約50.9296 Pa（約0.050930 kPa）、平均流速は約0.063662 m/s、レイノルズ数は約1,273.24で層流になります。「入力例2を入れる」を押すと、粘度0.01 Pa・s・管長5 m・管径10 mm・流量0.01 L/s・密度900 kg/m³が入って計算まで実行します。圧力損失は約2,037.18 Pa（約2.0372 kPa）、平均流速は約0.127324 m/s、レイノルズ数は約114.59で層流になります。</p>
+<div class="out hp-example">入力例1: 圧力損失 Δp：約50.9296 Pa（約0.050930 kPa）
+平均流速：約0.063662 m/s／管の断面積：約3.1416e-4 m²
+レイノルズ数：約1,273.24（層流）／壁面せん断応力：約0.025465 Pa
+入力例2: 圧力損失 Δp：約2,037.18 Pa（約2.0372 kPa）
+平均流速：約0.127324 m/s／管の断面積：約7.8540e-5 m²
+レイノルズ数：約114.59（層流）／壁面せん断応力：約1.0186 Pa</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="hazen-williams" data-search="ヘーゼン・ウィリアムス式計算 hazen-williams ヘーゼンウィリアムス">
@@ -204,11 +575,22 @@ label{display:block;margin-top:10px}
 <p class="note" id="hw-msg"></p>
 <div class="row">
 <button id="btn-calc-hazen-williams">計算する</button>
+<button class="sub" id="btn-sample1-hazen-williams">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-hazen-williams">入力例2を入れる</button>
 <button class="sub" id="btn-copy-hazen-williams">結果をコピー</button>
 </div>
 <p class="note" id="hw-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">ヘーゼン・ウィリアムス式は、SI単位では V＝0.849×C×R^0.63×S^0.54 です。Vは平均流速（m/s）、Cは流速係数、Rは径深（m）、Sは動水勾配です。流量は Q＝A×V（Aは通水断面積）で求めます。既定例では平均流速は約1.1055 m/s、流量は約2.2110 m³/s（約2,210.97 L/s、約132.66 m³/min）になります。流速係数が大きいほど、また勾配が大きいほど流速は速くなります。勾配が0の場合は流速・流量とも0になります。この式は主に常温の水の管路流れに使う経験式で、油など水以外の液体や、開水路の設計には向きません。開水路にはマニング式計算、管内の層流にはハーゲン・ポアズイユの式計算もあわせて使えます。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、流速係数130・径深0.25 m・動水勾配0.001・通水断面積2 m²が入って計算まで実行します。平均流速は約1.1055 m/s、流量は約2.2110 m³/s（約2,210.97 L/s／約132.66 m³/min）になります。「入力例2を入れる」を押すと、小口径の水道管（管径100 mm満管相当）を想定した流速係数110・径深0.025 m・動水勾配0.005・通水断面積0.007854 m²が入って計算まで実行します。平均流速は約0.522933 m/s、流量は約4.1071e-3 m³/s（約4.1071 L/s／約0.246427 m³/min）になります。</p>
+<div class="out hw-example">入力例1: 平均流速 V：約1.1055 m/s
+流量 Q：約2.2110 m³/s（約2,210.97 L/s／約132.66 m³/min）
+入力例2: 平均流速 V：約0.522933 m/s
+流量 Q：約4.1071e-3 m³/s（約4.1071 L/s／約0.246427 m³/min）</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <h2 class="hub-group-h">局部損失（3）</h2>
@@ -228,11 +610,22 @@ label{display:block;margin-top:10px}
 <p class="note" id="ml-msg"></p>
 <div class="row">
 <button id="btn-calc-minor-loss">計算する</button>
+<button class="sub" id="btn-sample1-minor-loss">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-minor-loss">入力例2を入れる</button>
 <button class="sub" id="btn-copy-minor-loss">結果をコピー</button>
 </div>
 <p class="note" id="ml-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">局部損失の圧力損失は Δp＝K×0.5×ρ×v²、損失水頭は h＝K×v²÷（2×g）です（g＝9.80665 m/s²）。動圧は 0.5×ρ×v² です。既定例では動圧2,000 Pa、圧力損失は約2,000 Pa（2 kPa）、損失水頭は約0.2039 mになります。複数の部品がある場合は、各部品のKの合計を使って全体の局部損失を求められます。管の摩擦による損失は、コールブルック式で管摩擦係数を求めてからダルシー・ワイスバッハ式で計算します。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、損失係数1.0・密度1,000 kg/m³・流速2 m/sが入って計算まで実行します。動圧は2,000 Pa、圧力損失は約2,000 Pa（約2 kPa）、損失水頭は約0.2039 mになります。「入力例2を入れる」を押すと、全開の玉形弁を想定した損失係数10・密度1,000 kg/m³・流速3 m/sが入って計算まで実行します。動圧は4,500 Pa、圧力損失は約45,000 Pa（約45 kPa）、損失水頭は約4.5887 mになります。</p>
+<div class="out ml-example">入力例1: 圧力損失 Δp：約2,000.00 Pa（約2.0000 kPa）
+損失水頭 h：約0.203943 m／動圧：約2,000.00 Pa
+入力例2: 圧力損失 Δp：約4.5000e+4 Pa（約45.0000 kPa）
+損失水頭 h：約4.5887 m／動圧：約4,500.00 Pa</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="sudden-contraction" data-search="急縮小損失計算 sudden-contraction 急縮">
@@ -253,11 +646,24 @@ label{display:block;margin-top:10px}
 <p class="note" id="sc-msg"></p>
 <div class="row">
 <button id="btn-calc-sudden-contraction">計算する</button>
+<button class="sub" id="btn-sc-sample1">入力例（大径100mm・小径50mm・流速2m/s・密度1,000kg/m³）を入れる</button>
+<button class="sub" id="btn-sc-sample2">入力例（大径100mm・小径20mm・流速3m/s・密度1,000kg/m³）を入れる</button>
 <button class="sub" id="btn-copy-sudden-contraction">結果をコピー</button>
 </div>
 <p class="note" id="sc-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">急縮小の損失係数は、鋭い縁の場合の実用近似として K≒0.5×（1－A2÷A1） を使います。断面積は管径の2乗に比例するため、A2÷A1＝（D2÷D1）² となります。圧力損失は Δp＝K×0.5×ρ×v2²、損失水頭は h＝K×v2²÷（2×g）です（g＝9.80665 m/s²、v2は小径側の流速）。大径側の流速は連続の式から v1＝v2×A2÷A1 です。既定例では断面積比0.25、Kは0.375、圧力損失は約750 Pa（0.75 kPa）、損失水頭は約0.076479 m、大径側の流速は0.5 m/sになります。実際の損失係数は縁の丸みや形状で変わるため、角を丸めた入口では損失は小さくなります。広がる場合の損失は急拡大損失計算、一般の部品の損失は局部損失計算、管摩擦の損失は管の圧力損失計算もあわせて使えます。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例（大径100mm・小径50mm・流速2m/s・密度1,000kg/m³）を入れる」を押すと、大径100mm・小径50mm・小径側の流速2m/s・密度1,000kg/m³が入って計算まで実行します。断面積比は（50÷100）²で0.25、損失係数は0.5×（1－0.25）で0.375、小径側の動圧は0.5×1,000×2²で2,000Pa、圧力損失は0.375×2,000で750Pa、損失水頭は約0.076479m、大径側の流速は2×0.25で0.5m/sになります。「入力例（大径100mm・小径20mm・流速3m/s・密度1,000kg/m³）を入れる」を押すと、大径100mm・小径20mm・小径側の流速3m/s・密度1,000kg/m³が入って計算まで実行します。断面積比は（20÷100）²で0.04、損失係数は0.5×（1－0.04）で0.48、小径側の動圧は0.5×1,000×3²で4,500Pa、圧力損失は0.48×4,500で2,160Pa、損失水頭は約0.220259m、大径側の流速は3×0.04で0.12m/sになります。縮小の割合が大きいほど損失係数は0.5に近づきます。</p>
+<div class="out">入力例1: 損失係数 K：約0.375000／断面積比 A2÷A1：約0.250000
+圧力損失 Δp：約750.00 Pa（約0.750000 kPa）
+損失水頭 h：約0.076479 m／大径側の流速 v1：約0.500000 m/s／小径側の動圧：約2,000.00 Pa
+入力例2: 損失係数 K：約0.480000／断面積比 A2÷A1：約0.040000
+圧力損失 Δp：約2,160.00 Pa（約2.1600 kPa）
+損失水頭 h：約0.220259 m／大径側の流速 v1：約0.120000 m/s／小径側の動圧：約4,500.00 Pa</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="sudden-expansion" data-search="急拡大損失計算 sudden-expansion ボルダ・カルノー 急拡">
@@ -266,23 +672,36 @@ label{display:block;margin-top:10px}
 <h2>急拡大損失計算</h2>
 <p class="lead">管径が急に広がる部分について、小径側と大径側の管径、小径側の流速と流体の密度から、ボルダ・カルノーの式で損失係数と圧力損失・損失水頭を求めます。既定値は小径50 mm・大径100 mm・流速2 m/s・密度1,000 kg/m³の例です。処理はブラウザ内で行われます。</p>
 <label for="se-d1">小径側の管径 D1（mm、0より大きく10,000以下）</label>
-<input type="text" id="se-d1" value="50">
+<input type="text" inputmode="decimal" autocomplete="off" id="se-d1" value="50">
 <label for="se-d2">大径側の管径 D2（mm、D1以上10,000以下）</label>
-<input type="text" id="se-d2" value="100">
+<input type="text" inputmode="decimal" autocomplete="off" id="se-d2" value="100">
 <label for="se-v">小径側の流速 v1（m/s、0以上100以下）</label>
-<input type="text" id="se-v" value="2">
+<input type="text" inputmode="decimal" autocomplete="off" id="se-v" value="2">
 <label for="se-rho">密度 ρ（kg/m³、0より大きく20,000以下）※水は約1,000、空気は約1.2</label>
-<input type="text" id="se-rho" value="1000">
+<input type="text" inputmode="decimal" autocomplete="off" id="se-rho" value="1000">
 <div class="out se-result" id="se-out"></div>
 <p class="se-sub" id="se-sub"></p>
 <p class="note" id="se-msg"></p>
 <div class="row">
 <button id="btn-calc-sudden-expansion">計算する</button>
+<button class="sub" id="btn-sample1-sudden-expansion">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-sudden-expansion">入力例2を入れる</button>
 <button class="sub" id="btn-copy-sudden-expansion">結果をコピー</button>
 </div>
 <p class="note" id="se-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">急拡大の損失係数は K＝（1－A1÷A2）² です。断面積は管径の2乗に比例するため、A1÷A2＝（D1÷D2）² となります。圧力損失は Δp＝K×0.5×ρ×v1²、損失水頭は h＝K×v1²÷（2×g）です（g＝9.80665 m/s²）。大径側の流速は連続の式から v2＝v1×A1÷A2 です。既定例では断面積比0.25、Kは0.5625、圧力損失は約1,125 Pa（1.125 kPa）、損失水頭は約0.1147 m、大径側の流速は0.5 m/sになります。管出口（タンクへ放出）の損失は、拡大比が非常に大きい場合の近似として K≒1 で扱えます。一般の部品の損失は局部損失計算、管摩擦の損失は管の圧力損失計算もあわせて使えます。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、小径50 mm・大径100 mm・流速2 m/s・密度1,000 kg/m³が入って計算まで実行します。損失係数は0.562500、圧力損失は1,125.00 Paです。「入力例2を入れる」を押すと、小径25 mm・大径100 mm・流速3 m/s・密度1,000 kg/m³が入って計算まで実行します。損失係数は0.878906、圧力損失は3,955.08 Paです。</p>
+<div class="out">入力例1: 損失係数 K：約0.562500／断面積比 A1÷A2：約0.250000
+圧力損失 Δp：約1,125.00 Pa（約1.1250 kPa）
+損失水頭 h：約0.114718 m／大径側の流速 v2：約0.500000 m/s／小径側の動圧：約2,000.00 Pa
+入力例2: 損失係数 K：約0.878906／断面積比 A1÷A2：約0.062500
+圧力損失 Δp：約3,955.08 Pa（約3.9551 kPa）
+損失水頭 h：約0.403306 m／大径側の流速 v2：約0.187500 m/s／小径側の動圧：約4,500.00 Pa</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 
@@ -318,11 +737,22 @@ label{display:block;margin-top:10px}
 <p class="note" id="mn-msg"></p>
 <div class="row">
 <button id="btn-calc-manning">計算する</button>
+<button class="sub" id="btn-sample1-manning">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-manning">入力例2を入れる</button>
 <button class="sub" id="btn-copy-manning">結果をコピー</button>
 </div>
 <p class="note" id="mn-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">マニング式は V＝（1÷n）×R^(2/3)×S^(1/2) です。Vは平均流速（m/s）、nは粗度係数、Rは径深（m）、Sは水面勾配です。流量は Q＝A×V（Aは通水断面積）で求めます。既定例では平均流速は約1.5324 m/s、流量は約3.0648 m³/s（約3,064.78 L/s、約183.89 m³/min）になります。粗度係数が大きいほど、また勾配が小さいほど流速は遅くなります。勾配が0の場合は流速・流量とも0になります。この式は等流（流速や水深が場所で変わらない流れ）の近似であり、実際の設計では水路形状や粗度の選定を別途確認してください。管内の流れにはハーゲン・ポアズイユの式計算や管の圧力損失計算もあわせて使えます。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、粗度係数0.013・径深0.5 m・水面勾配0.001・通水断面積2 m²が入って計算まで実行します。平均流速は約1.5324 m/s、流量は約3.0648 m³/s（約3,064.78 L/s／約183.89 m³/min）になります。「入力例2を入れる」を押すと、土水路を想定した粗度係数0.025・径深0.8 m・水面勾配0.002・通水断面積5 m²が入って計算まで実行します。平均流速は約1.5416 m/s、流量は約7.7079 m³/s（約7,707.94 L/s／約462.48 m³/min）になります。</p>
+<div class="out mn-example">入力例1: 平均流速 V：約1.5324 m/s
+流量 Q：約3.0648 m³/s（約3,064.78 L/s／約183.89 m³/min）
+入力例2: 平均流速 V：約1.5416 m/s
+流量 Q：約7.7079 m³/s（約7,707.94 L/s／約462.48 m³/min）</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="torricelli" data-search="トリチェリの定理計算 torricelli">
@@ -331,21 +761,30 @@ label{display:block;margin-top:10px}
 <h2>トリチェリの定理計算</h2>
 <p class="lead">タンクの液面から穴までの高さ（水位）と穴の直径から、流出速度と流量を計算します。既定値は水位2 m・穴径20 mm・流量係数1の例です。重力加速度は9.80665 m/s²を使います。処理はブラウザ内で行われます。</p>
 <label for="tc-h">水位 h（m、0以上1,000以下）※液面から穴までの高さ</label>
-<input type="text" id="tc-h" value="2">
+<input type="text" id="tc-h" value="2" inputmode="decimal" autocomplete="off">
 <label for="tc-d">穴径 d（mm、0より大きく10,000以下）</label>
-<input type="text" id="tc-d" value="20">
+<input type="text" id="tc-d" value="20" inputmode="decimal" autocomplete="off">
 <label for="tc-cd">流量係数 Cd（0より大きく1以下）</label>
-<input type="text" id="tc-cd" value="1">
+<input type="text" id="tc-cd" value="1" inputmode="decimal" autocomplete="off">
 <div class="out tc-result" id="tc-out"></div>
 <p class="tc-sub" id="tc-sub"></p>
 <p class="note" id="tc-msg"></p>
 <div class="row">
 <button id="btn-calc-torricelli">計算する</button>
+<button class="sub" id="btn-sample1-torricelli">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-torricelli">入力例2を入れる</button>
 <button class="sub" id="btn-copy-torricelli">結果をコピー</button>
 </div>
 <p class="note" id="tc-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">トリチェリの定理では、流出速度 v＝√（2×g×h） です（gは重力加速度、hは液面から穴までの高さ）。穴の断面積 A＝π×（d÷2）²、体積流量 Q＝Cd×A×v で計算します。既定例では v は約6.2631 m/s、断面積は約0.00031416 m²、体積流量は約0.0019676 m³/s（約1.9676 L/s、約0.118057 m³/min）になります。水位が下がると流出は弱まるため、実際の排水では時間とともに流量も減ります。この計算は水位が一定の場合の瞬時値です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、水位2m・穴径20mm・流量係数1が入って計算まで実行します。「入力例2を入れる」を押すと、水位5m・穴径50mm・流量係数0.6が入って計算まで実行します。</p>
+<div class="out">例1: 流出速度 v：約6.2631 m/s（理論値 √（2gh）：約6.2631 m/s）／体積流量 Q：約1.9676e-3 m³/s（約1.9676 L/s、約0.118057 m³/min、約7.0834 m³/h）／穴の断面積：約3.1416e-4 m²
+例2: 流出速度 v：約5.9417 m/s（理論値 √（2gh）：約9.9029 m/s）／体積流量 Q：約0.011667 m³/s（約11.6665 L/s、約0.699991 m³/min、約41.9995 m³/h）／穴の断面積：約1.9635e-3 m²</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <h2 class="hub-group-h">流量計測（3）</h2>
@@ -369,11 +808,26 @@ label{display:block;margin-top:10px}
 <p class="note" id="or-msg"></p>
 <div class="row">
 <button id="btn-calc-orifice">計算する</button>
+<button class="sub" id="btn-sample1-orifice">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-orifice">入力例2を入れる</button>
 <button class="sub" id="btn-copy-orifice">結果をコピー</button>
 </div>
 <p class="note" id="or-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">非圧縮性流れのベルヌーイの式と連続の式を使います。直径比 β＝D2÷D1、絞り部流速 v2＝Cd×√（2×ΔP÷（ρ×（1－β⁴）））、管内流速 v1＝v2×β²、体積流量 Q＝絞り断面積×v2、質量流量＝ρ×Q です。既定例では β＝0.5 となり、絞り部流速は約2.8203 m/s、管内流速は約0.705073 m/s、体積流量は約0.0055376 m³/s（約5.5376 L/s）、質量流量は約5.5266 kg/s になります。ベンチュリ管と式の形は同じですが、オリフィスは縮流が大きいため流量係数が小さくなります。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、管径100 mm・絞り径50 mm・差圧10 kPa・密度998 kg/m³（水）・流量係数0.61が入って計算まで実行します。絞り部流速は約2.8203 m/s、体積流量は約5.5376 L/s、質量流量は約5.5266 kg/sになります。「入力例2を入れる」を押すと、管径200 mm・絞り径80 mm・差圧20 kPa・密度1,000 kg/m³・流量係数0.60が入って計算まで実行します。絞り部流速は約3.8443 m/s、体積流量は約19.3234 L/s、質量流量は約19.3234 kg/sになります。</p>
+<div class="out or-example">入力例1: 体積流量 Q：約5.5376e-3 m³/s（約5.5376 L/s、約0.332258 m³/min）
+質量流量：約5.5266 kg/s
+絞り部流速 v2：約2.8203 m/s／管内流速 v1：約0.705073 m/s
+直径比 β：0.500000／絞り断面積：約1.9635e-3 m²／管断面積：約7.8540e-3 m²
+入力例2: 体積流量 Q：約0.019323 m³/s（約19.3234 L/s、約1.1594 m³/min）
+質量流量：約19.3234 kg/s
+絞り部流速 v2：約3.8443 m/s／管内流速 v1：約0.615081 m/s
+直径比 β：0.400000／絞り断面積：約5.0265e-3 m²／管断面積：約0.031416 m²</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="venturi" data-search="ベンチュリ管流量計算 venturi">
@@ -382,25 +836,51 @@ label{display:block;margin-top:10px}
 <h2>ベンチュリ管流量計算</h2>
 <p class="lead">ベンチュリ管の入口径とスロート径、差圧と流体の密度から、流量と流速を計算します。既定値は入口径100 mm・スロート径50 mm・差圧10 kPa・密度998 kg/m³（水）・流量係数0.98の例です。処理はブラウザ内で行われます。</p>
 <label for="vt-d1">入口径 D1（mm、0より大きく10,000以下）</label>
-<input type="text" id="vt-d1" value="100">
+<input type="text" inputmode="decimal" autocomplete="off" id="vt-d1" value="100">
 <label for="vt-d2">スロート径 D2（mm、0より大きく入口径未満）</label>
-<input type="text" id="vt-d2" value="50">
+<input type="text" inputmode="decimal" autocomplete="off" id="vt-d2" value="50">
 <label for="vt-dp">差圧 ΔP（kPa、0以上1,000,000以下）</label>
-<input type="text" id="vt-dp" value="10">
+<input type="text" inputmode="decimal" autocomplete="off" id="vt-dp" value="10">
 <label for="vt-rho">密度 ρ（kg/m³、0より大きく100,000以下）</label>
-<input type="text" id="vt-rho" value="998">
+<input type="text" inputmode="decimal" autocomplete="off" id="vt-rho" value="998">
 <label for="vt-cd">流量係数 Cd（0より大きく1以下）</label>
-<input type="text" id="vt-cd" value="0.98">
+<input type="text" inputmode="decimal" autocomplete="off" id="vt-cd" value="0.98">
 <div class="out vt-result" id="vt-out"></div>
 <p class="vt-sub" id="vt-sub"></p>
 <p class="note" id="vt-msg"></p>
 <div class="row">
 <button id="btn-calc-venturi">計算する</button>
+<button class="sub" id="btn-sample1-venturi">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-venturi">入力例2を入れる</button>
 <button class="sub" id="btn-copy-venturi">結果をコピー</button>
 </div>
 <p class="note" id="vt-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">非圧縮性流れのベルヌーイの式と連続の式を使います。直径比 β＝D2÷D1、スロート流速 v2＝Cd×√（2×ΔP÷（ρ×（1－β⁴）））、入口流速 v1＝v2×β²、体積流量 Q＝スロート断面積×v2、質量流量＝ρ×Q です。既定例では β＝0.5 となり、スロート流速は約4.5310 m/s、入口流速は約1.1327 m/s、体積流量は約0.0088965 m³/s（約8.8965 L/s）、質量流量は約8.8787 kg/s になります。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、入口径100 mm・スロート径50 mm・差圧10 kPa・密度998 kg/m³（水）・流量係数0.98が入って計算まで実行します。スロート流速は約4.5310 m/s、体積流量は約8.8965 L/s、質量流量は約8.8787 kg/sになります。「入力例2を入れる」を押すと、入口径200 mm・スロート径80 mm・差圧20 kPa・密度1,000 kg/m³・流量係数0.95が入って計算まで実行します。スロート流速は約6.0867 m/s、体積流量は約30.5953 L/s、質量流量は約30.5953 kg/sになります。</p>
+<div class="out vt-example">入力例1: 体積流量 Q：約8.8965e-3 m³/s（約8.8965 L/s、約0.533791 m³/min）
+質量流量：約8.8787 kg/s
+スロート流速 v2：約4.5310 m/s／入口流速 v1：約1.1327 m/s
+直径比 β：0.500000／スロート断面積：約1.9635e-3 m²／入口断面積：約7.8540e-3 m²
+入力例2: 体積流量 Q：約0.030595 m³/s（約30.5953 L/s、約1.8357 m³/min）
+質量流量：約30.5953 kg/s
+スロート流速 v2：約6.0867 m/s／入口流速 v1：約0.973879 m/s
+直径比 β：0.400000／スロート断面積：約5.0265e-3 m²／入口断面積：約0.031416 m²</div>
+</section>
+<section>
+<h2>よくある質問</h2>
+<h3>ベンチュリ管の流量はどう計算しますか？</h3>
+<p>直径比 β＝スロート径÷入口径として、スロート流速 v2＝流量係数×√（2×差圧÷（密度×（1－β⁴）））、体積流量 Q＝スロート断面積×v2 で計算します。入口径100 mm・スロート径50 mm・差圧10 kPa・密度998 kg/m³・流量係数0.98では、スロート流速は約4.5310 m/s、体積流量は約0.0088965 m³/s（約8.8965 L/s）になります。</p>
+<h3>スロート径が入口径以上だとどうなりますか？</h3>
+<p>ベンチュリ管はスロート（のど部）が入口より細いことが前提です。スロート径が入口径以上の入力はエラーとして計算しません。</p>
+<h3>流量係数は何ですか？</h3>
+<p>流量係数（Cd）は、粘性や形状による損失で実際の流量が理論値より小さくなる分を補正する係数です。一般的なベンチュリ管では0.95〜0.99程度が目安で、既定値は0.98です。</p>
+<h3>入力した数値はサーバーに送られますか？</h3>
+<p>送られません。すべての処理はあなたのブラウザの中で行われます。</p>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="pitot-tube" data-search="ピトー管流速計算 pitot-tube ピトー 流速 差圧">
@@ -419,11 +899,24 @@ label{display:block;margin-top:10px}
 <p class="note" id="pt-msg"></p>
 <div class="row">
 <button id="btn-calc-pitot-tube">計算する</button>
+<button class="sub" id="btn-sample1-pitot-tube">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-pitot-tube">入力例2を入れる</button>
 <button class="sub" id="btn-copy-pitot-tube">結果をコピー</button>
 </div>
 <p class="note" id="pt-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">非圧縮性流れのベルヌーイの式を使います。差圧 ΔP＝全圧－静圧、流速 v＝√（2×ΔP÷ρ）です。差圧はそのまま動圧と等しくなります。既定例では差圧1.531 kPa（1,531 Pa）になり、流速は約49.996 m/s（約179.99 km/h）になります。マッハ数0.3を超えるような高速では圧縮性の影響が出るため、この式は目安として使ってください。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、全圧102.856 kPa・静圧101.325 kPa・密度1.225 kg/m³（海面の空気）が入って計算まで実行します。差圧は1.5310 kPa、流速は約49.9959 m/s（約179.99 km/h）になります。「入力例2を入れる」を押すと、全圧301.325 kPa・静圧101.325 kPa・密度1,000 kg/m³（水）が入って計算まで実行します。差圧は200.00 kPa、流速は約20.0000 m/s（約72.0000 km/h）になります。</p>
+<div class="out pt-example">入力例1: 流速：約49.9959 m/s（約179.99 km/h）
+差圧 ΔP：約1.5310 kPa（約1,531.00 Pa）＝動圧
+全圧：102.86 kPa／静圧：101.33 kPa／密度：1.2250 kg/m³
+入力例2: 流速：約20.0000 m/s（約72.0000 km/h）
+差圧 ΔP：約200.00 kPa（約2.0000e+5 Pa）＝動圧
+全圧：301.32 kPa／静圧：101.33 kPa／密度：1,000.00 kg/m³</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 
@@ -451,25 +944,34 @@ label{display:block;margin-top:10px}
 <h2>よどみ点圧力・温度計算</h2>
 <p class="lead">圧縮性流れのマッハ数と比熱比から、よどみ点（全）圧力・温度・密度を計算します。既定値はマッハ数2、比熱比1.4（空気）、静圧101.325 kPa・静温300 K・静密度1.225 kg/m³の例です。処理はブラウザ内で行われます。</p>
 <label for="sp-mach">マッハ数 M（0以上100以下）</label>
-<input type="text" id="sp-mach" value="2">
+<input type="text" id="sp-mach" value="2" inputmode="decimal" autocomplete="off">
 <label for="sp-gamma">比熱比 γ（1より大きく2以下）</label>
-<input type="text" id="sp-gamma" value="1.4">
+<input type="text" id="sp-gamma" value="1.4" inputmode="decimal" autocomplete="off">
 <label for="sp-p">静圧 P（kPa、0より大きく1,000,000以下）</label>
-<input type="text" id="sp-p" value="101.325">
+<input type="text" id="sp-p" value="101.325" inputmode="decimal" autocomplete="off">
 <label for="sp-t">静温 T（K、0より大きく100,000以下）</label>
-<input type="text" id="sp-t" value="300">
+<input type="text" id="sp-t" value="300" inputmode="decimal" autocomplete="off">
 <label for="sp-rho">静密度 ρ（kg/m³、0より大きく100,000以下）</label>
-<input type="text" id="sp-rho" value="1.225">
+<input type="text" id="sp-rho" value="1.225" inputmode="decimal" autocomplete="off">
 <div class="out sp-result" id="sp-out"></div>
 <p class="sp-sub" id="sp-sub"></p>
 <p class="note" id="sp-msg"></p>
 <div class="row">
 <button id="btn-calc-stagnation-pressure">計算する</button>
 <button class="sub" id="btn-copy-stagnation-pressure">結果をコピー</button>
+<button class="sub" id="btn-sample1-stagnation-pressure">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-stagnation-pressure">入力例2を入れる</button>
 </div>
 <p class="note" id="sp-copymsg"></p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、マッハ数2・比熱比1.4・静圧101.325 kPa・静温300 K・静密度1.225 kg/m³が入って計算まで実行します。よどみ点圧力は約792.81 kPa、よどみ点温度は約540.00 K、よどみ点密度は約5.3250 kg/m³です。「入力例2を入れる」を押すと、マッハ数0.5・比熱比1.4・静圧50 kPa・静温280 K・静密度0.6 kg/m³が入って計算まで実行します。よどみ点圧力は約59.3106 kPa、よどみ点温度は約294.00 K、よどみ点密度は約0.677836 kg/m³です。</p>
+<div class="out">入力例1: マッハ数2・比熱比1.4・静圧101.325 kPa・静温300 K・静密度1.225 kg/m³ → 圧力比 P0／P：約7.8244／よどみ点圧力：約792.81 kPa／温度比 T0／T：約1.8000／よどみ点温度：約540.00 K／密度比 ρ0／ρ：約4.3469／よどみ点密度：約5.3250 kg/m³
+入力例2: マッハ数0.5・比熱比1.4・静圧50 kPa・静温280 K・静密度0.6 kg/m³ → 圧力比 P0／P：約1.1862／よどみ点圧力：約59.3106 kPa／温度比 T0／T：約1.0500／よどみ点温度：約294.00 K／密度比 ρ0／ρ：約1.1297／よどみ点密度：約0.677836 kg/m³</div>
+</section>
 <h2>計算の仕組み</h2>
 <p class="lead">等エントロピー流れの関係式を使います。温度比 T<sub>0</sub>／T＝1＋（γ－1）÷2×M²、圧力比 P<sub>0</sub>／P＝（T<sub>0</sub>／T）<sup>γ÷（γ－1）</sup>、密度比 ρ<sub>0</sub>／ρ＝（T<sub>0</sub>／T）<sup>1÷（γ－1）</sup>です。既定例では温度比1.8、圧力比約7.824、密度比約4.347になり、よどみ点圧力は約792.81 kPa、よどみ点温度は540 K、よどみ点密度は約5.325 kg/m³になります。衝撃波がある場合は全圧が下がるため、この式はそのまま使えません。理想気体・断熱・等エントロピーを仮定します。</p>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="shock-jump" data-search="衝撃波の跳躍条件計算 shock-jump">
@@ -478,25 +980,39 @@ label{display:block;margin-top:10px}
 <h2>衝撃波の跳躍条件計算</h2>
 <p class="lead">垂直衝撃波の上流マッハ数と比熱比から、下流の圧力・温度・密度と下流マッハ数を計算します。既定値はマッハ数2、比熱比1.4（空気）、上流は101.325 kPa・300 K・1.225 kg/m³の例です。処理はブラウザ内で行われます。</p>
 <label for="sj-mach">上流マッハ数 M1（1以上100以下）</label>
-<input type="text" id="sj-mach" value="2">
+<input type="text" inputmode="decimal" id="sj-mach" value="2">
 <label for="sj-gamma">比熱比 γ（1より大きく2以下）</label>
-<input type="text" id="sj-gamma" value="1.4">
+<input type="text" inputmode="decimal" id="sj-gamma" value="1.4">
 <label for="sj-p1">上流圧力 P1（kPa、0より大きく1,000,000以下）</label>
-<input type="text" id="sj-p1" value="101.325">
+<input type="text" inputmode="decimal" id="sj-p1" value="101.325">
 <label for="sj-t1">上流温度 T1（K、0より大きく100,000以下）</label>
-<input type="text" id="sj-t1" value="300">
+<input type="text" inputmode="decimal" id="sj-t1" value="300">
 <label for="sj-rho1">上流密度 ρ1（kg/m³、0より大きく100,000以下）</label>
-<input type="text" id="sj-rho1" value="1.225">
+<input type="text" inputmode="decimal" id="sj-rho1" value="1.225">
 <div class="out sj-result" id="sj-out"></div>
 <p class="sj-sub" id="sj-sub"></p>
 <p class="note" id="sj-msg"></p>
 <div class="row">
 <button id="btn-calc-shock-jump">計算する</button>
+<button class="sub" id="btn-sample1-shock-jump">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-shock-jump">入力例2を入れる</button>
 <button class="sub" id="btn-copy-shock-jump">結果をコピー</button>
 </div>
 <p class="note" id="sj-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">垂直衝撃波のランキン・ユゴニオ関係式を使います。圧力比 P<sub>2</sub>／P<sub>1</sub>＝1＋2γ÷（γ＋1）×（M<sub>1</sub>²－1）、密度比 ρ<sub>2</sub>／ρ<sub>1</sub>＝（γ＋1）×M<sub>1</sub>²÷（（γ－1）×M<sub>1</sub>²＋2）、温度比は圧力比÷密度比、下流マッハ数は M<sub>2</sub>²＝（（γ－1）×M<sub>1</sub>²＋2）÷（2γ×M<sub>1</sub>²－（γ－1））です。既定例では圧力比4.5、密度比約2.667、温度比1.6875、下流マッハ数約0.577になります。密度比はマッハ数を上げても（γ＋1）÷（γ－1）（γ＝1.4では6）を超えません。理想気体・断熱・定常な垂直衝撃波を仮定します。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、上流マッハ数2・比熱比1.4・上流圧力101.325 kPa・上流温度300 K・上流密度1.225 kg/m³が入って計算まで実行します。圧力比は4.5000、下流圧力は455.96 kPa、密度比は2.6667、下流密度は3.2667 kg/m³、温度比は1.6875、下流温度は506.25 K、下流マッハ数は0.577350です。「入力例2を入れる」を押すと、上流マッハ数3・比熱比1.4・上流圧力101.325 kPa・上流温度300 K・上流密度1.225 kg/m³が入って計算まで実行します。圧力比は10.3333、下流圧力は1,047.03 kPa、密度比は3.8571、下流密度は4.7250 kg/m³、温度比は2.6790、下流温度は803.70 K、下流マッハ数は0.475191です。</p>
+<div class="out">入力例1: 圧力比 P2／P1：約4.5000／下流圧力：約455.96 kPa
+密度比 ρ2／ρ1：約2.6667／下流密度：約3.2667 kg/m³（密度比の上限：約6.0000）
+温度比 T2／T1：約1.6875／下流温度：約506.25 K
+下流マッハ数：約0.577350
+入力例2: 圧力比 P2／P1：約10.3333／下流圧力：約1,047.03 kPa
+密度比 ρ2／ρ1：約3.8571／下流密度：約4.7250 kg/m³（密度比の上限：約6.0000）
+温度比 T2／T1：約2.6790／下流温度：約803.70 K
+下流マッハ数：約0.475191</div>
+</section>
 </div>
 </section>
 </main>
@@ -538,11 +1054,11 @@ label{display:block;margin-top:10px}
 
   // field -> [{id, max}]（min はすべて 0 より大。v は 0 以上）
   var TARGETS = {
-    rho: [ {id:'hp-rho',max:100000}, {id:'ml-rho',max:20000}, {id:'sc-rho',max:20000},
-           {id:'se-rho',max:20000}, {id:'or-rho',max:100000}, {id:'vt-rho',max:100000}, {id:'pt-rho',max:100000} ],
+    rho: [ {id:'hp-rho',max:100000}, {id:'ml-rho',max:20000}, {id:'sc-rho',max:20000}, {id:'bn-rho',max:20000},
+           {id:'dp-density',max:20000}, {id:'se-rho',max:20000}, {id:'or-rho',max:100000}, {id:'vt-rho',max:100000}, {id:'pt-rho',max:100000}, {id:'ar-rhof',max:100000}, {id:'wb-rho',max:30000} ],
     d:   [ {id:'cb-d',max:10000}, {id:'hp-d',max:10000}, {id:'sc-d1',max:10000},
-           {id:'se-d2',max:10000}, {id:'or-d1',max:10000}, {id:'vt-d1',max:10000} ],
-    v:   [ {id:'ml-v',max:100,min:0}, {id:'sc-v',max:100,min:0}, {id:'se-v',max:100,min:0} ]
+           {id:'se-d2',max:10000}, {id:'or-d1',max:10000}, {id:'vt-d1',max:10000}, {id:'fr-diameter',max:10000}, {id:'fv-d',max:10000} ],
+    v:   [ {id:'ml-v',max:100,min:0}, {id:'sc-v',max:100,min:0}, {id:'se-v',max:100,min:0}, {id:'re-velocity',max:1000,min:0}, {id:'dp-velocity',max:1000,min:0}, {id:'fr-velocity',max:100,min:0}, {id:'froude-v',max:1000,min:0}, {id:'wb-v',max:1000,min:0} ]
   };
   var detached = {}; // "rho:ml-rho" -> true
   Object.keys(TARGETS).forEach(function(field){
@@ -649,6 +1165,552 @@ label{display:block;margin-top:10px}
 })();
 
 </script>
+<!-- reynolds -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcReynolds(velocity, length, viscosity){
+  if (velocity === '' || length === '' || viscosity === '') throw new Error('流速、代表長さ、動粘度を入力してください。');
+  if (velocity === null || length === null || viscosity === null) throw new Error('流速、代表長さ、動粘度は数値で入力してください。');
+  if (velocity < 0 || velocity > 1000) throw new Error('流速は0m/秒から1,000m/秒の範囲で入力してください。');
+  if (length <= 0 || length > 100) throw new Error('代表長さは0mより大きく100m以下の範囲で入力してください。');
+  if (viscosity <= 0 || viscosity > 0.01) throw new Error('動粘度は0m²/秒より大きく0.01m²/秒以下の範囲で入力してください。');
+  var re = velocity * length / viscosity;
+  return {re: re, product: velocity * length};
+}
+function judgeReynolds(re){
+  if (re === 0) return '流速が0のため、レイノルズ数も0です。';
+  if (re < 2300) return '管内流れの目安では層流の領域です。粘性の影響が大きい流れです。';
+  if (re <= 4000) return '管内流れの目安では遷移域です。層流と乱流の間の領域です。';
+  return '管内流れの目安では乱流の領域です。慣性の影響が大きい流れです。';
+}
+function formatResult(r){
+  return 'レイノルズ数：約' + fmt(r.re, 0) + '\n流速×代表長さ：' + r.product + 'm²/秒';
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('re-msg');
+    var outEl = document.getElementById('re-out');
+    var subEl = document.getElementById('re-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcReynolds(parseNum(document.getElementById('re-velocity').value, false), parseNum(document.getElementById('re-length').value, false), parseNum(document.getElementById('re-viscosity').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = judgeReynolds(r.re);
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-reynolds').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-reynolds');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('re-velocity').value = '10'; document.getElementById('re-length').value = '1'; document.getElementById('re-viscosity').value = '0.0000146'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-reynolds');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('re-velocity').value = '0.1'; document.getElementById('re-length').value = '0.01'; document.getElementById('re-viscosity').value = '0.000001'; run(); }); }
+  document.getElementById('btn-copy-reynolds').addEventListener('click', function(){
+    var msg = document.getElementById('in-msg');
+    var text = document.getElementById('re-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcReynolds: calcReynolds, formatResult: formatResult, judgeReynolds: judgeReynolds};
+}
+})();
+</script>
+<!-- bernoulli -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcBernoulli(p1kPa, v1, v2, rho){
+  if (p1kPa === '' || v1 === '' || v2 === '' || rho === '') throw new Error('圧力・流速・密度をすべて入力してください。');
+  if (p1kPa === null || v1 === null || v2 === null || rho === null) throw new Error('入力はすべて数値で入力してください。');
+  if (p1kPa < 0 || p1kPa > 100000) throw new Error('地点1の圧力は0kPa以上100,000kPa以下の範囲で入力してください。');
+  if (v1 < 0 || v1 > 1000) throw new Error('地点1の流速は0m/秒以上1,000m/秒以下の範囲で入力してください。');
+  if (v2 < 0 || v2 > 1000) throw new Error('地点2の流速は0m/秒以上1,000m/秒以下の範囲で入力してください。');
+  if (rho <= 0 || rho > 20000) throw new Error('密度は0kg/m³より大きく20,000kg/m³以下の範囲で入力してください。');
+  var q1 = 0.5 * rho * v1 * v1;
+  var q2 = 0.5 * rho * v2 * v2;
+  var p2Pa = p1kPa * 1000 + q1 - q2;
+  return {q1Pa: q1, q2Pa: q2, p2Pa: p2Pa, p2kPa: p2Pa / 1000, diffkPa: (p2Pa - p1kPa * 1000) / 1000};
+}
+function formatResult(r){
+  return '地点2の圧力：約' + fmt(r.p2kPa, 2) + 'kPa（約' + fmt(r.p2Pa, 0) + 'Pa）\n圧力の変化：約' + fmt(r.diffkPa, 2) + 'kPa\n動圧：地点1 約' + fmt(r.q1Pa, 1) + 'Pa／地点2 約' + fmt(r.q2Pa, 1) + 'Pa';
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('bn-msg');
+    var outEl = document.getElementById('bn-out');
+    var subEl = document.getElementById('bn-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcBernoulli(parseNum(document.getElementById('bn-p1').value, false), parseNum(document.getElementById('bn-v1').value, false), parseNum(document.getElementById('bn-v2').value, false), parseNum(document.getElementById('bn-rho').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = r.diffkPa < 0 ? '流速が上がったため、圧力は下がります。' : (r.diffkPa > 0 ? '流速が下がったため、圧力は上がります。' : '流速が同じため、圧力は変わりません。');
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-bernoulli').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-bernoulli');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('bn-p1').value = '101.325'; document.getElementById('bn-v1').value = '1'; document.getElementById('bn-v2').value = '2'; document.getElementById('bn-rho').value = '998'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-bernoulli');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('bn-p1').value = '50'; document.getElementById('bn-v1').value = '5'; document.getElementById('bn-v2').value = '2'; document.getElementById('bn-rho').value = '1000'; run(); }); }
+  document.getElementById('btn-copy-bernoulli').addEventListener('click', function(){
+    var msg = document.getElementById('in-msg');
+    var text = document.getElementById('bn-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcBernoulli: calcBernoulli, formatResult: formatResult};
+}
+})();
+</script>
+<!-- dynamic-pressure -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcDynamicPressure(density, velocity){
+  if (density === '' || velocity === '') throw new Error('密度と流速を入力してください。');
+  if (density === null || velocity === null) throw new Error('密度と流速は数値で入力してください。');
+  if (density <= 0 || density > 20000) throw new Error('密度は0kg/m³より大きく20,000kg/m³以下の範囲で入力してください。');
+  if (velocity < 0 || velocity > 1000) throw new Error('流速は0m/秒から1,000m/秒の範囲で入力してください。');
+  var q = 0.5 * density * velocity * velocity;
+  return {q: q, qKpa: q / 1000, waterMm: q / 9.80665, velocityHead: velocity * velocity / (2 * 9.80665)};
+}
+function formatResult(r){
+  return '動圧：約' + fmt(r.q, 1) + 'Pa（約' + fmt(r.qKpa, 3) + 'kPa）\n水柱換算：約' + fmt(r.waterMm, 1) + 'mm\n速度水頭：約' + fmt(r.velocityHead, 2) + 'm';
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('dp-msg');
+    var outEl = document.getElementById('dp-out');
+    var subEl = document.getElementById('dp-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcDynamicPressure(parseNum(document.getElementById('dp-density').value, false), parseNum(document.getElementById('dp-velocity').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = r.q === 0 ? '流速が0のため、動圧も0です。' : '流速が2倍になると動圧は4倍になります。';
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-dynamic-pressure').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-dynamic-pressure');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('dp-density').value = '1.225'; document.getElementById('dp-velocity').value = '10'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-dynamic-pressure');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('dp-density').value = '998'; document.getElementById('dp-velocity').value = '2'; run(); }); }
+  document.getElementById('btn-copy-dynamic-pressure').addEventListener('click', function(){
+    var msg = document.getElementById('in-msg');
+    var text = document.getElementById('dp-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcDynamicPressure: calcDynamicPressure, formatResult: formatResult};
+}
+})();
+</script>
+<!-- flow-rate -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function calcFlowRate(velocity, diameterMm){
+  if (velocity === '' || diameterMm === '') throw new Error('流速と内径をすべて入力してください。');
+  if (velocity === null || diameterMm === null) throw new Error('入力はすべて数値で入力してください。');
+  if (velocity <= 0 || velocity > 100) throw new Error('流速は0m/秒より大きく100m/秒以下の範囲で入力してください。');
+  if (diameterMm <= 0 || diameterMm > 10000) throw new Error('内径は0mmより大きく10,000mm以下の範囲で入力してください。');
+  var d = diameterMm / 1000;
+  var area = Math.PI * d * d / 4;
+  var q = velocity * area;
+  return {area: area, areaCm2: area * 10000, qM3s: q, qLs: q * 1000, qLmin: q * 1000 * 60, qM3h: q * 3600};
+}
+function formatResult(r){
+  return '流量：約' + fmt(r.qLmin, 1) + 'L/分（約' + fmt(r.qLs, 2) + 'L/秒）\n流量（m³）：約' + fmt(r.qM3s, 4) + 'm³/秒（約' + fmt(r.qM3h, 2) + 'm³/時）\n断面積：約' + fmt(r.areaCm2, 2) + 'cm²（約' + r.area.toFixed(4) + 'm²）';
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('fr-msg');
+    var outEl = document.getElementById('fr-out');
+    var subEl = document.getElementById('fr-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcFlowRate(parseNum(document.getElementById('fr-velocity').value, false), parseNum(document.getElementById('fr-diameter').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = '管径が2倍になると、同じ流速でも流量は約4倍になります。';
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-flow-rate').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-flow-rate');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('fr-velocity').value = '1'; document.getElementById('fr-diameter').value = '100'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-flow-rate');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('fr-velocity').value = '2'; document.getElementById('fr-diameter').value = '50'; run(); }); }
+  document.getElementById('btn-copy-flow-rate').addEventListener('click', function(){
+    var msg = document.getElementById('in-msg');
+    var text = document.getElementById('fr-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcFlowRate: calcFlowRate, formatResult: formatResult};
+}
+})();
+</script>
+<!-- flow-velocity -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  var sign = '';
+  if (parts[0].charAt(0) === '-') { sign = '-'; parts[0] = parts[0].slice(1); }
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return sign + parts.join('.');
+}
+function calcFlowVelocity(qLmin, dMm){
+  if (qLmin === '' || dMm === '') throw new Error('流量と内径をすべて入力してください。');
+  if (qLmin === null || dMm === null) throw new Error('入力はすべて数値で入力してください。');
+  if (qLmin <= 0 || qLmin > 10000000) throw new Error('流量は0L/分より大きく10,000,000L/分以下の範囲で入力してください。');
+  if (dMm <= 0 || dMm > 10000) throw new Error('内径は0mmより大きく10,000mm以下の範囲で入力してください。');
+  var dM = dMm / 1000;
+  var area = Math.PI * dM * dM / 4;
+  var qM3s = qLmin / 1000 / 60;
+  var v = qM3s / area;
+  return {areaM2: area, areaCm2: area * 10000, qM3s: qM3s, qM3h: qLmin * 0.06, velocity: v};
+}
+function formatResult(r){
+  return '流速：約' + fmt(r.velocity, 2) + 'm/秒\n流量：約' + fmt(r.qM3h, 2) + 'm³/時（約' + fmt(r.qM3s, 4) + 'm³/秒）\n管の断面積：約' + fmt(r.areaCm2, 2) + 'cm²';
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('fv-msg');
+    var outEl = document.getElementById('fv-out');
+    var subEl = document.getElementById('fv-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcFlowVelocity(parseNum(document.getElementById('fv-q').value, false), parseNum(document.getElementById('fv-d').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = '管径を2倍にすると、同じ流量での流速は4分の1になります。';
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-flow-velocity').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-flow-velocity');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('fv-q').value = '471.2'; document.getElementById('fv-d').value = '100'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-flow-velocity');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('fv-q').value = '235.6'; document.getElementById('fv-d').value = '50'; run(); }); }
+  document.getElementById('btn-copy-flow-velocity').addEventListener('click', function(){
+    var msg = document.getElementById('in-msg');
+    var text = document.getElementById('fv-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcFlowVelocity: calcFlowVelocity, formatResult: formatResult};
+}
+})();
+</script>
+<!-- froude -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcFroude(v, l){
+  if (v === '' || l === '') throw new Error('流速と代表長さをすべて入力してください。');
+  if (v === null || l === null) throw new Error('入力はすべて数値で入力してください。');
+  if (v <= 0 || v > 1000) throw new Error('流速は0m/秒より大きく1,000m/秒以下の範囲で入力してください。');
+  if (l <= 0 || l > 10000) throw new Error('代表長さは0mより大きく10,000m以下の範囲で入力してください。');
+  var g = 9.80665;
+  var wave = Math.sqrt(g * l);
+  var fr = v / wave;
+  var regime = fr < 0.99 ? '常流' : (fr > 1.01 ? '射流' : '限界流（ほぼ1）');
+  return {froude: fr, waveSpeed: wave, regime: regime};
+}
+function formatResult(r){
+  return 'フルード数：約' + fmt(r.froude, 3) + '\n流れの状態：' + r.regime + '\n長波の伝播速度：約' + fmt(r.waveSpeed, 2) + 'm/秒';
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('froude-msg');
+    var outEl = document.getElementById('froude-out');
+    var subEl = document.getElementById('froude-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcFroude(parseNum(document.getElementById('froude-v').value, false), parseNum(document.getElementById('froude-l').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = 'フルード数が1未満なら常流、1より大きければ射流です。';
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-froude').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-froude');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('froude-v').value = '3'; document.getElementById('froude-l').value = '1'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-froude');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('froude-v').value = '5'; document.getElementById('froude-l').value = '0.5'; run(); }); }
+  document.getElementById('btn-copy-froude').addEventListener('click', function(){
+    var msg = document.getElementById('froude-in-msg');
+    var text = document.getElementById('froude-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcFroude: calcFroude, formatResult: formatResult};
+}
+})();
+</script>
+<!-- archimedes -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/ : /^\d+(\.\d+)?([eE][+-]?\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  var parts = n.toFixed(digits).split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return parts.join('.');
+}
+function fmtAr(ar){
+  if (ar >= 1) return fmt(ar, 4);
+  if (ar >= 0.01) return fmt(ar, 6);
+  return fmt(ar, 8);
+}
+function calcArchimedes(g, l, rhof, rhos, mu){
+  if (g === '' || l === '' || rhof === '' || rhos === '' || mu === '') throw new Error('重力加速度・代表長さ・流体密度・粒子密度・粘度をすべて入力してください。');
+  if (g === null || l === null || rhof === null || rhos === null || mu === null) throw new Error('入力はすべて数値で入力してください。');
+  if (g <= 0 || g > 100) throw new Error('重力加速度は0m/s²より大きく100m/s²以下の範囲で入力してください。');
+  if (l <= 0 || l > 1000000) throw new Error('代表長さは0mより大きく1,000,000m以下の範囲で入力してください。');
+  if (rhof <= 0 || rhof > 100000) throw new Error('流体密度は0kg/m³より大きく100,000kg/m³以下の範囲で入力してください。');
+  if (rhos <= 0 || rhos > 100000) throw new Error('粒子密度は0kg/m³より大きく100,000kg/m³以下の範囲で入力してください。');
+  if (rhos <= rhof) throw new Error('粒子密度は流体密度より大きく入力してください（粒子が沈む場合の計算です）。');
+  if (mu <= 0 || mu > 1000000) throw new Error('粘度は0Pa・sより大きく1,000,000Pa・s以下の範囲で入力してください。');
+  var ar = Number((g * l * l * l * rhof * (rhos - rhof) / (mu * mu)).toPrecision(12));
+  var note = (ar < 1) ? '粘性が支配的な範囲' : (ar < 100 ? '粘性と浮力が競合する範囲' : (ar < 10000 ? '浮力の影響が大きい範囲' : '浮力が支配的な範囲'));
+  return {archimedes: ar, note: note};
+}
+function formatResult(r){
+  return 'アルキメデス数：約' + fmtAr(r.archimedes) + '\n目安：' + r.note;
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('ar-msg');
+    var outEl = document.getElementById('ar-out');
+    var subEl = document.getElementById('ar-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcArchimedes(parseNum(document.getElementById('ar-g').value, false), parseNum(document.getElementById('ar-l').value, false), parseNum(document.getElementById('ar-rhof').value, false), parseNum(document.getElementById('ar-rhos').value, false), parseNum(document.getElementById('ar-mu').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = '代表長さを2倍にするとアルキメデス数は8倍、粘度を2倍にすると4分の1になります。';
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-archimedes').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-archimedes');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('ar-g').value = '9.81'; document.getElementById('ar-l').value = '0.001'; document.getElementById('ar-rhof').value = '1000'; document.getElementById('ar-rhos').value = '2500'; document.getElementById('ar-mu').value = '0.001'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-archimedes');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('ar-g').value = '9.81'; document.getElementById('ar-l').value = '0.001'; document.getElementById('ar-rhof').value = '1000'; document.getElementById('ar-rhos').value = '1500'; document.getElementById('ar-mu').value = '0.01'; run(); }); }
+  document.getElementById('btn-copy-archimedes').addEventListener('click', function(){
+    var msg = document.getElementById('ar-in-msg');
+    var text = document.getElementById('ar-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcArchimedes: calcArchimedes, formatResult: formatResult, fmtAr: fmtAr};
+}
+})();
+</script>
+<!-- weber -->
+<script>
+(function(){
+function parseNum(raw, allowNegative){
+  var t = String(raw).trim()
+    .replace(/[０-９．－]/g, function(c){ if (c === '．') return '.'; if (c === '－') return '-'; return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/,/g, '').replace(/，/g, '').replace(/−/g, '-');
+  if (t === '') return '';
+  var re = allowNegative ? /^-?\d+(\.\d+)?$/ : /^\d+(\.\d+)?$/;
+  if (!re.test(t)) return null;
+  var n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function fmt(n, digits){
+  return n.toFixed(digits).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function calcWeber(rho, v, l, sigma){
+  if (rho === '' || v === '' || l === '' || sigma === '') throw new Error('密度・流速・代表長さ・表面張力をすべて入力してください。');
+  if (rho === null || v === null || l === null || sigma === null) throw new Error('入力はすべて数値で入力してください。');
+  if (rho <= 0 || rho > 30000) throw new Error('密度は0kg/m³より大きく30,000kg/m³以下の範囲で入力してください。');
+  if (v <= 0 || v > 1000) throw new Error('流速は0m/秒より大きく1,000m/秒以下の範囲で入力してください。');
+  if (l <= 0 || l > 10000) throw new Error('代表長さは0mより大きく10,000m以下の範囲で入力してください。');
+  if (sigma <= 0 || sigma > 10) throw new Error('表面張力は0N/mより大きく10N/m以下の範囲で入力してください。');
+  var we = rho * v * v * l / sigma;
+  var regime = we < 1 ? '表面張力が支配的' : (we < 10 ? '表面張力と慣性力が同程度' : '慣性力が支配的');
+  return {weber: we, regime: regime};
+}
+function formatResult(r){
+  return 'ウェーバー数：約' + fmt(r.weber, 2) + '\n状態：' + r.regime;
+}
+if (typeof document !== 'undefined') {
+  function run(){
+    var msgEl = document.getElementById('wb-msg');
+    var outEl = document.getElementById('wb-out');
+    var subEl = document.getElementById('wb-sub');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = '';
+    try {
+      var r = calcWeber(parseNum(document.getElementById('wb-rho').value, false), parseNum(document.getElementById('wb-v').value, false), parseNum(document.getElementById('wb-l').value, false), parseNum(document.getElementById('wb-sigma').value, false));
+      outEl.textContent = formatResult(r);
+      subEl.textContent = 'ウェーバー数が小さいほど表面張力の影響が大きく、液滴は球形に近づきます。';
+      return r;
+    } catch (e) {
+      msgEl.textContent = e.message;
+      return null;
+    }
+  }
+  document.getElementById('btn-calc-weber').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-weber');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('wb-rho').value = '1000'; document.getElementById('wb-v').value = '1'; document.getElementById('wb-l').value = '0.01'; document.getElementById('wb-sigma').value = '0.0728'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-weber');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('wb-rho').value = '1000'; document.getElementById('wb-v').value = '0.1'; document.getElementById('wb-l').value = '0.001'; document.getElementById('wb-sigma').value = '0.0728'; run(); }); }
+  document.getElementById('btn-copy-weber').addEventListener('click', function(){
+    var msg = document.getElementById('wb-in-msg');
+    var text = document.getElementById('wb-out').textContent;
+    if (!text){ msg.textContent = '先に計算してください。'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'コピーしました。'; }, function(){ msg.textContent = 'コピーに失敗しました。'; });
+    } else { msg.textContent = 'このブラウザではコピーに対応していません。'; }
+  });
+  run();
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {parseNum: parseNum, calcWeber: calcWeber, formatResult: formatResult};
+}
+})();
+</script>
 <!-- colebrook -->
 <script>
 (function(){
@@ -736,6 +1798,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-colebrook').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-colebrook');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('cb-re').value = '100000'; document.getElementById('cb-d').value = '100'; document.getElementById('cb-eps').value = '0.045'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-colebrook');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('cb-re').value = '50000'; document.getElementById('cb-d').value = '50'; document.getElementById('cb-eps').value = '0.26'; run(); }); }
   document.getElementById('btn-copy-colebrook').addEventListener('click', function(){
     var msg = document.getElementById('cb-copymsg');
     var text = document.getElementById('cb-out').textContent;
@@ -829,6 +1895,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-hagen-poiseuille').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-hagen-poiseuille');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('hp-mu').value = '0.001'; document.getElementById('hp-len').value = '10'; document.getElementById('hp-d').value = '20'; document.getElementById('hp-q').value = '0.02'; document.getElementById('hp-rho').value = '1000'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-hagen-poiseuille');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('hp-mu').value = '0.01'; document.getElementById('hp-len').value = '5'; document.getElementById('hp-d').value = '10'; document.getElementById('hp-q').value = '0.01'; document.getElementById('hp-rho').value = '900'; run(); }); }
   document.getElementById('btn-copy-hagen-poiseuille').addEventListener('click', function(){
     var msg = document.getElementById('hp-copymsg');
     var text = document.getElementById('hp-out').textContent;
@@ -914,6 +1984,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-hazen-williams').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-hazen-williams');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('hw-c').value = '130'; document.getElementById('hw-r').value = '0.25'; document.getElementById('hw-s').value = '0.001'; document.getElementById('hw-a').value = '2'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-hazen-williams');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('hw-c').value = '110'; document.getElementById('hw-r').value = '0.025'; document.getElementById('hw-s').value = '0.005'; document.getElementById('hw-a').value = '0.007854'; run(); }); }
   document.getElementById('btn-copy-hazen-williams').addEventListener('click', function(){
     var msg = document.getElementById('hw-copymsg');
     var text = document.getElementById('hw-out').textContent;
@@ -1000,6 +2074,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-minor-loss').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-minor-loss');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('ml-k').value = '1'; document.getElementById('ml-rho').value = '1000'; document.getElementById('ml-v').value = '2'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-minor-loss');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('ml-k').value = '10'; document.getElementById('ml-rho').value = '1000'; document.getElementById('ml-v').value = '3'; run(); }); }
   document.getElementById('btn-copy-minor-loss').addEventListener('click', function(){
     var msg = document.getElementById('ml-copymsg');
     var text = document.getElementById('ml-out').textContent;
@@ -1091,6 +2169,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-sudden-contraction').addEventListener('click', run);
+  var btnScSample1 = document.getElementById('btn-sc-sample1');
+  if (btnScSample1) { btnScSample1.addEventListener('click', function(){ document.getElementById('sc-d1').value = '100'; document.getElementById('sc-d2').value = '50'; document.getElementById('sc-v').value = '2'; document.getElementById('sc-rho').value = '1000'; run(); }); }
+  var btnScSample2 = document.getElementById('btn-sc-sample2');
+  if (btnScSample2) { btnScSample2.addEventListener('click', function(){ document.getElementById('sc-d1').value = '100'; document.getElementById('sc-d2').value = '20'; document.getElementById('sc-v').value = '3'; document.getElementById('sc-rho').value = '1000'; run(); }); }
   document.getElementById('btn-copy-sudden-contraction').addEventListener('click', function(){
     var msg = document.getElementById('sc-copymsg');
     var text = document.getElementById('sc-out').textContent;
@@ -1182,6 +2264,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-sudden-expansion').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-sudden-expansion');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('se-d1').value = '50'; document.getElementById('se-d2').value = '100'; document.getElementById('se-v').value = '2'; document.getElementById('se-rho').value = '1000'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-sudden-expansion');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('se-d1').value = '25'; document.getElementById('se-d2').value = '100'; document.getElementById('se-v').value = '3'; document.getElementById('se-rho').value = '1000'; run(); }); }
   document.getElementById('btn-copy-sudden-expansion').addEventListener('click', function(){
     var msg = document.getElementById('se-copymsg');
     var text = document.getElementById('se-out').textContent;
@@ -1267,6 +2353,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-manning').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-manning');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('mn-n').value = '0.013'; document.getElementById('mn-r').value = '0.5'; document.getElementById('mn-s').value = '0.001'; document.getElementById('mn-a').value = '2'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-manning');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('mn-n').value = '0.025'; document.getElementById('mn-r').value = '0.8'; document.getElementById('mn-s').value = '0.002'; document.getElementById('mn-a').value = '5'; run(); }); }
   document.getElementById('btn-copy-manning').addEventListener('click', function(){
     var msg = document.getElementById('mn-copymsg');
     var text = document.getElementById('mn-out').textContent;
@@ -1355,6 +2445,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-torricelli').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-torricelli');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('tc-h').value = '2'; document.getElementById('tc-d').value = '20'; document.getElementById('tc-cd').value = '1'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-torricelli');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('tc-h').value = '5'; document.getElementById('tc-d').value = '50'; document.getElementById('tc-cd').value = '0.6'; run(); }); }
   document.getElementById('btn-copy-torricelli').addEventListener('click', function(){
     var msg = document.getElementById('tc-copymsg');
     var text = document.getElementById('tc-out').textContent;
@@ -1450,6 +2544,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-orifice').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-orifice');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('or-d1').value = '100'; document.getElementById('or-d2').value = '50'; document.getElementById('or-dp').value = '10'; document.getElementById('or-rho').value = '998'; document.getElementById('or-cd').value = '0.61'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-orifice');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('or-d1').value = '200'; document.getElementById('or-d2').value = '80'; document.getElementById('or-dp').value = '20'; document.getElementById('or-rho').value = '1000'; document.getElementById('or-cd').value = '0.60'; run(); }); }
   document.getElementById('btn-copy-orifice').addEventListener('click', function(){
     var msg = document.getElementById('or-copymsg');
     var text = document.getElementById('or-out').textContent;
@@ -1545,6 +2643,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-venturi').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-venturi');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('vt-d1').value = '100'; document.getElementById('vt-d2').value = '50'; document.getElementById('vt-dp').value = '10'; document.getElementById('vt-rho').value = '998'; document.getElementById('vt-cd').value = '0.98'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-venturi');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('vt-d1').value = '200'; document.getElementById('vt-d2').value = '80'; document.getElementById('vt-dp').value = '20'; document.getElementById('vt-rho').value = '1000'; document.getElementById('vt-cd').value = '0.95'; run(); }); }
   document.getElementById('btn-copy-venturi').addEventListener('click', function(){
     var msg = document.getElementById('vt-copymsg');
     var text = document.getElementById('vt-out').textContent;
@@ -1631,6 +2733,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-pitot-tube').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-pitot-tube');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('pt-total').value = '102.856'; document.getElementById('pt-static').value = '101.325'; document.getElementById('pt-rho').value = '1.225'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-pitot-tube');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('pt-total').value = '301.325'; document.getElementById('pt-static').value = '101.325'; document.getElementById('pt-rho').value = '1000'; run(); }); }
   document.getElementById('btn-copy-pitot-tube').addEventListener('click', function(){
     var msg = document.getElementById('pt-copymsg');
     var text = document.getElementById('pt-out').textContent;
@@ -1720,6 +2826,24 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-stagnation-pressure').addEventListener('click', run);
+  var sample1 = document.getElementById('btn-sample1-stagnation-pressure');
+  if (sample1) sample1.addEventListener('click', function(){
+    document.getElementById('sp-mach').value = '2';
+    document.getElementById('sp-gamma').value = '1.4';
+    document.getElementById('sp-p').value = '101.325';
+    document.getElementById('sp-t').value = '300';
+    document.getElementById('sp-rho').value = '1.225';
+    run();
+  });
+  var sample2 = document.getElementById('btn-sample2-stagnation-pressure');
+  if (sample2) sample2.addEventListener('click', function(){
+    document.getElementById('sp-mach').value = '0.5';
+    document.getElementById('sp-gamma').value = '1.4';
+    document.getElementById('sp-p').value = '50';
+    document.getElementById('sp-t').value = '280';
+    document.getElementById('sp-rho').value = '0.6';
+    run();
+  });
   document.getElementById('btn-copy-stagnation-pressure').addEventListener('click', function(){
     var msg = document.getElementById('sp-copymsg');
     var text = document.getElementById('sp-out').textContent;
@@ -1813,6 +2937,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-shock-jump').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-shock-jump');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('sj-mach').value = '2'; document.getElementById('sj-gamma').value = '1.4'; document.getElementById('sj-p1').value = '101.325'; document.getElementById('sj-t1').value = '300'; document.getElementById('sj-rho1').value = '1.225'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-shock-jump');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('sj-mach').value = '3'; document.getElementById('sj-gamma').value = '1.4'; document.getElementById('sj-p1').value = '101.325'; document.getElementById('sj-t1').value = '300'; document.getElementById('sj-rho1').value = '1.225'; run(); }); }
   document.getElementById('btn-copy-shock-jump').addEventListener('click', function(){
     var msg = document.getElementById('sj-copymsg');
     var text = document.getElementById('sj-out').textContent;
