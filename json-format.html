@@ -33,6 +33,7 @@
 <label>インデント <select id="indent"><option value="2">2スペース</option><option value="4">4スペース</option></select></label>
 <label><input type="checkbox" id="sortkeys"> キーを並べ替える</label>
 <button id="run">整形する</button>
+<button id="sample" class="sub">入力例を入れる</button>
 <button id="mini" class="sub">圧縮する</button>
 <button id="dl" class="sub">結果を保存</button>
 <button id="copy" class="sub">結果をコピー</button>
@@ -40,6 +41,11 @@
 </div>
 <p class="err" id="err"></p>
 <div class="out" id="out"></div>
+<section>
+<h2>入力例</h2>
+<p class="note">圧縮されたJSONの例です。「入力例を入れる」を押すとこの内容が入力欄に入るので、そのまま「整形する」で読みやすい形にできます。</p>
+<div class="out">{"name":"山田太郎","age":30,"skills":["JavaScript","Python"],"address":{"city":"東京","zip":"100-0001"}}</div>
+</section>
 <section class="faq">
 <h2>よくある質問</h2>
 <details><summary>検証でエラーが出たらどうすればいいですか？</summary><p>エラーの位置が表示されます。よくある原因は、カンマの不足、ダブルクォートではなくシングルクォートの使用、最後の要素の後ろの余分なカンマです。</p></details>

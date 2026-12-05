@@ -22,6 +22,8 @@ function initTax(){
     }
   }
   [price,rate,mode,round].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  var sampleBtn=document.getElementById('sample');
+  if(sampleBtn) sampleBtn.onclick=function(){ price.value='1980'; rate.value='10'; mode.value='excl'; round.value='floor'; calc(); };
 }
 
 function initDiscount(){
@@ -40,6 +42,8 @@ function initDiscount(){
     b.addEventListener('click',function(){ pct.value=b.getAttribute('data-pct'); calc(); });
   });
   [price,pct].forEach(function(el){ el.addEventListener('input',calc); });
+  var sampleBtn=document.getElementById('sample');
+  if(sampleBtn) sampleBtn.onclick=function(){ price.value='5000'; pct.value='20'; calc(); };
 }
 
 function initAge(){
@@ -58,6 +62,8 @@ function initAge(){
     out.innerHTML='満年齢：<b>'+age+'歳</b>（次の誕生日まであと '+days+' 日）<br>生まれてから：<b>'+fmt(total)+'日</b>';
   }
   [birth,asof].forEach(function(el){ el.addEventListener('input',calc); el.addEventListener('change',calc); });
+  var sampleBtn=document.getElementById('sample');
+  if(sampleBtn) sampleBtn.onclick=function(){ birth.value='1990-04-15'; asof.value='2026-12-03'; calc(); };
 }
 
 // 日本の祝日（祝日法ベースで算出。振替休日・国民の休日を含む。1980〜2099年が対象）
@@ -137,6 +143,10 @@ function initDays(){
   }
   [a,b].forEach(function(el){ el.addEventListener('change',calc1); el.addEventListener('input',calc1); });
   [base,n,biz].forEach(function(el){ el.addEventListener('change',calc2); el.addEventListener('input',calc2); });
+  var sample1=document.getElementById('sample1');
+  if(sample1) sample1.onclick=function(){ a.value='2026-12-01'; b.value='2026-12-31'; calc1(); };
+  var sample2=document.getElementById('sample2');
+  if(sample2) sample2.onclick=function(){ base.value='2026-12-03'; n.value='30'; biz.checked=false; calc2(); };
 }
 
 function initChars(){
@@ -153,4 +163,6 @@ function initChars(){
     out.innerHTML='文字数：<b>'+fmt(chars)+'</b>／空白を除く：<b>'+fmt(noSpace)+'</b>／改行を除く：<b>'+fmt(noNewline)+'</b>／単語数（英数字）：<b>'+fmt(words)+'</b>／行数：<b>'+fmt(lines)+'</b>／バイト数（UTF-8）：<b>'+fmt(bytes)+'</b>／原稿用紙（400字）：約<b>'+sheets+'</b>枚';
   }
   ta.addEventListener('input',calc);
+  var sampleBtn=document.getElementById('sample');
+  if(sampleBtn) sampleBtn.onclick=function(){ ta.value='吾輩は猫である。名前はまだ無い。\nI am a cat. I have no name yet.'; calc(); };
 }

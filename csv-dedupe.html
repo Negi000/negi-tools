@@ -38,9 +38,15 @@
 <label><input type="checkbox" id="nocase"> 大文字・小文字を区別しない</label>
 </div>
 <textarea id="in" placeholder="ここにCSVを貼り付けるか、ファイルを選んでください"></textarea>
+<div class="row"><button id="sample" class="sub">入力例を入れる</button></div>
 <div class="row"><button id="run">重複を削除する</button><button id="dl" class="sub">結果をCSVで保存</button><button id="copy" class="sub">結果をコピー</button><span class="stat" id="stat"></span></div>
 <p class="err" id="err"></p>
 <div class="out" id="out"></div>
+<section>
+<h2>入力例</h2>
+<p class="note">見出し＋5件のうち1件が丸ごと重複している例です。「入力例を入れる」を押すとこのCSVが入り、そのまま重複削除が実行されます。</p>
+<div class="out">元の件数 5 件 → 重複を除いて 4 件（1 件を削除）</div>
+</section>
 <h2>使い方</h2>
 <p>CSVを貼り付けるかファイルを選んで、「重複を削除する」を押してください。特定の列（メールアドレスや商品コードなど）だけで重複を判定したい場合は、「列の数」に列の総数を入れてから判定する列を選んでください。タブ区切りやセミコロン区切りのファイルは「区切り文字」で切り替えてください。判定のときだけ前後の空白を無視したり、大文字・小文字の違いを同一視したりもできます。</p>
 <section class="faq">

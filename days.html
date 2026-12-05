@@ -33,6 +33,7 @@
 <label>日付1 <input type="date" id="a"></label>
 <label>日付2 <input type="date" id="b"></label>
 </div>
+<div class="row"><button id="sample1" class="sub">入力例を入れる</button></div>
 <div class="out" id="out1"></div>
 <h2>○日後・○日前</h2>
 <div class="row">
@@ -40,7 +41,13 @@
 <label>日数（前はマイナス） <input type="number" id="n" placeholder="30"></label>
 <label><input type="checkbox" id="biz"> 営業日で数える（土日・祝日を除く）</label>
 </div>
+<div class="row"><button id="sample2" class="sub">入力例を入れる</button></div>
 <div class="out" id="out2"></div>
+<section>
+<h2>入力例</h2>
+<p class="note">「日付の差」は2026年12月1日から12月31日まで、「○日後・○日前」は基準日2026年12月3日の30日後の例です。各欄の「入力例を入れる」を押すとその値が入り、結果がその場で表示されます。</p>
+<div class="out">日付1：2026年12月1日／日付2：2026年12月31日 → 日数の差：30日／その間の営業日：23日<br>基準日：2026年12月3日／日数：30 → 計算結果：2027年1月2日（土）</div>
+</section>
 <section class="faq">
 <h2>よくある質問</h2>
 <details><summary>土日や祝日は日数に含まれますか？</summary><p>「日数の差」には含まれます（カレンダー上の日数を数えます）。あわせて、土日と日本の祝日を除いた営業日数も表示します。祝日は振替休日・国民の休日も含めて自動で判定します。</p></details>

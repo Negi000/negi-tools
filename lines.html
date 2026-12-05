@@ -35,8 +35,19 @@
 <label><input type="checkbox" id="trim"> 前後の空白を取り除く</label>
 <label>並べ替え <select id="sort"><option value="none">しない</option><option value="asc">昇順</option><option value="desc">降順</option><option value="numasc">数値として昇順</option><option value="numdesc">数値として降順</option><option value="reverse">逆順にする</option></select></label>
 </div>
-<div class="row"><button id="run">整形する</button><button id="dl" class="sub">結果を保存</button><button id="copy" class="sub">結果をコピー</button><span class="stat" id="stat"></span></div>
+<div class="row"><button id="run">整形する</button><button id="sample" class="sub">入力例を入れる</button><button id="dl" class="sub">結果を保存</button><button id="copy" class="sub">結果をコピー</button><span class="stat" id="stat"></span></div>
 <div class="out" id="out"></div>
+<section>
+<h2>入力例</h2>
+<p class="note">重複した行と空行を含む例です。「入力例を入れる」を押すとこの内容が入力欄に入るので、そのまま「整形する」を押すと、重複と空行が取り除かれた結果を確認できます。並べ替えを選ぶと順序も整います。</p>
+<div class="out">りんご
+バナナ
+りんご
+
+みかん
+バナナ
+ぶどう</div>
+</section>
 <section class="faq">
 <h2>よくある質問</h2>
 <details><summary>重複削除と並べ替えは同時にできますか？</summary><p>できます。重複行の削除、空行の削除、前後の空白取り除き、昇順・降順の並べ替えを組み合わせて一度に処理できます。</p></details>

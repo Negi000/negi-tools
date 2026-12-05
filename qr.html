@@ -52,6 +52,7 @@ input[type=color]{width:44px;height:34px;padding:2px;border:1.5px solid var(--li
 </div>
 <label for="text" style="display:block;margin-bottom:6px">QRコードにする内容（URL・テキスト）</label>
 <textarea id="text" placeholder="https://example.com">https://tool.negi-lab.com</textarea>
+<div class="row"><button id="sampleUrl" class="sub" type="button">入力例（URL）を入れる</button><button id="sampleWifi" class="sub" type="button">入力例（Wi-Fi）を入れる</button></div>
 <div class="row">
 <label>誤り訂正
 <select id="ec">
@@ -86,6 +87,10 @@ input[type=color]{width:44px;height:34px;padding:2px;border:1.5px solid var(--li
 </div>
 </div>
 </div>
+<section>
+<h2>入力例</h2>
+<p class="note">URLの例（このツールのページ）と、Wi-Fi接続用の例（ネットワーク名「Guest-WiFi」のサンプル）を用意しています。「入力例（URL）を入れる」を押すとURLが入ってQRコードが作られ、「入力例（Wi-Fi）を入れる」を押すと種類がWi-Fi接続用に切り替わり、接続用文字列が自動で入ります。Wi-Fiの例はサンプルなので、実際に使うときはご自身のネットワーク名とパスワードに置き換えてください。</p>
+</section>
 <h2>他のQRツールとの違い</h2>
 <div class="diff">
 <ul>
@@ -211,6 +216,22 @@ input[type=color]{width:44px;height:34px;padding:2px;border:1.5px solid var(--li
     errEl.textContent='QR生成ライブラリの読み込みに失敗しました。ページを再読み込みしてください。';
     return;
   }
+  var sampleUrlBtn=document.getElementById('sampleUrl');
+  if(sampleUrlBtn) sampleUrlBtn.addEventListener('click', function(){
+    kindEl.value='text';
+    wifiEl.style.display='none';
+    textEl.value='https://tool.negi-lab.com/qr.html';
+    build();
+  });
+  var sampleWifiBtn=document.getElementById('sampleWifi');
+  if(sampleWifiBtn) sampleWifiBtn.addEventListener('click', function(){
+    kindEl.value='wifi';
+    wifiEl.style.display='';
+    ssidEl.value='Guest-WiFi';
+    wpassEl.value='sample-password';
+    wsecEl.value='WPA';
+    applyWifi();
+  });
   build();
 })();
 </script>

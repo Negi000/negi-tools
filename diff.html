@@ -68,15 +68,21 @@
 </div>
 <div class="row">
 <button id="btn-diff">比較する</button>
-<button class="sub" id="btn-sample">サンプルを入れる</button>
+<button class="sub" id="btn-sample">入力例（価格表）を入れる</button>
+<button class="sub" id="btn-sample2">入力例（文章）を入れる</button>
 <button class="sub" id="btn-copy">結果をコピー</button>
 <button class="sub" id="btn-clear">クリア</button>
 </div>
 <p class="note" id="diff-msg"></p>
 <p class="diff-summary" id="diff-summary"></p>
 <div class="diff-result" id="diff-result"><p style="padding:12px">ここに比較結果が表示されます。</p></div>
+<section>
+<h2>入力例</h2>
+<p class="note">入力例を2つ用意しています。どちらも押した時点で比較まで実行します。「入力例（価格表）を入れる」は果物の価格表（5行→6行）で、バナナの価格変更（150円→180円）とキウイの行追加が、追加・削除の組と追加行として表示されます。「入力例（文章）を入れる」はお知らせ文の推敲前後（4行→4行）で、2行目の書き換えと4行目の日付変更が差分として表示され、変わった単語に色がつきます。</p>
+</section>
 <h2>テキスト比較・差分チェックについて</h2>
 <p class="lead">このツールは、2つのテキストを行ごとに比べて、追加された行・削除された行・変更された行を色で区別して表示します。追加は緑、削除は赤で、変更された行は削除と追加の組で並べて表示し、変わった単語に下線つきの色をつけます。Excelへ転記したデータの照合や、原稿の修正前後の確認に使えます。「行頭・行末の空白を無視する」にチェックを入れると、空白だけの違いは差分として数えません。入力した内容はブラウザの外に出ません。結果はあくまで目安としてお使いください。</p>
+<nav class="rel"><h2>関連ツール</h2><div class="rel-list"><a href="text-format.html">テキスト整形</a><a href="chars.html">文字数カウント</a><a href="lines.html">行の重複削除・並べ替え</a></div></nav>
 </main>
 <script>
 function escapeHtml(s){
@@ -162,6 +168,8 @@ function diffToText(ops){
 }
 var SAMPLE_A = 'りんご 100円\nバナナ 150円\nみかん 200円\nぶどう 300円\nメロン 500円';
 var SAMPLE_B = 'りんご 100円\nバナナ 180円\nみかん 200円\nキウイ 250円\nぶどう 300円\nメロン 500円';
+var SAMPLE2_A = 'いつもご利用ありがとうございます。\n来週の営業時間は通常通りです。\nご不明な点はお問い合わせください。\n次回のお知らせは12月10日の予定です。';
+var SAMPLE2_B = 'いつもご利用ありがとうございます。\n来週は月曜日が臨時休業となります。\nご不明な点はお問い合わせください。\n次回のお知らせは12月17日の予定です。';
 if(typeof document !== 'undefined'){
   var inputA = document.getElementById('diff-a');
   var inputB = document.getElementById('diff-b');
@@ -225,6 +233,14 @@ if(typeof document !== 'undefined'){
     inputB.value = SAMPLE_B;
     render();
   });
+  var sample2Btn = document.getElementById('btn-sample2');
+  if(sample2Btn){
+    sample2Btn.addEventListener('click', function(){
+      inputA.value = SAMPLE2_A;
+      inputB.value = SAMPLE2_B;
+      render();
+    });
+  }
   document.getElementById('btn-clear').addEventListener('click', function(){
     inputA.value = '';
     inputB.value = '';

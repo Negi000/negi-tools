@@ -94,6 +94,11 @@ function initDedupe() {
     document.getElementById('copy').onclick = e => copyText(toCSV(result, delim), e.target);
   };
   document.getElementById('run').onclick = run;
+  var sampleBtn = document.getElementById('sample');
+  if (sampleBtn) sampleBtn.onclick = function () {
+    document.getElementById('in').value = '名前,メールアドレス\n田中,tanaka@example.com\n佐藤,sato@example.com\n田中,tanaka@example.com\n鈴木,suzuki@example.com\n高橋,takahashi@example.com';
+    run();
+  };
   document.getElementById('file').onchange = e => readFile(e.target, t => document.getElementById('in').value = t);
   document.getElementById('colnum').onchange = e => {
     const v = e.target.value;
@@ -106,6 +111,16 @@ function initDedupe() {
 // CSV⇔JSON変換
 function initCsvJson() {
   document.getElementById('file').onchange = e => readFile(e.target, t => document.getElementById('in').value = t);
+  var sampleCsvBtn = document.getElementById('sampleCsv');
+  if (sampleCsvBtn) sampleCsvBtn.onclick = function () {
+    document.getElementById('in').value = '名前,年齢,会員\n田中,30,true\n佐藤,25,false\n鈴木,40,true';
+    document.getElementById('toJson').click();
+  };
+  var sampleJsonBtn = document.getElementById('sampleJson');
+  if (sampleJsonBtn) sampleJsonBtn.onclick = function () {
+    document.getElementById('in').value = '[{"名前":"田中","年齢":30},{"名前":"佐藤","年齢":25}]';
+    document.getElementById('toCsv').click();
+  };
   const typed = v => {
     if (v === '') return '';
     if (/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(v)) return Number(v);
@@ -165,6 +180,8 @@ function jsonErrPos(input, e) {
   return '（' + line + '行目・' + col + '文字目あたり）';
 }
 function initJsonFormat() {
+  const sampleBtn = document.getElementById('sample');
+  if (sampleBtn) sampleBtn.onclick = () => { document.getElementById('in').value = '{"name":"山田太郎","age":30,"skills":["JavaScript","Python"],"address":{"city":"東京","zip":"100-0001"}}'; };
   const parse = () => JSON.parse(document.getElementById('in').value);
   const run = () => {
     const err = document.getElementById('err'); err.textContent = '';
@@ -195,6 +212,8 @@ function initJsonFormat() {
 
 // 行の重複削除・並べ替え
 function initLines() {
+  const sampleBtn = document.getElementById('sample');
+  if (sampleBtn) sampleBtn.onclick = () => { document.getElementById('in').value = 'りんご\nバナナ\nりんご\n\nみかん\nバナナ\nぶどう'; };
   document.getElementById('run').onclick = () => {
     let lines = document.getElementById('in').value.split(/\r?\n/);
     const before = lines.length;

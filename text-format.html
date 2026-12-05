@@ -49,6 +49,11 @@
 <button class="sub" id="btn-download">テキストで保存</button>
 </div>
 <p class="note" id="stat"></p>
+<div class="row"><button id="sampleBasic" class="sub" type="button">入力例（基本整形）を入れる</button><button id="sampleFull" class="sub" type="button">入力例（まとめて整形）を入れる</button></div>
+<section>
+<h2>入力例</h2>
+<p class="note">整形の例を2つ用意しています。どちらも同じサンプル文（全角英数字・半角カタカナ・空行・重複した空白・タブ区切りの行を含む5行）を入れ、押した時点で変換まで実行します。「入力例（基本整形）を入れる」は初期設定（全角英数字→半角と行頭・行末の空白除去だけ）で変換します。「入力例（まとめて整形）を入れる」は半角カタカナ→全角・連続空白を1つに・空行除去・タブをカンマに置換も有効にして変換するので、空行が消えてタブ区切りがカンマ区切りになる違いを確認できます。</p>
+</section>
 <section class="faq">
 <h2>よくある質問</h2>
 <details><summary>全角と半角とは何ですか？</summary><p>全角は日本語の文字と同じ幅の文字（Ａ１あなど）、半角はその半分の幅の文字（A1aなど）です。データ入力では半角にそろえる場面が多くあります。</p></details>
@@ -64,6 +69,7 @@
 <p class="note">Webサイトからのデータ収集を代行しています。取得できるかの確認とサンプル10件は無料です。</p>
 <a href="https://coconala.com/services/4501486" rel="noopener">ココナラで相談する（無料確認つき）</a>
 </div>
+<nav class="rel"><h2>関連ツール</h2><div class="rel-list"><a href="chars.html">文字数カウント</a><a href="diff.html">テキスト比較・差分チェック</a><a href="lines.html">行の重複削除・並べ替え</a></div></nav>
 </main>
 <footer class="site"><a href="index.html">ツール一覧へ</a> ｜ <a href="about.html">このサイトについて・運営者情報</a></footer>
 <script>
@@ -120,6 +126,21 @@ if (typeof document !== 'undefined') {
   document.getElementById('btn-sample').addEventListener('click', function(){
     document.getElementById('in').value = SAMPLE;
   });
+  function applySample(full){
+    document.getElementById('in').value = SAMPLE;
+    document.getElementById('opt-zen2han').checked = true;
+    document.getElementById('opt-han2zen').checked = !!full;
+    document.getElementById('opt-trim').checked = true;
+    document.getElementById('opt-collapse').checked = !!full;
+    document.getElementById('opt-noempty').checked = !!full;
+    document.getElementById('opt-tab2comma').checked = !!full;
+    document.getElementById('opt-newline').value = '';
+    document.getElementById('btn-convert').click();
+  }
+  var sampleBasicBtn = document.getElementById('sampleBasic');
+  if (sampleBasicBtn) sampleBasicBtn.addEventListener('click', function(){ applySample(false); });
+  var sampleFullBtn = document.getElementById('sampleFull');
+  if (sampleFullBtn) sampleFullBtn.addEventListener('click', function(){ applySample(true); });
   document.getElementById('btn-clear').addEventListener('click', function(){
     document.getElementById('in').value = '';
     document.getElementById('out').textContent = '';

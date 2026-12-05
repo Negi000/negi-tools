@@ -44,6 +44,11 @@ label{display:block;margin-top:10px}
 <div class="row">
 <button id="btn-convert">変換して保存する</button>
 </div>
+<div class="row"><button id="sampleUtf8" class="sub" type="button">入力例（UTF-8）を入れる</button><button id="sampleSjis" class="sub" type="button">入力例（Shift_JIS）を入れる</button></div>
+<section>
+<h2>入力例</h2>
+<p class="note">サンプルのCSVを2つ用意しています。「入力例（UTF-8）を入れる」を押すとUTF-8のサンプル（商品コード・商品名・価格の3行）が読み込まれて判定結果とプレビューが表示され、そのまま「変換して保存する」で変換できます。「入力例（Shift_JIS）を入れる」を押すと、同じ内容をShift_JISで作ったサンプルが読み込まれ、判定がShift_JISになることを確認できます。どちらも実際のファイルを選んだ場合と同じ処理を通ります。</p>
+</section>
 <p class="note" id="enc-msg"></p>
 <div class="out enc-result" id="enc-out"></div>
 <p class="enc-sub" id="enc-sub"></p>
@@ -60,7 +65,7 @@ label{display:block;margin-top:10px}
 <details><summary>00123のような先頭のゼロは直りますか？</summary><p>文字コード変換では直りません。先頭のゼロが消えるのは、Excelがその列を数値だと判断して表示するためです。取り込み時に列を文字列として読み込むと防げます。</p></details>
 <details><summary>データはサーバーに送信されますか？</summary><p>送信されません。ファイルはブラウザの中だけで処理されます。</p></details>
 </section>
-<nav class="rel"><h2>関連ツール</h2><div class="rel-list"><a href="csv-dedupe.html">CSV重複削除</a><a href="csv-json.html">CSV⇔JSON変換</a><a href="json-format.html">JSON整形</a><a href="chars.html">文字数カウント</a></div></nav>
+<nav class="rel"><h2>関連ツール</h2><div class="rel-list"><a href="csv-dedupe.html">CSV重複削除</a><a href="csv-json.html">CSV⇔JSON変換</a><a href="charcode.html">文字コード変換（Unicode）</a><a href="text-format.html">テキスト整形</a></div></nav>
 <div class="aff">
 <p class="pr">広告：この欄にはアフィリエイトリンクが含まれます。リンク経由で商品が購入されると、運営者に紹介料が支払われる場合があります。</p>
 <p class="amz">データ整形を体系的に学ぶなら：<a href="https://www.amazon.co.jp/s?k=Excel%20%E5%8F%82%E8%80%83%E6%9B%B8&tag=negi3939-22" rel="sponsored noopener" target="_blank">Excelの参考書を探す（Amazon）</a></p>
@@ -190,6 +195,31 @@ if (typeof document !== 'undefined') {
         prevEl.textContent = res.detected.text.slice(0, 500);
       } catch (e) { msgEl.textContent = e.message; }
     }).catch(function(){ msgEl.textContent = 'ファイルを読み込めませんでした。'; });
+  });
+  function loadSampleFile(file){
+    currentFile = file;
+    var msgEl = document.getElementById('enc-msg');
+    var outEl = document.getElementById('enc-out');
+    var subEl = document.getElementById('enc-sub');
+    var prevEl = document.getElementById('enc-preview');
+    msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = ''; prevEl.textContent = '';
+    currentFile.arrayBuffer().then(function(buf){
+      try {
+        var res = convertBytes(new Uint8Array(buf), document.getElementById('enc-target').value);
+        outEl.textContent = '判定：' + res.detected.label + '（' + currentFile.size + ' バイト）';
+        subEl.textContent = res.detected.reason;
+        prevEl.textContent = res.detected.text.slice(0, 500);
+      } catch (e) { msgEl.textContent = e.message; }
+    }).catch(function(){ msgEl.textContent = 'ファイルを読み込めませんでした。'; });
+  }
+  var sampleText = '商品コード,商品名,価格\r\n00123,りんごジュース,198\r\n00456,国産みかん,350\r\n';
+  var sampleUtf8Btn = document.getElementById('sampleUtf8');
+  if (sampleUtf8Btn) sampleUtf8Btn.addEventListener('click', function(){
+    loadSampleFile(new File([new TextEncoder().encode(sampleText)], 'sample_utf8.csv', {type: 'text/csv'}));
+  });
+  var sampleSjisBtn = document.getElementById('sampleSjis');
+  if (sampleSjisBtn) sampleSjisBtn.addEventListener('click', function(){
+    loadSampleFile(new File([encodeSjis(sampleText).bytes], 'sample_sjis.csv', {type: 'text/csv'}));
   });
   document.getElementById('btn-convert').addEventListener('click', function(){
     var msgEl = document.getElementById('enc-msg');

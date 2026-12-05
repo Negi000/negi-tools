@@ -41,6 +41,11 @@
 <button id="btn-dt">日時から変換</button>
 <button class="sub" id="btn-copy">結果をコピー</button>
 </div>
+<div class="row"><button id="btn-sample-sec" class="sub" type="button">入力例（Unix秒）を入れる</button><button id="btn-sample-dt" class="sub" type="button">入力例（日時）を入れる</button></div>
+<section>
+<h2>入力例</h2>
+<p class="note">入力例を2つ用意しています。どちらも押した時点で変換まで実行します。「入力例（Unix秒）を入れる」はUnix秒 1798158600 を入れ、2026-12-25 09:30:00（金）JST と表示されることを確認できます。「入力例（日時）を入れる」は日時 2027-01-01 00:00:00（日本時間）を入れ、Unix秒 1798729200・Unixミリ秒 1798729200000 になることを確認できます。</p>
+</section>
 <p class="note" id="err"></p>
 <div class="out" id="out"></div>
 <section class="faq">
@@ -49,6 +54,7 @@
 <details><summary>日時はどこの時間で表示されますか？</summary><p>日本時間（JST、UTC+9）で表示します。UTCの表示（ISO 8601）もあわせて出します。</p></details>
 <details><summary>入力した時刻はサーバーに送られますか？</summary><p>送られません。すべての処理はあなたのブラウザの中で行われ、入力した時刻が外部に出ることはありません。</p></details>
 </section>
+<nav class="rel"><h2>関連ツール</h2><div class="rel-list"><a href="days.html">日数計算</a><a href="age.html">年齢計算</a><a href="json-format.html">JSON整形・検証</a></div></nav>
 <div class="aff">
 <p class="pr">広告：この欄にはアフィリエイトリンクが含まれます。リンク経由で商品が購入されると、運営者に紹介料が支払われる場合があります。</p>
 <script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="4c2fb9c2.c3e2b140.4c2fb9c3.cbd16d01";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="468x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1794406617185";</script><script type="text/javascript" src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106"></script>
@@ -131,6 +137,20 @@ if (typeof document !== 'undefined') {
     document.getElementById('input-ts').value = String(Math.floor(now / 1000));
     showMs(now);
   });
+  var sampleSecBtn = document.getElementById('btn-sample-sec');
+  if (sampleSecBtn) {
+    sampleSecBtn.addEventListener('click', function(){
+      document.getElementById('input-ts').value = '1798158600';
+      try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'sec')); } catch (e) { fail(e); }
+    });
+  }
+  var sampleDtBtn = document.getElementById('btn-sample-dt');
+  if (sampleDtBtn) {
+    sampleDtBtn.addEventListener('click', function(){
+      document.getElementById('input-dt').value = '2027-01-01 00:00:00';
+      try { showMs(parseDateTimeText(document.getElementById('input-dt').value)); } catch (e) { fail(e); }
+    });
+  }
   document.getElementById('btn-copy').addEventListener('click', function(){
     var text = document.getElementById('out').textContent;
     if (!text) return;

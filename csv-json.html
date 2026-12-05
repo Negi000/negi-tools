@@ -31,6 +31,7 @@
 <div class="row"><label>ファイルから読み込む <input type="file" id="file" accept=".csv,.json,.txt"></label></div>
 <div class="row"><label>区切り文字 <select id="delim"><option value=",">カンマ</option><option value="tab">タブ</option><option value=";">セミコロン</option></select></label><label><input type="checkbox" id="types"> 数値・true/false・nullを型として出力（CSV→JSON）</label></div>
 <textarea id="in" placeholder="CSVまたはJSONを貼り付けてください"></textarea>
+<div class="row"><button id="sampleCsv" class="sub">入力例（CSV）を入れる</button><button id="sampleJson" class="sub">入力例（JSON）を入れる</button></div>
 <div class="row">
 <button id="toJson">CSV → JSON</button>
 <button id="toCsv">JSON → CSV</button>
@@ -39,6 +40,11 @@
 </div>
 <p class="err" id="err"></p>
 <div class="out" id="out"></div>
+<section>
+<h2>入力例</h2>
+<p class="note">名前・年齢・会員の3列、3件のCSV例と、名前・年齢の2件のJSON例を用意しています。「入力例（CSV）を入れる」を押すとCSVが入ってJSONへ変換され、「入力例（JSON）を入れる」を押すとJSONが入ってCSVへ変換されます。</p>
+<div class="out">[{"名前": "田中", "年齢": "30", "会員": "true"}, {"名前": "佐藤", "年齢": "25", "会員": "false"}, {"名前": "鈴木", "年齢": "40", "会員": "true"}]（CSV例を変換した結果の要約）</div>
+</section>
 <h2>仕様</h2>
 <p>CSV→JSONでは1行目を見出しとして、各行をオブジェクトにします。JSON→CSVでは、オブジェクトの配列（[{...}, {...}]）を受け付け、キーの和集合を見出しにします。「数値・true/false・nullを型として出力」を有効にすると、CSVの値のうち数値として読めるものは文字列ではなく数値としてJSONに出力されます。電話番号のような先頭が0の値は、文字列のまま保持されます。</p>
 <section class="faq">

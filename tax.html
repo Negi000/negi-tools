@@ -34,7 +34,13 @@
 <label>計算 <select id="mode"><option value="excl">税抜 → 税込</option><option value="incl">税込 → 税抜</option></select></label>
 <label>端数処理 <select id="round"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></label>
 </div>
+<div class="row"><button id="sample" class="sub">入力例を入れる</button></div>
 <div class="out" id="out"></div>
+<section>
+<h2>入力例</h2>
+<p class="note">税抜1,980円に税率10%を適用する例です。「入力例を入れる」を押すとこの値が入り、税込価格と消費税額がその場で表示されます（端数処理は切り捨て）。</p>
+<div class="out">金額：1,980円／税率：10%／計算：税抜 → 税込 → 税込価格：2,178円（うち消費税 198円）</div>
+</section>
 <section class="faq">
 <h2>よくある質問</h2>
 <details><summary>消費税額の端数処理はどうなっていますか？</summary><p>端数処理は「端数処理」の欄で切り捨て・四捨五入・切り上げから選べます（初期設定は切り捨て）。請求書単位の計算では、適格請求書（インボイス）のルールにより、1枚の請求書につき税率ごとに1回の端数処理を行うのが原則です。正式な請求書の作成時は、そちらのルールで再確認してください。</p></details>
