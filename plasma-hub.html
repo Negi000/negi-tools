@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>プラズマ・太陽風計算ハブ｜デバイ長・ジャイロ半径・アルヴェーン速度・プラズマベータの計算8件</title>
+<title>プラズマ・太陽風計算ハブ｜デバイ長・ジャイロ半径・アルヴェーン速度・プラズマベータなど8件の無料計算ツール</title>
 <meta name="description" content="デバイ長、ジャイロ半径、イオン音波、クーロン衝突、太陽風動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルまで、プラズマと太陽風の計算8件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
+<link rel="canonical" href="https://tool.negi-lab.com/plasma-hub.html">
+<meta property="og:title" content="プラズマ・太陽風計算ハブ｜デバイ長・ジャイロ半径・アルヴェーン速度・プラズマベータなど8件の無料計算ツール">
+<meta property="og:description" content="デバイ長、ジャイロ半径、イオン音波、クーロン衝突、太陽風動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルまで、プラズマと太陽風の計算8件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tool.negi-lab.com/plasma-hub.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"プラズマ・太陽風計算ハブ｜デバイ長・ジャイロ半径・アルヴェーン速度・プラズマベータなど8件の無料計算ツール","url":"https://tool.negi-lab.com/plasma-hub.html","description":"デバイ長、ジャイロ半径、イオン音波、クーロン衝突、太陽風動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルまで、プラズマと太陽風の計算8件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。","inLanguage":"ja"}
+</script>
 <link rel="stylesheet" href="style.css">
 <style>
 
@@ -110,11 +119,26 @@ label{display:block;margin-top:10px}
 <p class="note" id="db-msg"></p>
 <div class="row">
 <button id="btn-calc-debye-length">計算する</button>
+<button class="sub" id="btn-sample1-debye-length">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-debye-length">入力例2を入れる</button>
 <button class="sub" id="btn-copy-debye-length">結果をコピー</button>
 </div>
 <p class="note" id="db-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">デバイ長は λ<sub>D</sub>＝√（ε<sub>0</sub>×k×T÷（n×e²）） です。既定例では約9.76 mになります。電子プラズマ周波数は （1÷2π）×√（n×e²÷（ε<sub>0</sub>×m<sub>e</sub>）） で約20.1 kHz、陽子プラズマ周波数は質量比の平方根だけ小さく約469 Hzです。デバイ球内の粒子数は （4/3）×π×n×λ<sub>D</sub>³ で、既定例では約1.95×10<sup>10</sup>個です。温度は電子と陽子で共通とみなす近似です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、数密度5個/cm³・温度100000Kが入って計算まで実行します。デバイ長は約9.7593 mで、典型的な太陽風の範囲です。「入力例2を入れる」を押すと、数密度20個/cm³・温度100000Kが入って計算まで実行します。デバイ長は約4.8797 mで、密度が4倍になるとデバイ長は1/2になり、プラズマ周波数は2倍になります。</p>
+<div class="out">入力例1: デバイ長：約9.7593 m（約975.93 cm）
+電子プラズマ周波数：約2.0077e+4 Hz／陽子プラズマ周波数：約468.54 Hz
+デバイ球内の粒子数：約1.9468e+10 個
+温度：1.0000e+5 K（約8.6173 eV）／数密度：5.0000 個/cm³
+入力例2: デバイ長：約4.8797 m（約487.97 cm）
+電子プラズマ周波数：約4.0154e+4 Hz／陽子プラズマ周波数：約937.07 Hz
+デバイ球内の粒子数：約9.7340e+9 個
+温度：1.0000e+5 K（約8.6173 eV）／数密度：20.0000 個/cm³</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="gyroradius" data-search="ジャイロ半径計算 gyroradius ラーマー半径 ジャイロ サイクロトロン">
@@ -123,19 +147,36 @@ label{display:block;margin-top:10px}
 <h2>ジャイロ半径計算</h2>
 <p class="lead">磁場の強さと温度から、電子と陽子のジャイロ半径（ラーマー半径）とサイクロトロン周波数を計算します。既定値は磁場5 nT・温度100,000 Kの典型的な太陽風の例です。処理はブラウザ内で行われます。</p>
 <label for="gr-field">磁場 B（nT、0より大きく1,000,000以下）</label>
-<input type="text" id="gr-field" value="5">
+<input type="text" inputmode="decimal" id="gr-field" value="5">
 <label for="gr-temp">温度 T（K、0より大きく1,000,000,000以下）</label>
-<input type="text" id="gr-temp" value="100000">
+<input type="text" inputmode="decimal" id="gr-temp" value="100000">
 <div class="out gr-result" id="gr-out"></div>
 <p class="gr-sub" id="gr-sub"></p>
 <p class="note" id="gr-msg"></p>
 <div class="row">
 <button id="btn-calc-gyroradius">計算する</button>
+<button class="sub" id="btn-sample1-gyroradius">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-gyroradius">入力例2を入れる</button>
 <button class="sub" id="btn-copy-gyroradius">結果をコピー</button>
 </div>
 <p class="note" id="gr-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">ジャイロ半径は r＝√（m×k×T）÷（e×B） です。熱速度 v<sub>th</sub>＝√（k×T÷m） を使う形で、既定例では電子で約1.40 km、陽子で約59.99 kmになります。サイクロトロン周波数は f＝e×B÷（2π×m） で、電子で約139.96 Hz、陽子で約0.0762 Hzです。陽子のジャイロ半径が電子より大きいのは、質量比の平方根（約42.85倍）のためです。電子と陽子で温度は共通とみなす近似です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、磁場5nT・温度100000Kが入って計算まで実行します。電子ジャイロ半径は約1.3999 km、陽子ジャイロ半径は約59.9874 kmで、典型的な太陽風の範囲です。「入力例2を入れる」を押すと、磁場20nT・温度100000Kが入って計算まで実行します。電子ジャイロ半径は約0.349982 kmで、磁場が4倍になるとジャイロ半径は1/4になり、サイクロトロン周波数は4倍になります。</p>
+<div class="out">入力例1: 電子ジャイロ半径：約1,399.93 m（約1.3999 km）
+陽子ジャイロ半径：約5.9987e+4 m（約59.9874 km）
+電子サイクロトロン周波数：約139.96 Hz／陽子サイクロトロン周波数：約0.076226 Hz
+電子熱速度：約1.2311e+6 m/s／陽子熱速度：約2.8730e+4 m/s
+磁場：5.0000 nT／温度：1.0000e+5 K
+入力例2: 電子ジャイロ半径：約349.98 m（約0.349982 km）
+陽子ジャイロ半径：約1.4997e+4 m（約14.9969 km）
+電子サイクロトロン周波数：約559.85 Hz／陽子サイクロトロン周波数：約0.304904 Hz
+電子熱速度：約1.2311e+6 m/s／陽子熱速度：約2.8730e+4 m/s
+磁場：20.0000 nT／温度：1.0000e+5 K</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="ion-acoustic" data-search="イオン音波速度計算 ion-acoustic イオン音波 音波速度">
@@ -154,11 +195,26 @@ label{display:block;margin-top:10px}
 <p class="note" id="ia-msg"></p>
 <div class="row">
 <button id="btn-calc-ion-acoustic">計算する</button>
+<button class="sub" id="btn-sample1-ion-acoustic">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-ion-acoustic">入力例2を入れる</button>
 <button class="sub" id="btn-copy-ion-acoustic">結果をコピー</button>
 </div>
 <p class="note" id="ia-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">イオン音波速度は c<sub>s</sub>＝√（k×（T<sub>e</sub>＋3×T<sub>i</sub>）÷m<sub>i</sub>）で計算します（電子は等温、イオンは1次元断熱を仮定）。既定例では約57.5 km/sになります。電子温度のみの近似 √（k×T<sub>e</sub>÷m<sub>i</sub>）では約28.7 km/sです。イオン音波は、プラズマ中のイオン密度のゆらぎが伝わる速さで、衝撃波やシースの議論で基準になる速度です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、電子温度100000K・イオン温度100000K・イオン質量1（陽子質量単位）が入って計算まで実行します。イオン音波速度は約57.4609 km/sで、典型的な太陽風の例です。「入力例2を入れる」を押すと、電子温度100000K・イオン温度0K・イオン質量1が入って計算まで実行します。イオン音波速度は約28.7305 km/sで、電子温度のみの近似と一致します。イオン温度が0の場合、電子温度が4倍になると速度は2倍になります。</p>
+<div class="out">入力例1: イオン音波速度：約5.7461e+4 m/s（約57.4609 km/s）
+電子温度のみの近似：約2.8730e+4 m/s（約28.7305 km/s）
+イオン熱速度：約2.8730e+4 m/s／イオン音波速度÷イオン熱速度：約2.0000
+電子温度：1.0000e+5 K／イオン温度：1.0000e+5 K／イオン質量：1.0000（陽子質量単位）
+入力例2: イオン音波速度：約2.8730e+4 m/s（約28.7305 km/s）
+電子温度のみの近似：約2.8730e+4 m/s（約28.7305 km/s）
+イオン熱速度：約0 m/s
+電子温度：1.0000e+5 K／イオン温度：0 K／イオン質量：1.0000（陽子質量単位）</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="coulomb-collision" data-search="クーロン衝突周波数計算 coulomb-collision クーロン 衝突周波数 平均自由行程">
@@ -179,11 +235,28 @@ label{display:block;margin-top:10px}
 <p class="note" id="cf-msg"></p>
 <div class="row">
 <button id="btn-calc-coulomb-collision">計算する</button>
+<button class="sub" id="btn-sample1-coulomb-collision">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-coulomb-collision">入力例2を入れる</button>
 <button class="sub" id="btn-copy-coulomb-collision">結果をコピー</button>
 </div>
 <p class="note" id="cf-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">電子・イオン衝突周波数は NRLプラズマ処方の近似式 ν<sub>ei</sub>＝2.91×10<sup>-6</sup>×Z×n×lnΛ÷T<sub>eV</sub><sup>1.5</sup>（/s）で計算します。温度は 1 eV＝11,604.518 K で換算します。既定例では ν<sub>ei</sub> は約1.15×10<sup>-5</sup> /s、衝突時間は約24.1時間、電子の平均自由行程（熱速度÷衝突周波数）は約0.72 AUになり、太陽風がほぼ無衝突であることが分かります。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、数密度5個/cm³・温度100000K・電荷数Z 1・クーロン対数lnΛ 20が入って計算まで実行します。電子・イオン衝突周波数は約1.1504e-5 /sで、典型的な太陽風の例です。「入力例2を入れる」を押すと、数密度20個/cm³・温度100000K・電荷数Z 1・クーロン対数lnΛ 20が入って計算まで実行します。電子・イオン衝突周波数は約4.6014e-5 /sで、密度が4倍になると衝突周波数は4倍になります。</p>
+<div class="out">入力例1: 電子・イオン衝突周波数：約1.1504e-5 /s
+衝突時間：約8.6929e+4 s（約24.1470 時間）
+電子の平均自由行程：約1.0702e+11 m（約0.715382 AU）
+電子熱速度：約1.2311e+6 m/s／温度：8.6173 eV
+数密度：5.0000 個/cm³／温度：1.0000e+5 K／Z：1.0000／lnΛ：20.0000
+入力例2: 電子・イオン衝突周波数：約4.6014e-5 /s
+衝突時間：約2.1732e+4 s（約6.0368 時間）
+電子の平均自由行程：約2.6755e+10 m（約0.178846 AU）
+電子熱速度：約1.2311e+6 m/s／温度：8.6173 eV
+数密度：20.0000 個/cm³／温度：1.0000e+5 K／Z：1.0000／lnΛ：20.0000</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <h2 class="hub-group-h">太陽風のマクロ量（3）</h2>
@@ -211,11 +284,28 @@ label{display:block;margin-top:10px}
 <p class="note" id="sw-msg"></p>
 <div class="row">
 <button id="btn-calc-solar-wind">計算する</button>
+<button class="sub" id="btn-sample1-solar-wind">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-solar-wind">入力例2を入れる</button>
 <button class="sub" id="btn-copy-solar-wind">結果をコピー</button>
 </div>
 <p class="note" id="sw-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">質量密度は ρ＝n×m<sub>p</sub>（陽子質量 m<sub>p</sub>＝1.6726×10^-27 kg）で、動圧は P＝ρ×v² です。密度5個/cm³・速度400 km/sの既定例では ρ は約8.363×10^-21 kg/m³、動圧は約1.338×10^-9 Pa（約1.338 nPa）です。地球付近の太陽風の動圧は通常1〜2 nPa程度で、この圧力が地球磁気圏を押す力の目安になります。粒子フラックスは n×v、運動エネルギーフラックスは ρ×v³÷2、陽子1個の運動エネルギーは m<sub>p</sub>×v²÷2（既定例で約835 eV）です。電子やヘリウムイオン（アルファ粒子）の寄与は含まない、陽子のみの近似です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、陽子数密度5個/cm³・流速400km/sが入って計算まで実行します。動圧は約1.3381 nPaで、典型的な太陽風の例です。「入力例2を入れる」を押すと、陽子数密度5個/cm³・流速800km/sが入って計算まで実行します。動圧は約5.3524 nPaで、流速が2倍になると動圧は4倍、運動エネルギーフラックスは8倍になります。</p>
+<div class="out">入力例1: 質量密度：約8.3631e-21 kg/m³／動圧：約1.3381e-9 Pa（約1.3381 nPa）
+粒子フラックス：約2.0000e+12 個/(m²・s)（約2.0000e+8 個/(cm²・s)）
+運動エネルギーフラックス：約2.6762e-4 W/m²
+陽子1個の運動エネルギー：約835.17 eV
+数密度：5.0000 個/cm³／流速：400.00 km/s
+入力例2: 質量密度：約8.3631e-21 kg/m³／動圧：約5.3524e-9 Pa（約5.3524 nPa）
+粒子フラックス：約4.0000e+12 個/(m²・s)（約4.0000e+8 個/(cm²・s)）
+運動エネルギーフラックス：約2.1410e-3 W/m²
+陽子1個の運動エネルギー：約3,340.70 eV
+数密度：5.0000 個/cm³／流速：800.00 km/s</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="alfven" data-search="アルヴェーン速度・マッハ数計算 alfven アルヴェーン Alfvén マッハ 磁気圧">
@@ -234,11 +324,28 @@ label{display:block;margin-top:10px}
 <p class="note" id="av-msg"></p>
 <div class="row">
 <button id="btn-calc-alfven">計算する</button>
+<button class="sub" id="btn-sample1-alfven">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-alfven">入力例2を入れる</button>
 <button class="sub" id="btn-copy-alfven">結果をコピー</button>
 </div>
 <p class="note" id="av-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">アルヴェーン速度は v<sub>A</sub>＝B÷√(μ<sub>0</sub>×ρ) で、質量密度 ρ は陽子数密度×陽子質量（1.6726×10^-27 kg）、μ<sub>0</sub> は真空の透磁率です。既定例では v<sub>A</sub> は約48.8 km/s、流速400 km/sとの比であるアルヴェーン・マッハ数は約8.2で、太陽風が超アルヴェーン的であることを示します。磁気圧は B²÷(2×μ<sub>0</sub>)（既定例で約0.00995 nPa）で、動圧（約1.338 nPa）よりずっと小さいのが通常です。陽子のジャイロ周波数は q×B÷(2π×m<sub>p</sub>)（既定例で約0.0762 Hz、周期約13.1秒）です。電子やヘリウムイオンの寄与は含まない、陽子のみの近似です。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、陽子数密度5個/cm³・流速400 km/s・磁場5 nTが入って計算まで実行します。アルヴェーン速度は約48.7732 km/s、アルヴェーン・マッハ数は約8.2012で、典型的な超アルヴェーン的な太陽風の範囲です。「入力例2を入れる」を押すと、陽子数密度1個/cm³・流速300 km/s・磁場10 nTが入って計算まで実行します。アルヴェーン速度は約218.12 km/s、アルヴェーン・マッハ数は約1.3754で、1に近い範囲です。</p>
+<div class="out">入力例1: アルヴェーン速度：約48.7732 km/s／アルヴェーン・マッハ数：約8.2012
+磁気圧：約9.9472e-3 nPa／動圧：約1.3381 nPa（動圧÷磁気圧：約134.52）
+陽子のジャイロ周波数：約0.076226 Hz（周期：約13.1189 秒）
+質量密度：約8.3631e-21 kg/m³
+数密度：5.0000 個/cm³／流速：400.00 km/s／磁場：5.0000 nT
+入力例2: アルヴェーン速度：約218.12 km/s／アルヴェーン・マッハ数：約1.3754
+磁気圧：約0.039789 nPa／動圧：約0.150536 nPa（動圧÷磁気圧：約3.7834）
+陽子のジャイロ周波数：約0.152452 Hz（周期：約6.5594 秒）
+質量密度：約1.6726e-21 kg/m³
+数密度：1.0000 個/cm³／流速：300.00 km/s／磁場：10.0000 nT</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <section class="hub-panel" id="plasma-beta" data-search="プラズマベータ計算 plasma-beta ベータ β 圧力バランス">
@@ -257,11 +364,28 @@ label{display:block;margin-top:10px}
 <p class="note" id="pb-msg"></p>
 <div class="row">
 <button id="btn-calc-plasma-beta">計算する</button>
+<button class="sub" id="btn-sample1-plasma-beta">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-plasma-beta">入力例2を入れる</button>
 <button class="sub" id="btn-copy-plasma-beta">結果をコピー</button>
 </div>
 <p class="note" id="pb-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">プラズマベータは熱圧と磁気圧の比で、ベータ＝2×μ<sub>0</sub>×n×k×T÷B² です。熱圧は n×k×T（既定例で約0.00690 nPa）、磁気圧は B²÷(2×μ<sub>0</sub>)（既定例で約0.00995 nPa）で、ベータは約0.694になります。陽子の熱速度は √(k×T÷m<sub>p</sub>)（既定例で約28.7 km/s）、音速は断熱指数5/3で √(5/3×k×T÷m<sub>p</sub>)（約37.1 km/s）です。温度のeV換算は k×T÷e（既定例で約8.62 eV）です。電子の熱圧は含まない、陽子のみの近似です。電子も同じ温度・密度で含めると熱圧とベータは2倍になります。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、陽子数密度5個/cm³・陽子温度100000K・磁場5nTが入って計算まで実行します。プラズマベータは約0.693990で、典型的な太陽風の範囲です。「入力例2を入れる」を押すと、陽子数密度5個/cm³・陽子温度100000K・磁場10nTが入って計算まで実行します。プラズマベータは約0.173497で、磁場が2倍になると磁気圧は4倍になり、ベータは1/4になります。</p>
+<div class="out">入力例1: プラズマベータ：約0.693990
+熱圧：約6.9032e-3 nPa／磁気圧：約9.9472e-3 nPa
+陽子の熱速度：約28.7305 km/s／音速：約37.0909 km/s
+温度：1.0000e+5 K（約8.6173 eV）
+数密度：5.0000 個/cm³／磁場：5.0000 nT
+入力例2: プラズマベータ：約0.173497
+熱圧：約6.9032e-3 nPa／磁気圧：約0.039789 nPa
+陽子の熱速度：約28.7305 km/s／音速：約37.0909 km/s
+温度：1.0000e+5 K（約8.6173 eV）
+数密度：5.0000 個/cm³／磁場：10.0000 nT</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 <h2 class="hub-group-h">放射圧の応用（1）</h2>
@@ -271,23 +395,40 @@ label{display:block;margin-top:10px}
 <h2>ソーラーセイル加速度計算</h2>
 <p class="lead">太陽光の放射圧で帆が受ける力、加速度、1日・1年あたりの速度増加を計算します。既定値は距離1 AU・帆面積100 m²・質量10 kg・反射率1（完全反射）の例です。処理はブラウザ内で行われます。</p>
 <label for="ss-distance">太陽からの距離 r（AU、0.01以上100以下）</label>
-<input type="text" id="ss-distance" value="1">
+<input type="text" id="ss-distance" value="1" inputmode="decimal">
 <label for="ss-area">帆面積 A（m²、0より大きく100,000,000以下）</label>
-<input type="text" id="ss-area" value="100">
+<input type="text" id="ss-area" value="100" inputmode="decimal">
 <label for="ss-mass">機体の総質量 m（kg、0より大きく1,000,000以下）</label>
-<input type="text" id="ss-mass" value="10">
+<input type="text" id="ss-mass" value="10" inputmode="decimal">
 <label for="ss-reflectivity">反射率 η（0以上1以下、0＝完全吸収・1＝完全反射）</label>
-<input type="text" id="ss-reflectivity" value="1">
+<input type="text" id="ss-reflectivity" value="1" inputmode="decimal">
 <div class="out ss-result" id="ss-out"></div>
 <p class="ss-sub" id="ss-sub"></p>
 <p class="note" id="ss-msg"></p>
 <div class="row">
 <button id="btn-calc-solar-sail">計算する</button>
+<button class="sub" id="btn-sample1-solar-sail">入力例1を入れる</button>
+<button class="sub" id="btn-sample2-solar-sail">入力例2を入れる</button>
 <button class="sub" id="btn-copy-solar-sail">結果をコピー</button>
 </div>
 <p class="note" id="ss-copymsg"></p>
 <h2>計算の仕組み</h2>
 <p class="lead">太陽光の強度は距離の2乗で弱くなります。1 AUでの太陽定数を1,361 W/m²として、強度 I＝1,361÷r² です。放射圧は P＝I÷c×（1＋η）で、1 AU・完全反射（η＝1）では約9.08×10^-6 Paです。放射力は F＝P×A、加速度は a＝F÷m です。既定例では放射力は約9.08×10^-4 N、加速度は約9.08×10^-5 m/s²（約0.0908 mm/s²）で、小さいながらも休みなく働くため、1日で約7.84 m/s、1年で約2,865 m/sの速度増加になります。距離が半分になると強度と加速度は4倍になります。帆が太陽に対して傾いている場合や、太陽重力の影響は含みません。</p>
+<section>
+<h2>入力例</h2>
+<p class="note">「入力例1を入れる」を押すと、距離1 AU・帆面積100 m²・質量10 kg・反射率1が入って計算まで実行します。加速度は約9.0796e-5 m/s²です。「入力例2を入れる」を押すと、距離0.5 AU・帆面積1,000 m²・質量50 kg・反射率0.9が入って計算まで実行します。加速度は約6.9005e-4 m/s²です。</p>
+<div class="out">入力例1: 太陽光の強度：約1,361.00 W/m²／放射圧：約9.0796e-6 Pa
+放射力：約9.0796e-4 N
+加速度：約9.0796e-5 m/s²（約0.090796 mm/s²）
+速度増加：1日あたり約7.8448 m/s／1年あたり約2,865.31 m/s
+距離：1.0000 AU／帆面積：100.00 m²／質量：10.0000 kg／反射率：1.0000
+入力例2: 太陽光の強度：約5,444.00 W/m²／放射圧：約3.4503e-5 Pa
+放射力：約0.034503 N
+加速度：約6.9005e-4 m/s²（約0.690051 mm/s²）
+速度増加：1日あたり約59.6204 m/s／1年あたり約2.1776e+4 m/s
+距離：0.500000 AU／帆面積：1,000.00 m²／質量：50.0000 kg／反射率：0.900000</div>
+</section>
+<nav class="rel">
 </div>
 </section>
 </main>
@@ -466,6 +607,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-debye-length').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-debye-length');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('db-density').value = '5'; document.getElementById('db-temp').value = '100000'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-debye-length');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('db-density').value = '20'; document.getElementById('db-temp').value = '100000'; run(); }); }
   document.getElementById('btn-copy-debye-length').addEventListener('click', function(){
     var msg = document.getElementById('db-copymsg');
     var text = document.getElementById('db-out').textContent;
@@ -561,6 +706,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-gyroradius').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-gyroradius');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('gr-field').value = '5'; document.getElementById('gr-temp').value = '100000'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-gyroradius');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('gr-field').value = '20'; document.getElementById('gr-temp').value = '100000'; run(); }); }
   document.getElementById('btn-copy-gyroradius').addEventListener('click', function(){
     var msg = document.getElementById('gr-copymsg');
     var text = document.getElementById('gr-out').textContent;
@@ -652,6 +801,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-ion-acoustic').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-ion-acoustic');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('ia-te').value = '100000'; document.getElementById('ia-ti').value = '100000'; document.getElementById('ia-mass').value = '1'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-ion-acoustic');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('ia-te').value = '100000'; document.getElementById('ia-ti').value = '0'; document.getElementById('ia-mass').value = '1'; run(); }); }
   document.getElementById('btn-copy-ion-acoustic').addEventListener('click', function(){
     var msg = document.getElementById('ia-copymsg');
     var text = document.getElementById('ia-out').textContent;
@@ -747,6 +900,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-coulomb-collision').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-coulomb-collision');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('cf-density').value = '5'; document.getElementById('cf-temp').value = '100000'; document.getElementById('cf-z').value = '1'; document.getElementById('cf-lnlambda').value = '20'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-coulomb-collision');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('cf-density').value = '20'; document.getElementById('cf-temp').value = '100000'; document.getElementById('cf-z').value = '1'; document.getElementById('cf-lnlambda').value = '20'; run(); }); }
   document.getElementById('btn-copy-coulomb-collision').addEventListener('click', function(){
     var msg = document.getElementById('cf-copymsg');
     var text = document.getElementById('cf-out').textContent;
@@ -841,6 +998,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-solar-wind').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-solar-wind');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('sw-density').value = '5'; document.getElementById('sw-velocity').value = '400'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-solar-wind');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('sw-density').value = '5'; document.getElementById('sw-velocity').value = '800'; run(); }); }
   document.getElementById('btn-copy-solar-wind').addEventListener('click', function(){
     var msg = document.getElementById('sw-copymsg');
     var text = document.getElementById('sw-out').textContent;
@@ -938,6 +1099,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-alfven').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-alfven');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('av-density').value = '5'; document.getElementById('av-velocity').value = '400'; document.getElementById('av-field').value = '5'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-alfven');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('av-density').value = '1'; document.getElementById('av-velocity').value = '300'; document.getElementById('av-field').value = '10'; run(); }); }
   document.getElementById('btn-copy-alfven').addEventListener('click', function(){
     var msg = document.getElementById('av-copymsg');
     var text = document.getElementById('av-out').textContent;
@@ -1035,6 +1200,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-plasma-beta').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-plasma-beta');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('pb-density').value = '5'; document.getElementById('pb-temp').value = '100000'; document.getElementById('pb-field').value = '5'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-plasma-beta');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('pb-density').value = '5'; document.getElementById('pb-temp').value = '100000'; document.getElementById('pb-field').value = '10'; run(); }); }
   document.getElementById('btn-copy-plasma-beta').addEventListener('click', function(){
     var msg = document.getElementById('pb-copymsg');
     var text = document.getElementById('pb-out').textContent;
@@ -1129,6 +1298,10 @@ if (typeof document !== 'undefined') {
     }
   }
   document.getElementById('btn-calc-solar-sail').addEventListener('click', run);
+  var btnSample1 = document.getElementById('btn-sample1-solar-sail');
+  if (btnSample1) { btnSample1.addEventListener('click', function(){ document.getElementById('ss-distance').value = '1'; document.getElementById('ss-area').value = '100'; document.getElementById('ss-mass').value = '10'; document.getElementById('ss-reflectivity').value = '1'; run(); }); }
+  var btnSample2 = document.getElementById('btn-sample2-solar-sail');
+  if (btnSample2) { btnSample2.addEventListener('click', function(){ document.getElementById('ss-distance').value = '0.5'; document.getElementById('ss-area').value = '1000'; document.getElementById('ss-mass').value = '50'; document.getElementById('ss-reflectivity').value = '0.9'; run(); }); }
   document.getElementById('btn-copy-solar-sail').addEventListener('click', function(){
     var msg = document.getElementById('ss-copymsg');
     var text = document.getElementById('ss-out').textContent;
