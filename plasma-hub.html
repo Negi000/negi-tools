@@ -14,7 +14,19 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"プラズマ・太陽風計算ハブ｜デバイ長・ジャイロ半径・アルヴェーン速度・プラズマベータなど8件の無料計算ツール","url":"https://tool.negi-lab.com/plasma-hub.html","description":"デバイ長、ジャイロ半径、イオン音波、クーロン衝突、太陽風動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルまで、プラズマと太陽風の計算8件を1ページに集めた無料ハブ。入力はブラウザ内で処理されます。","inLanguage":"ja"}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"このハブでは何が計算できますか？","acceptedAnswer":{"@type":"Answer","text":"デバイ長、ジャイロ半径、イオン音波速度、クーロン衝突、太陽風の動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルの放射圧の8件を、1ページで計算できます。"}},{"@type":"Question","name":"太陽風の典型値はいくつですか？","acceptedAnswer":{"@type":"Answer","text":"共有入力の初期値は、数密度 n＝5個/cm³、代表温度 T＝100,000 K、磁場 B＝5 nT です。これは地球近傍の太陽風の典型的な目安で、全パネルの既定値がこの条件で一致しています。"}},{"@type":"Question","name":"共有入力とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"数密度・代表温度・磁場を一度入力すると、関係する複数のパネルへまとめて反映できる仕組みです。各パネルで個別に書き換えた値は上書きされず、範囲外の値は理由を表示して反映しません。"}},{"@type":"Question","name":"入力した値は送信されますか？","acceptedAnswer":{"@type":"Answer","text":"送信されません。計算はすべてブラウザ内で処理され、登録も不要です。"}},{"@type":"Question","name":"特定の計算だけを開く方法はありますか？","acceptedAnswer":{"@type":"Answer","text":"あります。各パネルにはアンカーURLがあります。たとえばデバイ長は plasma-hub.html#debye-length で直接開けます。ページ上部の検索欄でパネルを絞り込むこともできます。"}}]}
+</script>
 <link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1835873052239386" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGBHNX3CXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NGBHNX3CXJ');
+</script>
 <style>
 
 .hub-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px 20px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:84px}
@@ -26,6 +38,9 @@
 .hub-shared{border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
 .hub-shared label{display:block;margin-top:8px}
 .hub-shared button{margin:10px 8px 0 0}
+.hub-related{border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
+.hub-related ul{margin:8px 0;padding-left:20px}
+.hub-related li{margin:6px 0}
 
 /* debye-length */
 .db-result{font-size:15px;margin:6px 0;white-space:pre-line}
@@ -431,7 +446,28 @@ label{display:block;margin-top:10px}
 <nav class="rel">
 </div>
 </section>
+<section class="hub-faq" aria-label="よくある質問">
+<h2>よくある質問</h2>
+<h3>このハブでは何が計算できますか？</h3>
+<p>デバイ長、ジャイロ半径、イオン音波速度、クーロン衝突、太陽風の動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルの放射圧の8件を、1ページで計算できます。</p>
+<h3>太陽風の典型値はいくつですか？</h3>
+<p>共有入力の初期値は、数密度 n＝5個/cm³、代表温度 T＝100,000 K、磁場 B＝5 nT です。これは地球近傍の太陽風の典型的な目安で、全パネルの既定値がこの条件で一致しています。</p>
+<h3>共有入力とは何ですか？</h3>
+<p>数密度・代表温度・磁場を一度入力すると、関係する複数のパネルへまとめて反映できる仕組みです。各パネルで個別に書き換えた値は上書きされず、範囲外の値は理由を表示して反映しません。</p>
+<h3>入力した値は送信されますか？</h3>
+<p>送信されません。計算はすべてブラウザ内で処理され、登録も不要です。</p>
+<h3>特定の計算だけを開く方法はありますか？</h3>
+<p>あります。各パネルにはアンカーURLがあります。たとえばデバイ長は plasma-hub.html#debye-length で直接開けます。ページ上部の検索欄でパネルを絞り込むこともできます。</p>
+</section>
+<section class="hub-related" aria-label="他の専門ハブ">
+<h2>他の専門ハブ</h2>
+<ul>
+<li><a href="fluid-hub.html">流体・管路計算ハブ（22件）</a>：管摩擦・損失・流量計測・圧縮性流体などの計算を1ページにまとめています。</li>
+<li><a href="laser-hub.html">レーザー・光学計算ハブ（377件）</a>：ガウシアンビーム・回折・レンズなどの計算を1ページにまとめています。</li>
+</ul>
+</section>
 </main>
+<footer class="site"><a href="index.html">ツール一覧へ</a> ｜ <a href="about.html">このサイトについて・運営者情報</a></footer>
 <script>
 // ハブ共通UI: 検索でパネルを絞り込み、トグルで開閉、アンカー先は自動で開く
 (function(){
