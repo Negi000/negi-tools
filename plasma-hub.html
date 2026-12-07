@@ -17,6 +17,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"このハブでは何が計算できますか？","acceptedAnswer":{"@type":"Answer","text":"デバイ長、ジャイロ半径、イオン音波速度、クーロン衝突、太陽風の動圧、アルヴェーン速度、プラズマベータ、ソーラーセイルの放射圧の8件を、1ページで計算できます。"}},{"@type":"Question","name":"太陽風の典型値はいくつですか？","acceptedAnswer":{"@type":"Answer","text":"共有入力の初期値は、数密度 n＝5個/cm³、代表温度 T＝100,000 K、磁場 B＝5 nT です。これは地球近傍の太陽風の典型的な目安で、全パネルの既定値がこの条件で一致しています。"}},{"@type":"Question","name":"共有入力とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"数密度・代表温度・磁場を一度入力すると、関係する複数のパネルへまとめて反映できる仕組みです。各パネルで個別に書き換えた値は上書きされず、範囲外の値は理由を表示して反映しません。"}},{"@type":"Question","name":"入力した値は送信されますか？","acceptedAnswer":{"@type":"Answer","text":"送信されません。計算はすべてブラウザ内で処理され、登録も不要です。"}},{"@type":"Question","name":"特定の計算だけを開く方法はありますか？","acceptedAnswer":{"@type":"Answer","text":"あります。各パネルにはアンカーURLがあります。たとえばデバイ長は plasma-hub.html#debye-length で直接開けます。ページ上部の検索欄でパネルを絞り込むこともできます。"}}]}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"データ処理ツール集","item":"https://tool.negi-lab.com/"},{"@type":"ListItem","position":2,"name":"プラズマ・太陽風計算ハブ","item":"https://tool.negi-lab.com/plasma-hub.html"}]}
+</script>
 <link rel="stylesheet" href="style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1835873052239386" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -41,6 +44,8 @@
 .hub-related{border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:18px 0}
 .hub-related ul{margin:8px 0;padding-left:20px}
 .hub-related li{margin:6px 0}
+.hub-breadcrumb{font-size:13px;color:var(--sub);margin:0 0 12px}
+.hub-breadcrumb a{color:var(--accent-deep);text-decoration:none}
 
 /* debye-length */
 .db-result{font-size:15px;margin:6px 0;white-space:pre-line}
@@ -87,6 +92,7 @@ label{display:block;margin-top:10px}
 <body>
 <header class="site"><a href="index.html">データ処理ツール集</a><span class="tag">CSV・Excel・JSON・テキストの整形をブラウザで</span></header>
 <main>
+<nav class="hub-breadcrumb" aria-label="パンくずリスト"><a href="index.html">データ処理ツール集</a> › <span aria-current="page">プラズマ・太陽風計算ハブ</span></nav>
 <h1>プラズマ・太陽風計算ハブ</h1>
 <p class="lead">プラズマの基礎スケール・太陽風のマクロ量・放射圧の応用の計算8件を1ページにまとめました。各計算はパネル単位で動き、アンカーURL（例：plasma-hub.html#debye-length）で直接開けます。処理はブラウザ内で行われます。</p>
 <label for="hub-search">パネルを検索（名前・別名で絞り込み）</label>
