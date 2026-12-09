@@ -47,7 +47,8 @@
 <h1>文字数カウント</h1>
 <p class="lead">文章を貼り付けると、文字数や行数を数えます。処理はブラウザ内で行われます。</p>
 <textarea id="in" placeholder="テキストを貼り付けてください"></textarea>
-<div class="row"><button id="sample" class="sub">入力例を入れる</button></div>
+<p class="note">入力できるのは100,000文字までです。100,000文字を超えると、理由を表示して数えません。</p>
+<div class="row"><button id="sample" class="sub">入力例を入れる</button><button id="copy" class="sub">結果をコピー</button><span id="copymsg" class="note"></span></div>
 <div class="out" id="out"></div>
 <section>
 <h2>入力例</h2>

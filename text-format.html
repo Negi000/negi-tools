@@ -46,6 +46,7 @@
 <nav class="breadcrumb" aria-label="パンくずリスト"><a href="index.html">データ処理ツール集</a> › <span aria-current="page">テキスト整形</span></nav>
 <h1>テキスト整形</h1>
 <p class="lead">全角・半角の変換や、空白・改行の整理をまとめて行います。データ入力の前処理や、貼り付け前の整えに使えます。処理はブラウザ内で行われます。</p>
+<p class="note">入力は1,000,000文字まで・行数は50,000行まで。超えると理由を表示して変換しません。</p>
 <textarea id="in" placeholder="整形したいテキストを貼り付けてください"></textarea>
 <div class="row" id="opts">
 <label><input type="checkbox" id="opt-zen2han" checked>全角英数字→半角</label>
@@ -66,6 +67,7 @@
 <button class="sub" id="btn-copy">結果をコピー</button>
 <button class="sub" id="btn-download">テキストで保存</button>
 </div>
+<p class="note" id="copymsg"></p>
 <p class="note" id="stat"></p>
 <div class="row"><button id="sampleBasic" class="sub" type="button">入力例（基本整形）を入れる</button><button id="sampleFull" class="sub" type="button">入力例（まとめて整形）を入れる</button></div>
 <section>
@@ -125,6 +127,22 @@ if (typeof document !== 'undefined') {
   var SAMPLE = '　ＡＢＣ１２３　株式会社　\n\nｶﾌﾞｼｷｶﾞｲｼｬ　ﾃｽﾄ\n　　重複　　空白　　の　　行　　\n名前\t年齢\t住所';
   document.getElementById('btn-convert').addEventListener('click', function(){
     var input = document.getElementById('in').value;
+    if (!input || !input.trim()) {
+      document.getElementById('stat').textContent = 'テキストが入力されていません。';
+      document.getElementById('out').textContent = '';
+      return;
+    }
+    if (input.length > 1000000) {
+      document.getElementById('stat').textContent = 'テキストは1,000,000文字以下で入力してください（現在 ' + input.length.toLocaleString('ja-JP') + '文字）。';
+      document.getElementById('out').textContent = '';
+      return;
+    }
+    var lineCount = input.split('\n').length;
+    if (lineCount > 50000) {
+      document.getElementById('stat').textContent = 'テキストは50,000行以下で入力してください（現在 ' + lineCount.toLocaleString('ja-JP') + '行）。';
+      document.getElementById('out').textContent = '';
+      return;
+    }
     var opts = {
       zen2han: document.getElementById('opt-zen2han').checked,
       han2zen: document.getElementById('opt-han2zen').checked,
@@ -163,14 +181,17 @@ if (typeof document !== 'undefined') {
     document.getElementById('in').value = '';
     document.getElementById('out').textContent = '';
     document.getElementById('stat').textContent = '';
+    var cm = document.getElementById('copymsg'); if (cm) cm.textContent = '';
   });
   document.getElementById('btn-copy').addEventListener('click', function(){
     var t = document.getElementById('out').textContent;
-    if (t) navigator.clipboard.writeText(t);
+    if (!t) { document.getElementById('copymsg').textContent = '先に「変換する」を押してください。'; return; }
+    navigator.clipboard.writeText(t);
+    document.getElementById('copymsg').textContent = 'コピーしました。';
   });
   document.getElementById('btn-download').addEventListener('click', function(){
     var t = document.getElementById('out').textContent;
-    if (!t) return;
+    if (!t) { document.getElementById('copymsg').textContent = '先に「変換する」を押してください。'; return; }
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([t], {type: 'text/plain;charset=utf-8'}));
     a.download = 'text-format.txt';

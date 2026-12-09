@@ -47,14 +47,15 @@
 <h1>割引計算</h1>
 <p class="lead">価格と割引率を入れると、割引後の価格が出ます。</p>
 <div class="row">
-<label>元の価格 <input type="number" id="price" placeholder="1000"></label>
-<label>割引率（%） <input type="number" id="pct" placeholder="20"></label>
+<label>元の価格 <input type="number" id="price" placeholder="1000" min="0" max="999999999999" step="1" inputmode="numeric" required></label>
+<label>割引率（%） <input type="number" id="pct" placeholder="20" min="0" max="100" step="any" inputmode="decimal" required></label>
 <button class="sub" data-pct="10">10%オフ</button>
 <button class="sub" data-pct="20">20%オフ</button>
 <button class="sub" data-pct="30">30%オフ</button>
 <button class="sub" data-pct="50">半額</button>
 </div>
-<div class="row"><button id="sample" class="sub">入力例を入れる</button></div>
+<div class="row"><button id="sample" class="sub">入力例を入れる</button><button id="copy" class="sub">結果をコピー</button><span id="copymsg" class="note"></span></div>
+<p class="note">元の価格は0円から999,999,999,999円まで、割引率は0%から100%まで入力できます。範囲外の値を入れると、計算せずに理由を表示します。</p>
 <div class="out" id="out"></div>
 <section>
 <h2>入力例</h2>

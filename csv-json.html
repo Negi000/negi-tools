@@ -49,6 +49,7 @@
 <div class="row"><label>ファイルから読み込む <input type="file" id="file" accept=".csv,.json,.txt"></label></div>
 <div class="row"><label>区切り文字 <select id="delim"><option value=",">カンマ</option><option value="tab">タブ</option><option value=";">セミコロン</option></select></label><label><input type="checkbox" id="types"> 数値・true/false・nullを型として出力（CSV→JSON）</label></div>
 <textarea id="in" placeholder="CSVまたはJSONを貼り付けてください"></textarea>
+<p class="note">入力は1,000,000文字まで、変換できる件数は50,000件までです。超えると理由を表示して処理しません。</p>
 <div class="row"><button id="sampleCsv" class="sub">入力例（CSV）を入れる</button><button id="sampleJson" class="sub">入力例（JSON）を入れる</button></div>
 <div class="row">
 <button id="toJson">CSV → JSON</button>

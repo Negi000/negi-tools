@@ -66,18 +66,24 @@ function delimOf(id) {
 
 // CSV重複削除
 function initDedupe() {
+  const MAX_CHARS = 1000000;
+  const MAX_ROWS = 50000;
   const run = () => {
     const text = document.getElementById('in').value;
     const colSel = document.getElementById('col').value;
     const err = document.getElementById('err'); err.textContent = '';
     if (!text.trim()) { err.textContent = 'CSVが入力されていません。'; return; }
+    if (text.length > MAX_CHARS) { err.textContent = 'CSVは' + MAX_CHARS.toLocaleString('ja-JP') + '文字以下で入力してください（現在 ' + text.length.toLocaleString('ja-JP') + '文字）。'; return; }
     const delim = delimOf('delim');
     let rows;
     try { rows = parseCSV(text, delim); } catch (e) { err.textContent = '読み込みに失敗しました。'; return; }
     const hasHeader = document.getElementById('header').checked;
     const head = hasHeader ? rows.slice(0, 1) : [];
     const body = hasHeader ? rows.slice(1) : rows.slice();
+    if (body.length === 0) { err.textContent = hasHeader ? 'データ行がありません。見出しだけでなく、データ行も入力してください。' : 'データ行がありません。'; return; }
+    if (body.length > MAX_ROWS) { err.textContent = 'データ行は' + MAX_ROWS.toLocaleString('ja-JP') + '行以下で入力してください（現在 ' + body.length.toLocaleString('ja-JP') + '行）。'; return; }
     const ci = colSel === 'all' ? -1 : parseInt(colSel, 10);
+    if (ci >= 0 && body.every(r => r.length <= ci)) { err.textContent = '指定した列がデータにありません。列の数とデータの列数を確認してください。'; return; }
     const trimKey = document.getElementById('trimkey').checked;
     const noCase = document.getElementById('nocase').checked;
     const norm = v => { let k = String(v == null ? '' : v); if (trimKey) k = k.trim(); if (noCase) k = k.toLowerCase(); return k; };
@@ -94,6 +100,8 @@ function initDedupe() {
     document.getElementById('copy').onclick = e => copyText(toCSV(result, delim), e.target);
   };
   document.getElementById('run').onclick = run;
+  document.getElementById('copy').onclick = () => { document.getElementById('err').textContent = '先に「重複を削除する」を押して結果を作成してください。'; };
+  document.getElementById('dl').onclick = () => { document.getElementById('err').textContent = '先に「重複を削除する」を押して結果を作成してください。'; };
   var sampleBtn = document.getElementById('sample');
   if (sampleBtn) sampleBtn.onclick = function () {
     document.getElementById('in').value = '名前,メールアドレス\n田中,tanaka@example.com\n佐藤,sato@example.com\n田中,tanaka@example.com\n鈴木,suzuki@example.com\n高橋,takahashi@example.com';
@@ -110,7 +118,12 @@ function initDedupe() {
 
 // CSV⇔JSON変換
 function initCsvJson() {
+  const MAX_CHARS = 1000000;
+  const MAX_ITEMS = 50000;
+  const overChars = text => text.length > MAX_CHARS ? '入力は' + MAX_CHARS.toLocaleString('ja-JP') + '文字以下で入力してください（現在 ' + text.length.toLocaleString('ja-JP') + '文字）。' : '';
   document.getElementById('file').onchange = e => readFile(e.target, t => document.getElementById('in').value = t);
+  document.getElementById('dl').onclick = () => { document.getElementById('err').textContent = '先に「CSV → JSON」または「JSON → CSV」を押して結果を作成してください。'; };
+  document.getElementById('copy').onclick = () => { document.getElementById('err').textContent = '先に「CSV → JSON」または「JSON → CSV」を押して結果を作成してください。'; };
   var sampleCsvBtn = document.getElementById('sampleCsv');
   if (sampleCsvBtn) sampleCsvBtn.onclick = function () {
     document.getElementById('in').value = '名前,年齢,会員\n田中,30,true\n佐藤,25,false\n鈴木,40,true';
@@ -131,9 +144,14 @@ function initCsvJson() {
   };
   document.getElementById('toJson').onclick = () => {
     const err = document.getElementById('err'); err.textContent = '';
+    const textIn = document.getElementById('in').value;
+    if (!textIn.trim()) { err.textContent = 'CSVが入力されていません。'; return; }
+    const oc = overChars(textIn); if (oc) { err.textContent = oc; return; }
     const delim = delimOf('delim');
-    const rows = parseCSV(document.getElementById('in').value, delim);
+    const rows = parseCSV(textIn, delim);
     if (rows.length < 1) { err.textContent = 'CSVが入力されていません。'; return; }
+    if (rows.length < 2) { err.textContent = 'データ行がありません。見出しだけでなく、データ行も入力してください。'; return; }
+    if (rows.length - 1 > MAX_ITEMS) { err.textContent = 'データ行は' + MAX_ITEMS.toLocaleString('ja-JP') + '行以下で入力してください（現在 ' + (rows.length - 1).toLocaleString('ja-JP') + '行）。'; return; }
     const useTypes = document.getElementById('types').checked;
     const head = rows[0];
     const objs = rows.slice(1).map(r => { const o = {}; head.forEach((h, i) => o[h] = useTypes ? typed(r[i] ?? '') : (r[i] ?? '')); return o; });
@@ -144,12 +162,16 @@ function initCsvJson() {
   };
   document.getElementById('toCsv').onclick = () => {
     const err = document.getElementById('err'); err.textContent = '';
+    const textIn = document.getElementById('in').value;
+    if (!textIn.trim()) { err.textContent = 'JSONが入力されていません。'; return; }
+    const oc = overChars(textIn); if (oc) { err.textContent = oc; return; }
     let data;
-    try { data = JSON.parse(document.getElementById('in').value); }
+    try { data = JSON.parse(textIn); }
     catch (e) { err.textContent = 'JSONとして読み込めませんでした：' + e.message; return; }
-    if (!Array.isArray(data) || !data.length || typeof data[0] !== 'object') {
+    if (!Array.isArray(data) || !data.length || !data.every(o => o && typeof o === 'object' && !Array.isArray(o))) {
       err.textContent = 'オブジェクトの配列（[{...}, {...}]）を入力してください。'; return;
     }
+    if (data.length > MAX_ITEMS) { err.textContent = '件数は' + MAX_ITEMS.toLocaleString('ja-JP') + '件以下で入力してください（現在 ' + data.length.toLocaleString('ja-JP') + '件）。'; return; }
     const delim = delimOf('delim');
     const keys = [...new Set(data.flatMap(o => Object.keys(o)))];
     const rows = [keys].concat(data.map(o => keys.map(k => o[k] == null ? '' : (typeof o[k] === 'object' ? JSON.stringify(o[k]) : o[k]))));
@@ -214,9 +236,17 @@ function initJsonFormat() {
 function initLines() {
   const sampleBtn = document.getElementById('sample');
   if (sampleBtn) sampleBtn.onclick = () => { document.getElementById('in').value = 'りんご\nバナナ\nりんご\n\nみかん\nバナナ\nぶどう'; };
+  const statEl = document.getElementById('stat');
+  const preRunMsg = () => { statEl.textContent = '先に「整形する」を押してください。'; };
+  document.getElementById('dl').onclick = preRunMsg;
+  document.getElementById('copy').onclick = preRunMsg;
   document.getElementById('run').onclick = () => {
-    let lines = document.getElementById('in').value.split(/\r?\n/);
+    const raw = document.getElementById('in').value;
+    if (raw.trim() === '') { statEl.textContent = 'テキストが入力されていません。'; document.getElementById('out').textContent = ''; return; }
+    if (raw.length > 1000000) { statEl.textContent = '入力が上限（1,000,000文字）を超えています（現在 ' + raw.length.toLocaleString('ja-JP') + '文字）。文字数を減らしてから整形してください。'; return; }
+    let lines = raw.split(/\r?\n/);
     const before = lines.length;
+    if (before > 50000) { statEl.textContent = '行数が上限（50,000行）を超えています（現在 ' + before.toLocaleString('ja-JP') + '行）。行数を減らしてから整形してください。'; return; }
     if (document.getElementById('trim').checked) lines = lines.map(s => s.trim());
     if (document.getElementById('noempty').checked) lines = lines.filter(s => s !== '');
     if (document.getElementById('dedupe').checked) lines = [...new Set(lines)];
@@ -227,7 +257,7 @@ function initLines() {
     if (sort === 'numdesc') lines.sort((a, b) => (parseFloat(b) || 0) - (parseFloat(a) || 0));
     if (sort === 'reverse') lines.reverse();
     const text = lines.join('\n');
-    document.getElementById('stat').textContent = '元の行数 ' + before + ' 行 → ' + lines.length + ' 行';
+    document.getElementById('stat').textContent = '元の行数 ' + before + ' 行 → ' + lines.length + ' 行' + (lines.length === 0 ? '（結果は空です）' : '');
     document.getElementById('out').textContent = text;
     document.getElementById('dl').onclick = () => download('lines.txt', text);
     document.getElementById('copy').onclick = e => copyText(text, e.target);

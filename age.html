@@ -47,10 +47,11 @@
 <h1>年齢計算</h1>
 <p class="lead">生年月日を入れると、その日時点の満年齢が分かります。</p>
 <div class="row">
-<label>生年月日 <input type="date" id="birth"></label>
-<label>基準日 <input type="date" id="asof"></label>
+<label>生年月日 <input type="date" id="birth" min="1900-01-01" max="2100-12-31" required></label>
+<label>基準日 <input type="date" id="asof" min="1900-01-01" max="2100-12-31" required></label>
 </div>
-<div class="row"><button id="sample" class="sub">入力例を入れる</button></div>
+<div class="row"><button id="sample" class="sub">入力例を入れる</button><button id="copy" class="sub">結果をコピー</button><span id="copymsg" class="note"></span></div>
+<p class="note">生年月日は1900年1月1日から基準日までの日付、基準日は2100年12月31日まで入力できます。範囲外の値を入れると、計算せずに理由を表示します。</p>
 <div class="out" id="out"></div>
 <section>
 <h2>入力例</h2>

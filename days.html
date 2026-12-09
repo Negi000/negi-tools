@@ -48,18 +48,20 @@
 <p class="lead">日付の差と、○日後・○日前の日付を計算します。</p>
 <h2>日付の差</h2>
 <div class="row">
-<label>日付1 <input type="date" id="a"></label>
-<label>日付2 <input type="date" id="b"></label>
+<label>日付1 <input type="date" id="a" min="1900-01-01" max="2100-12-31" required></label>
+<label>日付2 <input type="date" id="b" min="1900-01-01" max="2100-12-31" required></label>
 </div>
-<div class="row"><button id="sample1" class="sub">入力例を入れる</button></div>
+<div class="row"><button id="sample1" class="sub">入力例を入れる</button><button id="copy1" class="sub">結果をコピー</button><span id="copymsg1" class="note"></span></div>
+<p class="note">日付は1900年1月1日から2100年12月31日まで入力できます。範囲外の値を入れると、計算せずに理由を表示します。</p>
 <div class="out" id="out1"></div>
 <h2>○日後・○日前</h2>
 <div class="row">
-<label>基準日 <input type="date" id="base"></label>
-<label>日数（前はマイナス） <input type="number" id="n" placeholder="30"></label>
+<label>基準日 <input type="date" id="base" min="1900-01-01" max="2100-12-31" required></label>
+<label>日数（前はマイナス） <input type="number" id="n" placeholder="30" min="-36500" max="36500" required inputmode="numeric"></label>
 <label><input type="checkbox" id="biz"> 営業日で数える（土日・祝日を除く）</label>
 </div>
-<div class="row"><button id="sample2" class="sub">入力例を入れる</button></div>
+<div class="row"><button id="sample2" class="sub">入力例を入れる</button><button id="copy2" class="sub">結果をコピー</button><span id="copymsg2" class="note"></span></div>
+<p class="note">基準日は1900年1月1日から2100年12月31日まで、日数は-36,500から36,500まで入力できます。範囲外の値を入れると、計算せずに理由を表示します。</p>
 <div class="out" id="out2"></div>
 <section>
 <h2>入力例</h2>
