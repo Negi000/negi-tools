@@ -79,6 +79,7 @@
 <textarea id="diff-b" rows="10" placeholder="比較する後のテキストを貼り付けます"></textarea>
 </div>
 </div>
+<p class="note" id="diff-limit-note">各テキストは200,000文字まで・5,000行までです。超えると理由を表示して比較しません。</p>
 <div class="row">
 <label><input type="checkbox" id="opt-trim"> 行頭・行末の空白を無視する</label>
 <label><input type="checkbox" id="opt-case"> 大文字と小文字を区別しない</label>
@@ -205,6 +206,16 @@ if(typeof document !== 'undefined'){
   var summary = document.getElementById('diff-summary');
   var msg = document.getElementById('diff-msg');
   var lastOps = [];
+  var repeatUseArmed = false;
+  function countSuccessfulUse(){
+    try {
+      var count = (parseInt(sessionStorage.getItem('muse_repeat_diff'), 10) || 0) + 1;
+      sessionStorage.setItem('muse_repeat_diff', String(count));
+      if (count === 3) {
+        try { if (typeof gtag === 'function') { gtag('event', 'repeat_use_3plus', { tool: 'diff', use_count: 3 }); } } catch (e) {}
+      }
+    } catch (e) {}
+  }
   function opts(){
     return {
       trim: document.getElementById('opt-trim').checked,
@@ -214,11 +225,36 @@ if(typeof document !== 'undefined'){
   }
   function render(){
     msg.textContent = '';
-    if(inputA.value.length > 200000 || inputB.value.length > 200000){
-      msg.textContent = '入力が大きすぎます。各テキストは20万文字までにしてください。';
+    function reject(message){
+      lastOps = [];
+      summary.textContent = '';
+      summary.innerHTML = '';
+      result.innerHTML = '<p style="padding:12px">ここに比較結果が表示されます。</p>';
+      msg.textContent = message;
+    }
+    if(inputA.value.length > 200000){
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'diff',limit_type:'chars',limit_value:200000,actual_value:inputA.value.length}); } }catch(e){}
+      reject('元のテキストは200,000文字以下で入力してください（現在 ' + inputA.value.length.toLocaleString('ja-JP') + '文字）。');
       return;
     }
-    var ops = diffLines(splitLines(inputA.value), splitLines(inputB.value), opts());
+    if(inputB.value.length > 200000){
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'diff',limit_type:'chars',limit_value:200000,actual_value:inputB.value.length}); } }catch(e){}
+      reject('新しいテキストは200,000文字以下で入力してください（現在 ' + inputB.value.length.toLocaleString('ja-JP') + '文字）。');
+      return;
+    }
+    var aLines = splitLines(inputA.value);
+    var bLines = splitLines(inputB.value);
+    if(aLines.length > 5000){
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'diff',limit_type:'rows',limit_value:5000,actual_value:aLines.length}); } }catch(e){}
+      reject('元のテキストは5,000行以下で入力してください（現在 ' + aLines.length.toLocaleString('ja-JP') + '行）。');
+      return;
+    }
+    if(bLines.length > 5000){
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'diff',limit_type:'rows',limit_value:5000,actual_value:bLines.length}); } }catch(e){}
+      reject('新しいテキストは5,000行以下で入力してください（現在 ' + bLines.length.toLocaleString('ja-JP') + '行）。');
+      return;
+    }
+    var ops = diffLines(aLines, bLines, opts());
     lastOps = ops;
     var s = diffSummary(ops);
     summary.innerHTML = '共通 <span>' + s.same + '行</span> ／ 追加 <span class="a">' + s.add + '行</span> ／ 削除 <span class="d">' + s.del + '行</span>' + (s.changed > 0 ? ' ／ 変更の組 <span class="c">' + s.changed + '組</span>' : '');
@@ -226,6 +262,7 @@ if(typeof document !== 'undefined'){
       result.innerHTML = '<p style="padding:12px">両方とも空です。テキストを入力して「比較する」を押してください。</p>';
       return;
     }
+    if(repeatUseArmed) countSuccessfulUse();
     var html = '<table>';
     var aNo = 0, bNo = 0;
     for(var i = 0; i < ops.length; i++){
@@ -252,7 +289,10 @@ if(typeof document !== 'undefined'){
     html += '</table>';
     result.innerHTML = html;
   }
-  document.getElementById('btn-diff').addEventListener('click', render);
+  document.getElementById('btn-diff').addEventListener('click', function(){
+    repeatUseArmed = true;
+    try { render(); } finally { repeatUseArmed = false; }
+  });
   ['opt-trim', 'opt-case', 'opt-blank'].forEach(function(id){
     document.getElementById(id).addEventListener('change', render);
   });

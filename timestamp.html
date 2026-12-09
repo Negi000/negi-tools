@@ -59,6 +59,7 @@
 <button id="btn-dt">日時から変換</button>
 <button class="sub" id="btn-copy">結果をコピー</button>
 </div>
+<p class="note" id="ts-limit-note">各入力欄は32文字までです。扱える時刻の範囲は1970-01-01 00:00:00から9999-12-31 23:59:59（JST）までです。文字数を超えた入力は、理由を表示して変換しません。</p>
 <div class="row"><button id="btn-sample-sec" class="sub" type="button">入力例（Unix秒）を入れる</button><button id="btn-sample-dt" class="sub" type="button">入力例（日時）を入れる</button></div>
 <section>
 <h2>入力例</h2>
@@ -103,7 +104,10 @@ function formatIso(ms){
   return new Date(ms).toISOString();
 }
 function parseTimestamp(text, unit){
-  var s = String(text).trim().replace(/,/g, '');
+  var trimmed = String(text).trim();
+  if (trimmed.length > 32) try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'timestamp',limit_type:'chars',limit_value:32,actual_value:trimmed.length}); } }catch(e){}
+  if (trimmed.length > 32) throw new Error('Unix時間は32文字までで入力してください（現在 ' + trimmed.length + '文字）。');
+  var s = trimmed.replace(/,/g, '');
   if (!/^-?\d+(\.\d+)?$/.test(s)) throw new Error('Unix時間は数字で入力してください');
   var n = Number(s);
   if (!isFinite(n)) throw new Error('Unix時間は数字で入力してください');
@@ -112,7 +116,10 @@ function parseTimestamp(text, unit){
   return ms;
 }
 function parseDateTimeText(text){
-  var m = String(text).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
+  var trimmedDt = String(text).trim();
+  if (trimmedDt.length > 32) try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'timestamp',limit_type:'chars',limit_value:32,actual_value:trimmedDt.length}); } }catch(e){}
+  if (trimmedDt.length > 32) throw new Error('日時は32文字までで入力してください（現在 ' + trimmedDt.length + '文字）。');
+  var m = trimmedDt.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?$/);
   if (!m) throw new Error('日時は「2026-11-15 14:30:00」のように入力してください');
   var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
   var h = Number(m[4]), mi = Number(m[5]), s = m[6] ? Number(m[6]) : 0;
@@ -133,6 +140,15 @@ function describeMs(ms){
     '\nUnix秒: ' + Math.floor(ms / 1000) + '\nUnixミリ秒: ' + ms;
 }
 if (typeof document !== 'undefined') {
+  function countSuccessfulUse(){
+    try {
+      var count = (parseInt(sessionStorage.getItem('muse_repeat_timestamp'), 10) || 0) + 1;
+      sessionStorage.setItem('muse_repeat_timestamp', String(count));
+      if (count === 3) {
+        try { if (typeof gtag === 'function') { gtag('event', 'repeat_use_3plus', { tool: 'timestamp', use_count: 3 }); } } catch (e) {}
+      }
+    } catch (e) {}
+  }
   function showMs(ms){
     document.getElementById('out').textContent = describeMs(ms);
     document.getElementById('err').textContent = '';
@@ -142,13 +158,13 @@ if (typeof document !== 'undefined') {
     document.getElementById('out').textContent = '';
   }
   document.getElementById('btn-sec').addEventListener('click', function(){
-    try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'sec')); } catch (e) { fail(e); }
+    try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'sec')); countSuccessfulUse(); } catch (e) { fail(e); }
   });
   document.getElementById('btn-ms').addEventListener('click', function(){
-    try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'ms')); } catch (e) { fail(e); }
+    try { showMs(parseTimestamp(document.getElementById('input-ts').value, 'ms')); countSuccessfulUse(); } catch (e) { fail(e); }
   });
   document.getElementById('btn-dt').addEventListener('click', function(){
-    try { showMs(parseDateTimeText(document.getElementById('input-dt').value)); } catch (e) { fail(e); }
+    try { showMs(parseDateTimeText(document.getElementById('input-dt').value)); countSuccessfulUse(); } catch (e) { fail(e); }
   });
   document.getElementById('btn-now').addEventListener('click', function(){
     var now = Date.now();

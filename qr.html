@@ -230,6 +230,24 @@ input[type=color]{width:44px;height:34px;padding:2px;border:1.5px solid var(--li
     el.addEventListener('input', build);
     el.addEventListener('change', build);
   });
+  var lastCountedSignature='';
+  function countSuccessfulUse(){
+    try {
+      var count=(parseInt(sessionStorage.getItem('muse_repeat_qr'),10)||0)+1;
+      sessionStorage.setItem('muse_repeat_qr',String(count));
+      if(count===3){
+        try { if(typeof gtag==='function'){ gtag('event','repeat_use_3plus',{tool:'qr',use_count:3}); } } catch(e) {}
+      }
+    } catch(e) {}
+  }
+  function tryCountUse(){
+    if(!current || !textEl.value) return;
+    var signature=textEl.value+'|'+ecEl.value+'|'+sizeEl.value+'|'+fgEl.value+'|'+bgEl.value+'|'+(quietEl.checked?'1':'0');
+    if(signature===lastCountedSignature) return;
+    lastCountedSignature=signature;
+    countSuccessfulUse();
+  }
+  [textEl,ecEl,sizeEl,fgEl,bgEl,quietEl,kindEl,ssidEl,wpassEl,wsecEl].forEach(function(el){ el.addEventListener('change', tryCountUse); });
   if(typeof qrcode!=='function'){
     errEl.textContent='QR生成ライブラリの読み込みに失敗しました。ページを再読み込みしてください。';
     return;

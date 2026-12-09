@@ -53,6 +53,7 @@ label{display:block;margin-top:10px}
 <p class="lead">CSVファイルの文字コードを判定し、UTF-8／UTF-8（BOM付き）／Shift_JISへ変換して保存し直します。Excelで開くと文字化けするCSVの手直しに使えます。判定の根拠もあわせて表示します。処理はブラウザ内で行われ、データは外部に送信されません。CSV以外のテキストファイル（.txt）にも使えます。</p>
 <label for="enc-file">ファイルを選ぶ（.csv／.txt）</label>
 <input type="file" id="enc-file" accept=".csv,.txt,text/csv,text/plain">
+<p class="note" id="enc-limit-note">対応ファイルサイズは10,000,000バイト（10MB）までです。これを超えるファイルは処理せず、理由をメッセージで表示します。</p>
 <label for="enc-target">変換先の文字コード</label>
 <select id="enc-target">
 <option value="utf8-bom" selected>UTF-8（BOM付き）― Excelで開くならこれが無難です</option>
@@ -195,7 +196,28 @@ function convertBytes(bytes, target){
   var encoded = encodeOutput(detected.text, target);
   return {detected: detected, encoded: encoded};
 }
+var MAX_FILE_SIZE_BYTES = 10000000;
+var FILE_SIZE_LIMIT_MESSAGE = 'ファイルが大きすぎます。10,000,000バイト（10MB）以下のファイルを選んでください。';
+function isOversizedFile(file){
+  return !!file && typeof file.size === 'number' && file.size > MAX_FILE_SIZE_BYTES;
+}
+function rejectOversizedFile(msgEl, outEl, subEl, prevEl){
+  if (outEl) outEl.textContent = '';
+  if (subEl) subEl.textContent = '';
+  if (prevEl) prevEl.textContent = '';
+  if (msgEl) msgEl.textContent = FILE_SIZE_LIMIT_MESSAGE;
+  return true;
+}
 if (typeof document !== 'undefined') {
+  function countSuccessfulUse(){
+    try {
+      var count = (parseInt(sessionStorage.getItem('muse_repeat_csv-encoding'), 10) || 0) + 1;
+      sessionStorage.setItem('muse_repeat_csv-encoding', String(count));
+      if (count === 3) {
+        try { if (typeof gtag === 'function') { gtag('event', 'repeat_use_3plus', { tool: 'csv-encoding', use_count: 3 }); } } catch (e) {}
+      }
+    } catch (e) {}
+  }
   var currentFile = null;
   document.getElementById('enc-file').addEventListener('change', function(ev){
     currentFile = ev.target.files && ev.target.files[0] ? ev.target.files[0] : null;
@@ -205,6 +227,10 @@ if (typeof document !== 'undefined') {
     var prevEl = document.getElementById('enc-preview');
     msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = ''; prevEl.textContent = '';
     if (!currentFile) return;
+    if (isOversizedFile(currentFile)) {
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'csv-encoding',limit_type:'bytes',limit_value:MAX_FILE_SIZE_BYTES,actual_value:currentFile.size}); } }catch(e){}
+      rejectOversizedFile(msgEl, outEl, subEl, prevEl); return;
+    }
     currentFile.arrayBuffer().then(function(buf){
       try {
         var res = convertBytes(new Uint8Array(buf), document.getElementById('enc-target').value);
@@ -221,6 +247,10 @@ if (typeof document !== 'undefined') {
     var subEl = document.getElementById('enc-sub');
     var prevEl = document.getElementById('enc-preview');
     msgEl.textContent = ''; outEl.textContent = ''; subEl.textContent = ''; prevEl.textContent = '';
+    if (isOversizedFile(currentFile)) {
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'csv-encoding',limit_type:'bytes',limit_value:MAX_FILE_SIZE_BYTES,actual_value:currentFile.size}); } }catch(e){}
+      rejectOversizedFile(msgEl, outEl, subEl, prevEl); return;
+    }
     currentFile.arrayBuffer().then(function(buf){
       try {
         var res = convertBytes(new Uint8Array(buf), document.getElementById('enc-target').value);
@@ -246,6 +276,10 @@ if (typeof document !== 'undefined') {
     var prevEl = document.getElementById('enc-preview');
     msgEl.textContent = '';
     if (!currentFile) { msgEl.textContent = '先にファイルを選んでください。'; return; }
+    if (isOversizedFile(currentFile)) {
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'csv-encoding',limit_type:'bytes',limit_value:MAX_FILE_SIZE_BYTES,actual_value:currentFile.size}); } }catch(e){}
+      rejectOversizedFile(msgEl, outEl, subEl, prevEl); return;
+    }
     currentFile.arrayBuffer().then(function(buf){
       try {
         var target = document.getElementById('enc-target').value;
@@ -262,6 +296,7 @@ if (typeof document !== 'undefined') {
         outEl.textContent = '判定：' + res.detected.label + ' → 変換先：' + res.encoded.label + '（' + res.encoded.bytes.length + ' バイト）で保存しました。';
         subEl.textContent = res.detected.reason + (res.encoded.replaced > 0 ? ' Shift_JISに無い文字 ' + res.encoded.replaced + ' 件を「?」に置き換えました。' : '');
         prevEl.textContent = res.detected.text.slice(0, 500);
+        countSuccessfulUse();
       } catch (e) { msgEl.textContent = e.message; }
     }).catch(function(){ msgEl.textContent = 'ファイルを読み込めませんでした。'; });
   });

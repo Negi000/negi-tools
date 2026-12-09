@@ -124,6 +124,16 @@ function formatText(input, opts){
   return s;
 }
 if (typeof document !== 'undefined') {
+  var suppressRepeatCount = false;
+  function countSuccessfulUse(){
+    try {
+      var count = (parseInt(sessionStorage.getItem('muse_repeat_text-format'), 10) || 0) + 1;
+      sessionStorage.setItem('muse_repeat_text-format', String(count));
+      if (count === 3) {
+        try { if (typeof gtag === 'function') { gtag('event', 'repeat_use_3plus', { tool: 'text-format', use_count: 3 }); } } catch (e) {}
+      }
+    } catch (e) {}
+  }
   var SAMPLE = '　ＡＢＣ１２３　株式会社　\n\nｶﾌﾞｼｷｶﾞｲｼｬ　ﾃｽﾄ\n　　重複　　空白　　の　　行　　\n名前\t年齢\t住所';
   document.getElementById('btn-convert').addEventListener('click', function(){
     var input = document.getElementById('in').value;
@@ -133,12 +143,14 @@ if (typeof document !== 'undefined') {
       return;
     }
     if (input.length > 1000000) {
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'text-format',limit_type:'chars',limit_value:1000000,actual_value:input.length}); } }catch(e){}
       document.getElementById('stat').textContent = 'テキストは1,000,000文字以下で入力してください（現在 ' + input.length.toLocaleString('ja-JP') + '文字）。';
       document.getElementById('out').textContent = '';
       return;
     }
     var lineCount = input.split('\n').length;
     if (lineCount > 50000) {
+      try{ if(typeof gtag==='function'){ gtag('event','limit_reached',{tool:'text-format',limit_type:'rows',limit_value:50000,actual_value:lineCount}); } }catch(e){}
       document.getElementById('stat').textContent = 'テキストは50,000行以下で入力してください（現在 ' + lineCount.toLocaleString('ja-JP') + '行）。';
       document.getElementById('out').textContent = '';
       return;
@@ -158,6 +170,7 @@ if (typeof document !== 'undefined') {
     var n = Math.max(input.length, out.length);
     for (var i = 0; i < n; i++) { if (input[i] !== out[i]) changed++; }
     document.getElementById('stat').textContent = '変換前 ' + input.length + ' 文字 → 変換後 ' + out.length + ' 文字（変わった位置：約' + changed + 'か所）';
+    if (!suppressRepeatCount) countSuccessfulUse();
   });
   document.getElementById('btn-sample').addEventListener('click', function(){
     document.getElementById('in').value = SAMPLE;
@@ -171,7 +184,8 @@ if (typeof document !== 'undefined') {
     document.getElementById('opt-noempty').checked = !!full;
     document.getElementById('opt-tab2comma').checked = !!full;
     document.getElementById('opt-newline').value = '';
-    document.getElementById('btn-convert').click();
+    suppressRepeatCount = true;
+    try { document.getElementById('btn-convert').click(); } finally { suppressRepeatCount = false; }
   }
   var sampleBasicBtn = document.getElementById('sampleBasic');
   if (sampleBasicBtn) sampleBasicBtn.addEventListener('click', function(){ applySample(false); });
